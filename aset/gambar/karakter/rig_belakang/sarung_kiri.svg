@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 64" width="52" height="64">
+  <defs>
+    <linearGradient id="gloveRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="45%" stop-color="#ee5253"/>
+      <stop offset="100%" stop-color="#b33939"/>
+    </linearGradient>
+    <linearGradient id="wrapWhite" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f5f6fa"/>
+      <stop offset="100%" stop-color="#dcdde1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Forearm Skin Extension -->
+  <rect x="17" y="44" width="18" height="16" rx="3" fill="#f8c291" stroke="#1a202c" stroke-width="2.5"/>
+
+  <!-- Professional Boxing Wrist Tape Wrap (White & Gold trim) -->
+  <rect x="13" y="38" width="26" height="13" rx="3" fill="url(#wrapWhite)" stroke="#1a202c" stroke-width="2.5"/>
+  <line x1="15" y1="42" x2="37" y2="42" stroke="#718093" stroke-width="1.5"/>
+  <line x1="15" y1="46" x2="37" y2="46" stroke="#718093" stroke-width="1.5"/>
+  <rect x="13" y="37" width="26" height="2" fill="#f1c40f"/>
+
+  <!-- 14-oz Boxing Glove Main Body (Left) -->
+  <path d="M8 24 C6 11 16 3 28 3 C39 3 47 11 47 24 C47 37 39 41 28 41 C16 41 8 35 8 24 Z" 
+        fill="url(#gloveRed)" stroke="#1a202c" stroke-width="3"/>
+
+  <!-- Knuckle Impact Cushion Highlight (Leather Gloss) -->
+  <path d="M15 13 C20 7 34 7 40 13" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.75"/>
+  <path d="M18 17 C22 12 32 12 36 17" stroke="#ff9f43" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Curled Thumb Lock (Facing Inward) -->
+  <ellipse cx="13" cy="27" rx="8.5" ry="9" fill="#c0392b" stroke="#1a202c" stroke-width="2.5"/>
+  <circle cx="14" cy="26" r="4.5" fill="#ee5253"/>
+  <path d="M9 25 C10 21 16 21 17 25" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+  <!-- Palm Crease & Under-Glove Shadow -->
+  <path d="M16 35 Q28 39 40 35" stroke="#871a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+</svg>

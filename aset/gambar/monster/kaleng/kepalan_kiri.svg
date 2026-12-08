@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="metalFistGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bdc3c7"/>
+      <stop offset="50%" stop-color="#7f8c8d"/>
+      <stop offset="100%" stop-color="#2c3e50"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy Crushed Metal Sledge Fist (Left) -->
+  <path d="M12 28 C10 12 24 6 44 6 C64 6 74 15 72 32 C70 52 62 70 42 70 C22 70 14 52 12 28 Z" 
+        fill="url(#metalFistGradL)" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Welded Steel Plate on Knuckles -->
+  <rect x="18" y="16" width="48" height="18" rx="4" fill="#e74c3c" stroke="#1a202c" stroke-width="2.5"/>
+  <circle cx="28" cy="25" r="3.5" fill="#ffffff" stroke="#1a202c" stroke-width="1.5"/>
+  <circle cx="42" cy="25" r="3.5" fill="#ffffff" stroke="#1a202c" stroke-width="1.5"/>
+  <circle cx="56" cy="25" r="3.5" fill="#ffffff" stroke="#1a202c" stroke-width="1.5"/>
+
+  <!-- Hydraulic Piston Wrist Cuff -->
+  <rect x="22" y="52" width="36" height="18" rx="3" fill="#f1c40f" stroke="#1a202c" stroke-width="3"/>
+  <line x1="28" y1="58" x2="52" y2="58" stroke="#1a202c" stroke-width="3"/>
+</svg>

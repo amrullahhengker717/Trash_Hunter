@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8hgy7mt1uv6w"]
+
+[ext_resource type="Script" path="res://skrip/test_gym_upgrade.gd" id="1_test"]
+
+[node name="TestGymUpgrade" type="Node"]
+script = ExtResource("1_test")

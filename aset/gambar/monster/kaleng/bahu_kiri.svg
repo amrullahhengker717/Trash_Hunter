@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 60" width="70" height="60">
+  <defs>
+    <radialGradient id="pipeGradL" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#bdc3c7"/>
+      <stop offset="60%" stop-color="#7f8c8d"/>
+      <stop offset="100%" stop-color="#2c3e50"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Left Heavy Metal Pipe Fitting Shoulder -->
+  <circle cx="36" cy="30" r="26" fill="url(#pipeGradL)" stroke="#1a202c" stroke-width="4"/>
+  <!-- Hexagonal Steel Bolt Hub -->
+  <polygon points="36,18 46,24 46,36 36,42 26,36 26,24" fill="#34495e" stroke="#1a202c" stroke-width="2.5"/>
+  <circle cx="36" cy="30" r="5" fill="#f1c40f"/>
+</svg>

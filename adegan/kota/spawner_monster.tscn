@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/sistem_inti/spawner_monster.gd" id="1_spawner"]
+
+[node name="SpawnerMonster" type="Node2D" groups=["spawner_monster"]]
+script = ExtResource("1_spawner")

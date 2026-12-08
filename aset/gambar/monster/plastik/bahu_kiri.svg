@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 60" width="70" height="60">
+  <defs>
+    <radialGradient id="shoulderGradL" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#af7ac5"/>
+      <stop offset="60%" stop-color="#8e44ad"/>
+      <stop offset="100%" stop-color="#5b2c6f"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Left Shoulder Ball / Jug Deltoid -->
+  <circle cx="36" cy="30" r="26" fill="url(#shoulderGradL)" stroke="#1a202c" stroke-width="4"/>
+  <!-- Blue Gallon Cap Accent -->
+  <circle cx="28" cy="24" r="14" fill="#3498db" stroke="#1a202c" stroke-width="2.5"/>
+  <circle cx="28" cy="24" r="6" fill="#2980b9"/>
+  <!-- Specular Reflection -->
+  <path d="M22 14 Q34 8 46 14" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+</svg>

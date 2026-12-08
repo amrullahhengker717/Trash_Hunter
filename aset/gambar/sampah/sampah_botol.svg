@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <ellipse cx="32" cy="58" rx="16" ry="4" fill="#1e2530" opacity="0.3"/>
+  <!-- Bottle body tilted slightly -->
+  <g transform="rotate(15 32 32)">
+    <rect x="24" y="22" width="16" height="30" rx="5" fill="#3498db" opacity="0.85" stroke="#151c24" stroke-width="2.5"/>
+    <!-- Neck -->
+    <rect x="28" y="14" width="8" height="8" fill="#3498db" stroke="#151c24" stroke-width="2"/>
+    <!-- Cap -->
+    <rect x="27" y="10" width="10" height="5" rx="1.5" fill="#e74c3c" stroke="#151c24" stroke-width="2"/>
+    <!-- Label -->
+    <rect x="24" y="32" width="16" height="10" fill="#f1c40f" stroke="#151c24" stroke-width="1.5"/>
+    <!-- Reflection highlight -->
+    <line x1="27" y1="24" x2="27" y2="50" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  </g>
+</svg>

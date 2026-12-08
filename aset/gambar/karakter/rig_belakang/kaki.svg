@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" width="140" height="90">
+  <defs>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#1a252f"/>
+    </linearGradient>
+    <linearGradient id="bootGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8c291"/>
+      <stop offset="100%" stop-color="#e58e26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Contact Shadows -->
+  <ellipse cx="38" cy="85" rx="20" ry="5.5" fill="#1a202c" opacity="0.35"/>
+  <ellipse cx="102" cy="85" rx="20" ry="5.5" fill="#1a202c" opacity="0.35"/>
+
+  <!-- Boxing Trunks / Shorts -->
+  <!-- Thick Gold Elastic Waistband -->
+  <rect x="24" y="0" width="92" height="15" rx="3" fill="#f1c40f" stroke="#1a202c" stroke-width="3"/>
+  <rect x="28" y="3" width="84" height="4" fill="#ffffff" opacity="0.6"/>
+  <rect x="62" y="3" width="16" height="9" rx="2" fill="#d35400"/>
+  <!-- Drawstring tie -->
+  <path d="M68 12 Q70 17 66 20 M72 12 Q70 17 74 20" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+  <!-- Left Trunk Leg (Orthodox front foot stance) -->
+  <path d="M25 15 L18 48 C18 51 64 51 62 48 L58 15 Z" fill="url(#trunkGrad)" stroke="#1a202c" stroke-width="3"/>
+  <!-- Gold Side Stripe & White Piping -->
+  <line x1="23" y1="16" x2="19" y2="46" stroke="#f1c40f" stroke-width="3"/>
+  <line x1="20" y1="46" x2="62" y2="46" stroke="#ffffff" stroke-width="3"/>
+
+  <!-- Right Trunk Leg (Orthodox rear anchor foot) -->
+  <path d="M78 15 L74 48 C74 51 120 51 117 48 L111 15 Z" fill="url(#trunkGrad)" stroke="#1a202c" stroke-width="3"/>
+  <!-- Gold Side Stripe & White Piping -->
+  <line x1="113" y1="16" x2="116" y2="46" stroke="#f1c40f" stroke-width="3"/>
+  <line x1="75" y1="46" x2="117" y2="46" stroke="#ffffff" stroke-width="3"/>
+
+  <!-- Athletic Calves & Achilles Tendons -->
+  <path d="M29 49 C25 58 27 68 31 74 L47 74 C51 68 53 58 49 49 Z" fill="url(#skinGrad)" stroke="#1a202c" stroke-width="2.5"/>
+  <line x1="39" y1="56" x2="39" y2="72" stroke="#d35400" stroke-width="2" stroke-linecap="round"/>
+
+  <path d="M87 49 C83 58 85 68 89 74 L105 74 C109 68 111 58 107 49 Z" fill="url(#skinGrad)" stroke="#1a202c" stroke-width="2.5"/>
+  <line x1="97" y1="56" x2="97" y2="72" stroke="#d35400" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- High-Top Boxing Boots (Left) -->
+  <path d="M25 70 L25 83 L51 83 L51 70 Z" fill="url(#bootGrad)" stroke="#1a202c" stroke-width="2.5"/>
+  <rect x="23" y="81" width="30" height="5" rx="2" fill="#1a202c"/>
+  <line x1="30" y1="73" x2="46" y2="73" stroke="#ffffff" stroke-width="2"/>
+  <line x1="32" y1="77" x2="44" y2="77" stroke="#ffffff" stroke-width="2"/>
+  <!-- Gold Ankle Support Band -->
+  <rect x="26" y="69" width="24" height="3" fill="#f1c40f"/>
+
+  <!-- High-Top Boxing Boots (Right) -->
+  <path d="M83 70 L83 83 L109 83 L109 70 Z" fill="url(#bootGrad)" stroke="#1a202c" stroke-width="2.5"/>
+  <rect x="81" y="81" width="30" height="5" rx="2" fill="#1a202c"/>
+  <line x1="88" y1="73" x2="104" y2="73" stroke="#ffffff" stroke-width="2"/>
+  <line x1="90" y1="77" x2="102" y2="77" stroke="#ffffff" stroke-width="2"/>
+  <!-- Gold Ankle Support Band -->
+  <rect x="84" y="69" width="24" height="3" fill="#f1c40f"/>
+</svg>

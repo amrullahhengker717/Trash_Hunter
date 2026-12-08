@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- Soft Contact Shadows under Curbs -->
+    <linearGradient id="curb_shadow_h" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="curb_shadow_v" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Japanese Green Safety Shoulder Paint (Midori no Rokata) -->
+    <linearGradient id="green_shoulder_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. BASE ASPHALT ROADWAY WITH NATURAL URBAN TONE VARIATION -->
+  <rect x="0" y="0" width="800" height="800" fill="#333d47"/>
+  
+  <!-- Subtle Asphalt Maintenance Patch (Gives authentic weathered city character) -->
+  <rect x="300" y="340" width="190" height="120" rx="4" fill="#2b333c" opacity="0.6"/>
+  <rect x="290" y="590" width="100" height="80" rx="3" fill="#283039" opacity="0.5"/>
+
+  <!-- 2. FOUR EXPANDED CORNER SIDEWALKS (280px x 280px quadrants) -->
+  <!-- NW Sidewalk (Residential Block Corner) -->
+  <path d="M 0 0 L 280 0 L 280 254 Q 280 280 254 280 L 0 280 Z" fill="#dcdde1" stroke="#8395a7" stroke-width="1.5"/>
+  <!-- NW Paver Grid Lines (Soft architectural 70px paving slabs) -->
+  <line x1="70" y1="0" x2="70" y2="280" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="140" y1="0" x2="140" y2="280" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="210" y1="0" x2="210" y2="280" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="0" y1="70" x2="280" y2="70" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="0" y1="140" x2="280" y2="140" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="0" y1="210" x2="280" y2="210" stroke="#c8d6e5" stroke-width="1.2"/>
+
+  <!-- NE Sidewalk (Commercial Konbini Corner) -->
+  <path d="M 520 0 L 800 0 L 800 280 L 546 280 Q 520 280 520 254 Z" fill="#dcdde1" stroke="#8395a7" stroke-width="1.5"/>
+  <line x1="590" y1="0" x2="590" y2="280" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="660" y1="0" x2="660" y2="280" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="730" y1="0" x2="730" y2="280" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="520" y1="70" x2="800" y2="70" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="520" y1="140" x2="800" y2="140" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="520" y1="210" x2="800" y2="210" stroke="#c8d6e5" stroke-width="1.2"/>
+
+  <!-- SW Sidewalk (Sakura Park Corner) -->
+  <path d="M 0 520 L 254 520 Q 280 520 280 546 L 280 800 L 0 800 Z" fill="#dcdde1" stroke="#8395a7" stroke-width="1.5"/>
+  <line x1="70" y1="520" x2="70" y2="800" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="140" y1="520" x2="140" y2="800" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="210" y1="520" x2="210" y2="800" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="0" y1="590" x2="280" y2="590" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="0" y1="660" x2="280" y2="660" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="0" y1="730" x2="280" y2="730" stroke="#c8d6e5" stroke-width="1.2"/>
+
+  <!-- SE Sidewalk (Utility Pole Corner) -->
+  <path d="M 546 520 L 800 520 L 800 800 L 520 800 L 520 546 Q 520 520 546 520 Z" fill="#dcdde1" stroke="#8395a7" stroke-width="1.5"/>
+  <line x1="590" y1="520" x2="590" y2="800" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="660" y1="520" x2="660" y2="800" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="730" y1="520" x2="730" y2="800" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="520" y1="590" x2="800" y2="590" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="520" y1="660" x2="800" y2="660" stroke="#c8d6e5" stroke-width="1.2"/>
+  <line x1="520" y1="730" x2="800" y2="730" stroke="#c8d6e5" stroke-width="1.2"/>
+
+  <!-- 3. JAPANESE GREEN PEDESTRIAN SAFETY CURB BANDS (Midori no Rokata) -->
+  <!-- Curved green safety borders running along sidewalk radii -->
+  <path d="M 278 0 L 278 254 Q 278 278 254 278 L 0 278 L 0 286 L 256 286 Q 286 286 286 256 L 286 0 Z" fill="url(#green_shoulder_grad)"/>
+  <path d="M 522 0 L 522 254 Q 522 278 546 278 L 800 278 L 800 286 L 544 286 Q 514 286 514 256 L 514 0 Z" fill="url(#green_shoulder_grad)"/>
+  <path d="M 0 514 L 254 514 Q 278 514 278 546 L 278 800 L 286 800 L 286 544 Q 286 514 256 514 L 0 514 Z" fill="url(#green_shoulder_grad)"/>
+  <path d="M 800 514 L 546 514 Q 522 514 522 546 L 522 800 L 514 800 L 514 544 Q 514 514 544 514 L 800 514 Z" fill="url(#green_shoulder_grad)"/>
+
+  <!-- 4. GRANITE CURB STONES WITH DRAINAGE GUTTERS -->
+  <path d="M 276 0 L 276 254 Q 276 276 254 276 L 0 276" fill="none" stroke="#718093" stroke-width="4"/>
+  <path d="M 524 0 L 524 254 Q 524 276 546 276 L 800 276" fill="none" stroke="#718093" stroke-width="4"/>
+  <path d="M 0 524 L 254 524 Q 276 524 276 546 L 276 800" fill="none" stroke="#718093" stroke-width="4"/>
+  <path d="M 800 524 L 546 524 Q 524 524 524 546 L 524 800" fill="none" stroke="#718093" stroke-width="4"/>
+
+  <!-- Steel Drainage Grates along Curbs -->
+  <g id="drainage_grates" stroke="#1e293b" stroke-width="1.2">
+    <rect x="268" y="30" width="7" height="46" rx="1" fill="#64748b"/>
+    <rect x="30" y="268" width="46" height="7" rx="1" fill="#64748b"/>
+    <rect x="525" y="30" width="7" height="46" rx="1" fill="#64748b"/>
+    <rect x="724" y="268" width="46" height="7" rx="1" fill="#64748b"/>
+    <rect x="268" y="724" width="7" height="46" rx="1" fill="#64748b"/>
+    <rect x="30" y="525" width="46" height="7" rx="1" fill="#64748b"/>
+    <rect x="525" y="724" width="7" height="46" rx="1" fill="#64748b"/>
+    <rect x="724" y="525" width="46" height="7" rx="1" fill="#64748b"/>
+  </g>
+
+  <!-- 5. YELLOW TACTILE BRAILLE BLOCKS (TENJI BUROKKU) -->
+  <!-- NW -->
+  <rect x="250" y="90" width="14" height="135" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <rect x="90" y="250" width="135" height="14" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <path d="M 250 225 Q 250 250 225 250" stroke="#facc15" stroke-width="14" fill="none"/>
+  
+  <!-- NE -->
+  <rect x="536" y="90" width="14" height="135" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <rect x="575" y="250" width="135" height="14" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <path d="M 550 225 Q 550 250 575 250" stroke="#facc15" stroke-width="14" fill="none"/>
+
+  <!-- SW -->
+  <rect x="250" y="575" width="14" height="135" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <rect x="90" y="536" width="135" height="14" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <path d="M 250 575 Q 250 550 225 550" stroke="#facc15" stroke-width="14" fill="none"/>
+
+  <!-- SE -->
+  <rect x="536" y="575" width="14" height="135" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <rect x="575" y="536" width="135" height="14" rx="1" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <path d="M 550 575 Q 550 550 575 550" stroke="#facc15" stroke-width="14" fill="none"/>
+
+  <!-- 6. JAPANESE CAST-IRON MANHOLE COVERS IN STREET -->
+  <!-- Main Street Manhole Cover (Tokyo Sakura Crest Pattern) -->
+  <g id="street_manhole_main" transform="translate(400, 395)">
+    <circle cx="0" cy="0" r="24" fill="#475569" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="0" cy="0" r="20" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="0" cy="0" r="6" fill="#f59e0b" stroke="#1e293b" stroke-width="0.8"/>
+    <!-- Sakura 4-Petal Stencil -->
+    <path d="M 0 -15 Q -5 -7 0 0 Q 5 -7 0 -15 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="0.8"/>
+    <path d="M 0 15 Q -5 7 0 0 Q 5 7 0 15 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="0.8"/>
+    <path d="M -15 0 Q -7 -5 0 0 Q -7 5 -15 0 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="0.8"/>
+    <path d="M 15 0 Q 7 -5 0 0 Q 7 5 15 0 Z" fill="#f43f5e" stroke="#1e293b" stroke-width="0.8"/>
+  </g>
+
+  <!-- Small Water Utility Valve Box (Square Yellow Flap) -->
+  <g id="water_valve" transform="translate(340, 480)">
+    <rect x="-8" y="-8" width="16" height="16" rx="2" fill="#ca8a04" stroke="#1e293b" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="4" fill="#eab308"/>
+  </g>
+
+  <!-- 7. JAPANESE PEDESTRIAN ZEBRA CROSSINGS (Crisp, High-Contrast White) -->
+  <!-- North Zebra Cross (Y=244 to 276, X=280 to 520) -->
+  <g id="zebra_north_refined">
+    <line x1="295" y1="244" x2="295" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="320" y1="244" x2="320" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="345" y1="244" x2="345" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="370" y1="244" x2="370" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="395" y1="244" x2="395" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="420" y1="244" x2="420" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="445" y1="244" x2="445" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="470" y1="244" x2="470" y2="276" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="495" y1="244" x2="495" y2="276" stroke="#f8fafc" stroke-width="14"/>
+  </g>
+
+  <!-- South Zebra Cross (Y=524 to 556, X=280 to 520) -->
+  <g id="zebra_south_refined">
+    <line x1="295" y1="524" x2="295" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="320" y1="524" x2="320" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="345" y1="524" x2="345" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="370" y1="524" x2="370" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="395" y1="524" x2="395" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="420" y1="524" x2="420" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="445" y1="524" x2="445" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="470" y1="524" x2="470" y2="556" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="495" y1="524" x2="495" y2="556" stroke="#f8fafc" stroke-width="14"/>
+  </g>
+
+  <!-- West Zebra Cross (X=244 to 276, Y=280 to 520) -->
+  <g id="zebra_west_refined">
+    <line x1="244" y1="295" x2="276" y2="295" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="320" x2="276" y2="320" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="345" x2="276" y2="345" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="370" x2="276" y2="370" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="395" x2="276" y2="395" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="420" x2="276" y2="420" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="445" x2="276" y2="445" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="470" x2="276" y2="470" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="244" y1="495" x2="276" y2="495" stroke="#f8fafc" stroke-width="14"/>
+  </g>
+
+  <!-- East Zebra Cross (X=524 to 556, Y=280 to 520) -->
+  <g id="zebra_east_refined">
+    <line x1="524" y1="295" x2="556" y2="295" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="320" x2="556" y2="320" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="345" x2="556" y2="345" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="370" x2="556" y2="370" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="395" x2="556" y2="395" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="420" x2="556" y2="420" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="445" x2="556" y2="445" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="470" x2="556" y2="470" stroke="#f8fafc" stroke-width="14"/>
+    <line x1="524" y1="495" x2="556" y2="495" stroke="#f8fafc" stroke-width="14"/>
+  </g>
+
+  <!-- 8. STOP BARS (Solid White Transverse Stop Lines) -->
+  <rect x="290" y="228" width="105" height="7" fill="#f8fafc"/>
+  <rect x="405" y="565" width="105" height="7" fill="#f8fafc"/>
+  <rect x="228" y="405" width="7" height="105" fill="#f8fafc"/>
+  <rect x="565" y="290" width="7" height="105" fill="#f8fafc"/>
+
+  <!-- 9. ICONIC JAPANESE ROAD MARKINGS: DIAMOND PEDESTRIAN ADVANCE WARNING (◇) -->
+  <!-- Painted on the road approach to warn drivers of an upcoming pedestrian crossing -->
+  <g id="diamond_pedestrian_warning" fill="none" stroke="#f8fafc" stroke-width="6" opacity="0.9">
+    <!-- North Road Diamond -->
+    <polygon points="460,110 445,145 460,180 475,145"/>
+    <!-- South Road Diamond -->
+    <polygon points="340,690 325,725 340,760 355,725"/>
+  </g>
+
+  <!-- 10. SPEED LIMIT "30" STENCIL (Crisp Vector Paths on South Road) -->
+  <g id="speed_limit_30_refined" transform="translate(440, 630)" fill="#f8fafc" opacity="0.9">
+    <!-- Number 3 -->
+    <path d="M 0 0 L 22 0 Q 30 0 30 14 Q 30 20 22 22 Q 32 24 32 38 Q 32 50 20 50 L 0 50 L 0 42 L 18 42 Q 24 42 24 36 Q 24 30 16 30 L 8 30 L 8 22 L 16 22 Q 22 22 22 14 Q 22 8 16 8 L 0 8 Z"/>
+    <!-- Number 0 -->
+    <path d="M 38 0 L 56 0 Q 68 0 68 25 Q 68 50 56 50 L 38 50 Q 26 50 26 25 Q 26 0 38 0 Z M 42 8 Q 34 8 34 25 Q 34 42 42 42 L 52 42 Q 60 42 60 25 Q 60 8 52 8 Z"/>
+  </g>
+
+  <!-- 11. DASHED CENTER LANE DIVIDERS -->
+  <line x1="400" y1="0" x2="400" y2="220" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24, 16"/>
+  <line x1="400" y1="580" x2="400" y2="800" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24, 16"/>
+  <line x1="0" y1="400" x2="220" y2="400" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24, 16"/>
+  <line x1="580" y1="400" x2="800" y2="400" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24, 16"/>
+</svg>

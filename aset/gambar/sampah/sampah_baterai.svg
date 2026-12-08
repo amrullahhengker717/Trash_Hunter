@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <ellipse cx="32" cy="58" rx="16" ry="4" fill="#1e2530" opacity="0.3"/>
+  <g transform="rotate(-20 32 32)">
+    <!-- Positive Terminal Top -->
+    <rect x="28" y="12" width="8" height="5" rx="2" fill="#95a5a6" stroke="#151c24" stroke-width="2"/>
+    <!-- Cylinder Body -->
+    <rect x="22" y="17" width="20" height="36" rx="4" fill="#34495e" stroke="#151c24" stroke-width="2.5"/>
+    <!-- Warning Gold Band -->
+    <rect x="22" y="17" width="20" height="12" rx="2" fill="#e67e22" stroke="#151c24" stroke-width="2"/>
+    <!-- Danger Symbol / Bolt -->
+    <path d="M33 34 L29 42 L33 42 L31 48 L37 40 L33 40 Z" fill="#e74c3c" stroke="#ffffff" stroke-width="0.8"/>
+    <text x="26" y="26" font-size="8" font-family="sans-serif" font-weight="bold" fill="#ffffff">+</text>
+  </g>
+</svg>

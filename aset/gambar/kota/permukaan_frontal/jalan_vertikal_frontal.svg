@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 350" width="320" height="350">
+  <!-- Seamless Connecting Vertical Avenue (Frontal 2.5D) -->
+  <!-- Left Sidewalk -->
+  <rect x="0" y="0" width="56" height="350" fill="#c2c7cb" stroke="#95a5a6" stroke-width="1.5"/>
+  <rect x="38" y="0" width="14" height="350" fill="#f1c40f"/>
+  <line x1="56" y1="0" x2="56" y2="350" stroke="#2c3e50" stroke-width="3"/>
+
+  <!-- Asphalt Roadway (Exactly 208px wide, seamlessly matching T-junction branch) -->
+  <rect x="56" y="0" width="208" height="350" fill="#47545e"/>
+  
+  <!-- Right Sidewalk -->
+  <rect x="264" y="0" width="56" height="350" fill="#c2c7cb" stroke="#95a5a6" stroke-width="1.5"/>
+  <rect x="268" y="0" width="14" height="350" fill="#f1c40f"/>
+  <line x1="264" y1="0" x2="264" y2="350" stroke="#2c3e50" stroke-width="3"/>
+
+  <!-- Road Edge Solid White Lines -->
+  <line x1="68" y1="0" x2="68" y2="350" stroke="#f0f3f4" stroke-width="3"/>
+  <line x1="252" y1="0" x2="252" y2="350" stroke="#f0f3f4" stroke-width="3"/>
+
+  <!-- Center Dashed Lane Divider -->
+  <line x1="160" y1="0" x2="160" y2="350" stroke="#f0f3f4" stroke-width="5" stroke-dasharray="28,22"/>
+</svg>

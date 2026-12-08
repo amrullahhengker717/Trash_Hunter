@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <defs>
+    <linearGradient id="petPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9b59b6"/>
+      <stop offset="50%" stop-color="#8e44ad"/>
+      <stop offset="100%" stop-color="#5b2c6f"/>
+    </linearGradient>
+    <linearGradient id="petBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3498db" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#2980b9" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Massive Muscular Slime / PET Bottle Torso -->
+  <path d="M25 20 C10 45 15 95 35 112 C60 120 100 120 125 112 C145 95 150 45 135 20 C105 12 55 12 25 20 Z" 
+        fill="url(#petPurple)" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Entangled Crushed Plastic Bottles in Chest -->
+  <rect x="42" y="32" width="28" height="48" rx="6" transform="rotate(-15 42 32)" fill="url(#petBlue)" stroke="#1a202c" stroke-width="2.5"/>
+  <rect x="88" y="28" width="26" height="52" rx="6" transform="rotate(18 88 28)" fill="url(#petBlue)" stroke="#1a202c" stroke-width="2.5"/>
+
+  <!-- Warning Toxic Yellow Hazard Tape Across Chest -->
+  <path d="M22 62 L138 78 L136 92 L20 76 Z" fill="#f1c40f" stroke="#1a202c" stroke-width="2.5" opacity="0.95"/>
+  <!-- Hazard Diagonal Stripes -->
+  <path d="M36 64 L46 65 L32 78 L22 76 Z M64 68 L74 69 L60 82 L50 81 Z M92 72 L102 73 L88 86 L78 85 Z M120 76 L130 77 L116 90 L106 89 Z" fill="#1a202c"/>
+
+  <!-- Chest Muscle / Abdominal Slime Creases -->
+  <path d="M50 35 Q80 48 110 35" stroke="#4a235a" stroke-width="3" fill="none"/>
+  <line x1="80" y1="42" x2="80" y2="105" stroke="#4a235a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Translucent Slime Highlights -->
+  <path d="M35 30 Q50 24 80 24 Q110 24 125 30" stroke="#d2b4de" stroke-width="3" fill="none" opacity="0.7"/>
+</svg>

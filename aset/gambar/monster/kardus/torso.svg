@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <defs>
+    <linearGradient id="cardboardBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e67e22"/>
+      <stop offset="40%" stop-color="#d35400"/>
+      <stop offset="100%" stop-color="#a04000"/>
+    </linearGradient>
+    <linearGradient id="tapeYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="100%" stop-color="#d68910"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Heavy Reinforced Cardboard Chest Plate -->
+  <rect x="25" y="15" width="110" height="96" rx="8" fill="url(#cardboardBase)" stroke="#1a202c" stroke-width="4"/>
+  <rect x="30" y="20" width="100" height="86" rx="5" fill="#e67e22" stroke="#a04000" stroke-width="2"/>
+
+  <!-- Corrugated Texture Lines (Vertical Ribs) -->
+  <line x1="42" y1="22" x2="42" y2="104" stroke="#ba4c00" stroke-width="2" opacity="0.6"/>
+  <line x1="54" y1="22" x2="54" y2="104" stroke="#ba4c00" stroke-width="2" opacity="0.6"/>
+  <line x1="66" y1="22" x2="66" y2="104" stroke="#ba4c00" stroke-width="2" opacity="0.6"/>
+  <line x1="94" y1="22" x2="94" y2="104" stroke="#ba4c00" stroke-width="2" opacity="0.6"/>
+  <line x1="106" y1="22" x2="106" y2="104" stroke="#ba4c00" stroke-width="2" opacity="0.6"/>
+  <line x1="118" y1="22" x2="118" y2="104" stroke="#ba4c00" stroke-width="2" opacity="0.6"/>
+
+  <!-- Industrial Packaging Tape Cross -->
+  <rect x="72" y="15" width="16" height="96" fill="url(#tapeYellow)" opacity="0.85" stroke="#1a202c" stroke-width="2"/>
+  <rect x="25" y="55" width="110" height="16" fill="url(#tapeYellow)" opacity="0.85" stroke="#1a202c" stroke-width="2"/>
+
+  <!-- Stamped "FRAGILE / THIS SIDE UP" Arrows -->
+  <g transform="translate(42, 74)">
+    <line x1="0" y1="18" x2="0" y2="0" stroke="#7e3800" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-6 8 L0 0 L6 8" stroke="#7e3800" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(118, 74)">
+    <line x1="0" y1="18" x2="0" y2="0" stroke="#7e3800" stroke-width="3" stroke-linecap="round"/>
+    <path d="M-6 8 L0 0 L6 8" stroke="#7e3800" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

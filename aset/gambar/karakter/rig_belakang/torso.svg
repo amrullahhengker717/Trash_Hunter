@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" width="120" height="90">
+  <defs>
+    <linearGradient id="jerseyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ecc71"/>
+      <stop offset="100%" stop-color="#219653"/>
+    </linearGradient>
+    <linearGradient id="muscleShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b7a43" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#145a32" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Athletic V-Taper Muscular Torso -->
+  <path d="M14 8 C10 26 18 64 26 86 C32 89 88 89 94 86 C102 64 110 26 106 8 C90 4 30 4 14 8 Z" 
+        fill="url(#jerseyGrad)" stroke="#1a202c" stroke-width="3.5" stroke-linejoin="round"/>
+
+  <!-- Scapula & Trapezius Muscle Contours -->
+  <path d="M28 14 C42 22 52 24 60 24 C68 24 78 22 92 14" stroke="#1b7a43" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M32 26 C42 42 46 56 40 68" stroke="#1b7a43" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M88 26 C78 42 74 56 80 68" stroke="#1b7a43" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Spine Center Channel -->
+  <line x1="60" y1="24" x2="60" y2="80" stroke="#145a32" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Back Emblem: Recycle Champion Shield -->
+  <ellipse cx="60" cy="46" rx="14" ry="14" fill="#ffffff" stroke="#1a202c" stroke-width="2"/>
+  <path d="M60 36 L66 48 L54 48 Z" fill="#219653"/>
+  <circle cx="60" cy="44" r="3.5" fill="#ffffff"/>
+
+  <!-- Athletic Jersey White Edge Piping -->
+  <path d="M15 8 C19 22 21 36 17 46" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.9"/>
+  <path d="M105 8 C101 22 99 36 103 46" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.9"/>
+
+  <!-- Waist Elastic Hem with Gold Piping -->
+  <line x1="26" y1="84" x2="94" y2="84" stroke="#1a202c" stroke-width="3"/>
+  <line x1="28" y1="81" x2="92" y2="81" stroke="#f1c40f" stroke-width="2"/>
+</svg>

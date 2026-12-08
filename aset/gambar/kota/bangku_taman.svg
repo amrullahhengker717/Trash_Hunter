@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" width="100" height="60">
+  <defs>
+    <linearGradient id="slatWood_ref" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="60%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Drop Shadow -->
+  <ellipse cx="50" cy="56" rx="42" ry="4" fill="#1e272e" opacity="0.25"/>
+
+  <!-- Black Cast Iron Legs & Armrests (Soft Slate) -->
+  <!-- Left Leg & Armrest -->
+  <path d="M16 22 L16 54 L19 54 L20 38 L30 38 L30 54 L33 54 L32 34 L21 34 L20 22 Z" fill="#1e293b"/>
+  <!-- Right Leg & Armrest -->
+  <path d="M78 22 L78 54 L81 54 L82 38 L92 38 L92 54 L95 54 L94 34 L83 34 L82 22 Z" fill="#1e293b"/>
+
+  <!-- Backrest Slats (Wood with Warm Bevel) -->
+  <rect x="12" y="14" width="76" height="5" rx="1" fill="url(#slatWood_ref)" stroke="#78350f" stroke-width="1"/>
+  <rect x="12" y="21" width="76" height="5" rx="1" fill="url(#slatWood_ref)" stroke="#78350f" stroke-width="1"/>
+  <rect x="12" y="28" width="76" height="5" rx="1" fill="url(#slatWood_ref)" stroke="#78350f" stroke-width="1"/>
+
+  <!-- Seat Slats (Wood in 60° Oblique View) -->
+  <polygon points="10,34 90,34 92,39 8,39" fill="url(#slatWood_ref)" stroke="#78350f" stroke-width="1"/>
+  <polygon points="8,40 92,40 94,45 6,45" fill="url(#slatWood_ref)" stroke="#78350f" stroke-width="1"/>
+</svg>

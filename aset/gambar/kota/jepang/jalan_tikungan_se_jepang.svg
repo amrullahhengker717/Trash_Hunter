@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- Soft Contact Shadows -->
+    <linearGradient id="curb_shadow_corner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Japanese Green Safety Shoulder Paint -->
+    <linearGradient id="green_band_corner" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. BASE ROADWAY ASPHALT -->
+  <rect x="0" y="0" width="800" height="800" fill="#333d47"/>
+
+  <!-- 2. OUTER SIDEWALK (Spanning West and North: X=0..800, Y=0..280 and X=0..280, Y=280..800) -->
+  <!-- Outer Sidewalk Path with 90° Outer Corner Turn -->
+  <path d="M 0 0 L 800 0 L 800 276 L 276 276 L 276 800 L 0 800 Z" fill="#dcdde1" stroke="#8395a7" stroke-width="1.2"/>
+  <g stroke="#c8d6e5" stroke-width="1.2">
+    <!-- North section paver lines -->
+    <line x1="70" y1="0" x2="70" y2="800"/>
+    <line x1="140" y1="0" x2="140" y2="800"/>
+    <line x1="210" y1="0" x2="210" y2="800"/>
+    <line x1="280" y1="0" x2="280" y2="276"/>
+    <line x1="350" y1="0" x2="350" y2="276"/>
+    <line x1="420" y1="0" x2="420" y2="276"/>
+    <line x1="490" y1="0" x2="490" y2="276"/>
+    <line x1="560" y1="0" x2="560" y2="276"/>
+    <line x1="630" y1="0" x2="630" y2="276"/>
+    <line x1="700" y1="0" x2="700" y2="276"/>
+    <line x1="770" y1="0" x2="770" y2="276"/>
+    <!-- Horizontal paver lines -->
+    <line x1="0" y1="70" x2="800" y2="70"/>
+    <line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="210" x2="800" y2="210"/>
+    <line x1="0" y1="280" x2="276" y2="280"/>
+    <line x1="0" y1="350" x2="276" y2="350"/>
+    <line x1="0" y1="420" x2="276" y2="420"/>
+    <line x1="0" y1="490" x2="276" y2="490"/>
+    <line x1="0" y1="560" x2="276" y2="560"/>
+    <line x1="0" y1="630" x2="276" y2="630"/>
+    <line x1="0" y1="700" x2="276" y2="700"/>
+    <line x1="0" y1="770" x2="276" y2="770"/>
+  </g>
+
+  <!-- Outer Green Safety Curb Band -->
+  <path d="M 800 278 L 278 278 L 278 800 L 286 800 L 286 286 L 800 286 Z" fill="url(#green_band_corner)"/>
+  <path d="M 800 276 L 276 276 L 276 800" fill="none" stroke="#718093" stroke-width="4"/>
+
+  <!-- Outer Yellow Tactile Line -->
+  <rect x="0" y="248" width="800" height="12" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <rect x="248" y="260" width="12" height="540" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+
+  <!-- 3. INNER SIDEWALK (SE Corner Quadrant: X=524..800, Y=524..800) -->
+  <path d="M 546 524 L 800 524 L 800 800 L 524 800 L 524 546 Q 524 524 546 524 Z" fill="#dcdde1" stroke="#8395a7" stroke-width="1.2"/>
+  <g stroke="#c8d6e5" stroke-width="1.2">
+    <line x1="590" y1="524" x2="590" y2="800"/>
+    <line x1="660" y1="524" x2="660" y2="800"/>
+    <line x1="730" y1="524" x2="730" y2="800"/>
+    <line x1="524" y1="590" x2="800" y2="590"/>
+    <line x1="524" y1="660" x2="800" y2="660"/>
+    <line x1="524" y1="730" x2="800" y2="730"/>
+  </g>
+  <!-- Inner Green Safety Band -->
+  <path d="M 800 514 L 546 514 Q 514 514 514 546 L 514 800 L 522 800 L 522 546 Q 522 522 546 522 L 800 522 Z" fill="url(#green_band_corner)"/>
+  <path d="M 800 524 L 546 524 Q 524 524 524 546 L 524 800" fill="none" stroke="#718093" stroke-width="4"/>
+  <!-- Inner Yellow Tactile Line -->
+  <rect x="575" y="538" width="225" height="12" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <rect x="538" y="575" width="12" height="225" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+  <path d="M 575 544 Q 544 544 544 575" stroke="#facc15" stroke-width="12" fill="none"/>
+
+  <!-- 4. ROADWAY MARKINGS & CURVED LANE DIVIDER -->
+  <!-- Turning Center Lane Divider (Dashed Arc from South X=400 to East Y=400) -->
+  <path d="M 400 800 L 400 520 Q 400 400 520 400 L 800 400" fill="none" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24, 16"/>
+
+  <!-- Japanese Cast-Iron Manhole Cover in Curve -->
+  <g id="street_manhole_turn" transform="translate(430, 430)">
+    <circle cx="0" cy="0" r="22" fill="#475569" stroke="#1e293b" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="18" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="0" cy="0" r="5" fill="#f59e0b" stroke="#1e293b" stroke-width="0.8"/>
+    <path d="M 0 -13 Q -4 -6 0 0 Q 4 -6 0 -13 Z" fill="#f43f5e"/>
+    <path d="M 0 13 Q -4 6 0 0 Q 4 6 0 13 Z" fill="#f43f5e"/>
+    <path d="M -13 0 Q -6 -4 0 0 Q -6 4 -13 0 Z" fill="#f43f5e"/>
+    <path d="M 13 0 Q 6 -4 0 0 Q 6 4 13 0 Z" fill="#f43f5e"/>
+  </g>
+</svg>

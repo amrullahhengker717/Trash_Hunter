@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 160" width="128" height="160">
+  <defs>
+    <!-- Soft Ambient Ground Shadow -->
+    <radialGradient id="shadow_grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0b1118" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#0b1118" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0b1118" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Athletic Green Jersey Gradient -->
+    <linearGradient id="jersey_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38d39f"/>
+      <stop offset="50%" stop-color="#20bf6b"/>
+      <stop offset="100%" stop-color="#0fb9b1"/>
+    </linearGradient>
+
+    <!-- Satin Navy Trunks Gradient -->
+    <linearGradient id="trunks_grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#1a252f"/>
+    </linearGradient>
+
+    <!-- Gold Waistband Championship Sheen -->
+    <linearGradient id="gold_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="50%" stop-color="#f1c40f"/>
+      <stop offset="100%" stop-color="#e67e22"/>
+    </linearGradient>
+
+    <!-- 14-oz Red Leather Boxing Gloves -->
+    <radialGradient id="glove_grad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff7675"/>
+      <stop offset="45%" stop-color="#d63031"/>
+      <stop offset="100%" stop-color="#961718"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 1. Ambient Drop Shadow -->
+  <ellipse cx="64" cy="153" rx="38" ry="7" fill="url(#shadow_grad)"/>
+
+  <!-- 2. Muscular Athletic Calves & High-Top Boots -->
+  <g id="legs_and_shoes">
+    <!-- Left Calf -->
+    <rect x="42" y="112" width="15" height="24" rx="5" fill="#f8c291" stroke="#2c3e50" stroke-width="2"/>
+    <!-- Right Calf -->
+    <rect x="71" y="112" width="15" height="24" rx="5" fill="#f8c291" stroke="#2c3e50" stroke-width="2"/>
+
+    <!-- High-top Athletic Boots (Left) -->
+    <path d="M40 128 L59 128 L59 146 Q60 152 40 152 Q37 152 38 144 Z" fill="#eb4d4b" stroke="#130f40" stroke-width="2.5"/>
+    <rect x="36" y="148" width="25" height="4" rx="1.5" fill="#ffffff"/>
+    <line x1="43" y1="134" x2="55" y2="134" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="44" y1="139" x2="54" y2="139" stroke="#ffffff" stroke-width="1.5"/>
+
+    <!-- High-top Athletic Boots (Right) -->
+    <path d="M69 128 L88 128 L90 144 Q91 152 71 152 Q69 152 69 146 Z" fill="#eb4d4b" stroke="#130f40" stroke-width="2.5"/>
+    <rect x="67" y="148" width="25" height="4" rx="1.5" fill="#ffffff"/>
+    <line x1="73" y1="134" x2="85" y2="134" stroke="#ffffff" stroke-width="1.5"/>
+    <line x1="74" y1="139" x2="84" y2="139" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+
+  <!-- 3. Satin Navy Boxing Trunks with Gold Trim -->
+  <g id="boxer_trunks">
+    <path d="M38 98 L90 98 L92 120 L73 120 L64 108 L55 120 L36 120 Z" fill="url(#trunks_grad)" stroke="#1a252f" stroke-width="2.5"/>
+    <!-- Gold Trim Hem -->
+    <path d="M36 117 L55 117 L55 120 L36 120 Z" fill="url(#gold_grad)"/>
+    <path d="M73 117 L92 117 L92 120 L73 120 Z" fill="url(#gold_grad)"/>
+    <!-- Gold Waistband -->
+    <rect x="38" y="93" width="52" height="9" rx="2" fill="url(#gold_grad)" stroke="#b7791f" stroke-width="1.5"/>
+    <rect x="60" y="94" width="8" height="7" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- 4. Athletic V-Taper Jersey with Recycle Shield -->
+  <g id="athletic_torso">
+    <path d="M34 52 L94 52 L86 94 L42 94 Z" fill="url(#jersey_grad)" stroke="#130f40" stroke-width="2.5"/>
+    <!-- White Side Panel Piping -->
+    <line x1="39" y1="53" x2="45" y2="93" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <line x1="89" y1="53" x2="83" y2="93" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Recycle Crest / Shield -->
+    <circle cx="64" cy="72" r="14" fill="#ffffff" stroke="#130f40" stroke-width="2"/>
+    <path d="M64 63 L71 75 L57 75 Z" fill="#20bf6b"/>
+    <circle cx="64" cy="72" r="4.5" fill="#ffffff"/>
+  </g>
+
+  <!-- 5. Head, Taper Fade Hair, and Backwards Emerald Snapback -->
+  <g id="head_and_face">
+    <!-- Muscular Athletic Neck -->
+    <rect x="56" y="44" width="16" height="12" fill="#f8c291" stroke="#130f40" stroke-width="1.5"/>
+
+    <!-- Head / Jawline -->
+    <path d="M46 32 C46 48 53 54 64 54 C75 54 82 48 82 32 C82 18 46 18 46 32 Z" fill="#f8c291" stroke="#130f40" stroke-width="2.5"/>
+
+    <!-- Ears -->
+    <circle cx="44" cy="35" r="4.5" fill="#f8c291" stroke="#130f40" stroke-width="1.5"/>
+    <circle cx="84" cy="35" r="4.5" fill="#f8c291" stroke="#130f40" stroke-width="1.5"/>
+
+    <!-- Taper Fade Hair Base -->
+    <path d="M45 28 Q64 16 83 28 Q81 22 64 21 Q47 22 45 28 Z" fill="#2d3436"/>
+
+    <!-- Backwards Snapback Cap (Emerald Green) -->
+    <path d="M44 26 C44 14 84 14 84 26 C80 23 64 22 44 26 Z" fill="#0fb9b1" stroke="#130f40" stroke-width="2"/>
+    <!-- Snapback Visor Facing Backward -->
+    <path d="M42 24 C40 18 50 16 64 16 C78 16 88 18 86 24 Z" fill="#20bf6b" stroke="#130f40" stroke-width="1.5"/>
+    <!-- Snapback Plastic Strap -->
+    <rect x="58" y="27" width="12" height="4" rx="2" fill="#2d3436"/>
+
+    <!-- Determined Boxer Eyes -->
+    <ellipse cx="55" cy="36" rx="3.5" ry="3" fill="#130f40"/>
+    <ellipse cx="73" cy="36" rx="3.5" ry="3" fill="#130f40"/>
+    <circle cx="56" cy="35" r="1.2" fill="#ffffff"/>
+    <circle cx="74" cy="35" r="1.2" fill="#ffffff"/>
+
+    <!-- Eyebrows (Focused & Energetic) -->
+    <line x1="51" y1="31" x2="58" y2="33" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/>
+    <line x1="77" y1="31" x2="70" y2="33" stroke="#2d3436" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Confident Boxer Smirk -->
+    <path d="M59 44 Q64 48 69 44" stroke="#130f40" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- 6. Sculpted Shoulders & 14-oz Red Leather Boxing Gloves -->
+  <g id="boxing_gloves">
+    <!-- Left Shoulder Deltoid & Arm -->
+    <ellipse cx="30" cy="56" rx="8" ry="10" fill="#f8c291" stroke="#130f40" stroke-width="2"/>
+    <path d="M26 62 L22 75 L30 78 L34 65 Z" fill="#f8c291" stroke="#130f40" stroke-width="2"/>
+    <!-- White Wrist Wrap Left -->
+    <rect x="18" y="72" width="14" height="6" rx="2" fill="#ffffff" stroke="#130f40" stroke-width="1.5"/>
+    <!-- Left Glove -->
+    <circle cx="20" cy="85" r="16" fill="url(#glove_grad)" stroke="#130f40" stroke-width="2.5"/>
+    <circle cx="28" cy="80" r="7" fill="url(#glove_grad)" stroke="#130f40" stroke-width="2"/>
+    <ellipse cx="16" cy="81" rx="4" ry="2" fill="#ffffff" opacity="0.4" transform="rotate(-30 16 81)"/>
+
+    <!-- Right Shoulder Deltoid & Arm -->
+    <ellipse cx="98" cy="56" rx="8" ry="10" fill="#f8c291" stroke="#130f40" stroke-width="2"/>
+    <path d="M102 62 L106 75 L98 78 L94 65 Z" fill="#f8c291" stroke="#130f40" stroke-width="2"/>
+    <!-- White Wrist Wrap Right -->
+    <rect x="96" y="72" width="14" height="6" rx="2" fill="#ffffff" stroke="#130f40" stroke-width="1.5"/>
+    <!-- Right Glove -->
+    <circle cx="108" cy="85" r="16" fill="url(#glove_grad)" stroke="#130f40" stroke-width="2.5"/>
+    <circle cx="100" cy="80" r="7" fill="url(#glove_grad)" stroke="#130f40" stroke-width="2"/>
+    <ellipse cx="104" cy="81" rx="4" ry="2" fill="#ffffff" opacity="0.4" transform="rotate(-30 104 81)"/>
+  </g>
+</svg>

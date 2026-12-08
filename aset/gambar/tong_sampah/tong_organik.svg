@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" width="96" height="120">
+  <ellipse cx="48" cy="112" rx="36" ry="6" fill="#1e2530" opacity="0.35"/>
+  <!-- Lid -->
+  <path d="M16 30 L48 20 L80 30 L76 38 L20 38 Z" fill="#27ae60" stroke="#151c24" stroke-width="3"/>
+  <rect x="40" y="14" width="16" height="8" rx="3" fill="#1e8449" stroke="#151c24" stroke-width="2.5"/>
+  <!-- Can Body -->
+  <path d="M20 38 L26 108 C26 112 70 112 70 108 L76 38 Z" fill="#2ecc71" stroke="#151c24" stroke-width="3"/>
+  <!-- Wheels -->
+  <circle cx="22" cy="106" r="8" fill="#34495e" stroke="#151c24" stroke-width="2.5"/>
+  <circle cx="74" cy="106" r="8" fill="#34495e" stroke="#151c24" stroke-width="2.5"/>
+  <!-- Leaf Icon / Organik text -->
+  <circle cx="48" cy="66" r="16" fill="#ffffff" stroke="#151c24" stroke-width="2"/>
+  <!-- Leaf -->
+  <path d="M48 56 Q58 64 54 74 Q44 76 42 66 Q44 58 48 56 Z" fill="#27ae60" stroke="#151c24" stroke-width="1.5"/>
+  <line x1="45" y1="72" x2="52" y2="60" stroke="#ffffff" stroke-width="1.5"/>
+  <rect x="26" y="88" width="44" height="14" rx="3" fill="#1e8449" stroke="#151c24" stroke-width="1.5"/>
+  <text x="48" y="98" font-size="8" font-family="sans-serif" font-weight="bold" fill="#ffffff" text-anchor="middle">ORGANIK</text>
+</svg>

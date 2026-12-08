@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <ellipse cx="32" cy="58" rx="18" ry="4" fill="#1e2530" opacity="0.3"/>
+  <!-- Apple Core -->
+  <path d="M22 18 C22 10 42 10 42 18 C36 28 36 36 42 46 C42 54 22 54 22 46 C28 36 28 28 22 18 Z" fill="#f5eef8" stroke="#151c24" stroke-width="3"/>
+  <!-- Top and Bottom Apple Flesh (Red) -->
+  <path d="M22 18 C22 12 42 12 42 18 C38 20 26 20 22 18 Z" fill="#e74c3c" stroke="#151c24" stroke-width="2"/>
+  <path d="M22 46 C22 52 42 52 42 46 C38 44 26 44 22 46 Z" fill="#e74c3c" stroke="#151c24" stroke-width="2"/>
+  <!-- Seeds -->
+  <ellipse cx="30" cy="30" rx="2" ry="3" fill="#3e2723"/>
+  <ellipse cx="34" cy="34" rx="2" ry="3" fill="#3e2723"/>
+  <!-- Stem and Leaf -->
+  <path d="M32 14 Q34 6 38 4" stroke="#5d4037" stroke-width="2.5" fill="none"/>
+  <path d="M34 8 Q44 6 42 12 Q36 12 34 8 Z" fill="#2ecc71" stroke="#151c24" stroke-width="1.5"/>
+</svg>

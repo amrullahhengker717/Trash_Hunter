@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/pemilahan/arena_pemilahan.gd" id="1_arena"]
+[ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_organik.svg" id="2_tong_org"]
+[ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_anorganik.svg" id="3_tong_anorg"]
+[ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_residu.svg" id="4_tong_res"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.12, 0.15, 0.2, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.3, 0.7, 0.5, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+shadow_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_judul"]
+font_size = 22
+font_color = Color(0.2, 0.9, 0.5, 1)
+outline_size = 4
+outline_color = Color(0.05, 0.08, 0.1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_feed"]
+font_size = 15
+outline_size = 3
+outline_color = Color(0.05, 0.08, 0.1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sub"]
+font_size = 13
+font_color = Color(0.85, 0.9, 0.95, 1)
+
+[node name="ArenaPemilahan" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_arena")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -440.0
+offset_top = -270.0
+offset_right = 440.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="JudulLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "♻️ ARENA PEMILAHAN SAMPAH KOTA"
+label_settings = SubResource("LabelSettings_judul")
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "Pilih satu sampah dari tas di bawah, lalu klik tong yang sesuai!"
+label_settings = SubResource("LabelSettings_feed")
+horizontal_alignment = 1
+
+[node name="AreaTong" type="HBoxContainer" parent="PanelContainer/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="VBoxOrganik" type="VBoxContainer" parent="PanelContainer/VBox/AreaTong"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="BtnTongOrganik" type="Button" parent="PanelContainer/VBox/AreaTong/VBoxOrganik"]
+custom_minimum_size = Vector2(140, 160)
+layout_mode = 2
+icon = ExtResource("2_tong_org")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="DescOrg" type="Label" parent="PanelContainer/VBox/AreaTong/VBoxOrganik"]
+layout_mode = 2
+text = "ORGANIK\n(Sisa Makanan, Daun)"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="VBoxAnorganik" type="VBoxContainer" parent="PanelContainer/VBox/AreaTong"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="BtnTongAnorganik" type="Button" parent="PanelContainer/VBox/AreaTong/VBoxAnorganik"]
+custom_minimum_size = Vector2(140, 160)
+layout_mode = 2
+icon = ExtResource("3_tong_anorg")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="DescAnorg" type="Label" parent="PanelContainer/VBox/AreaTong/VBoxAnorganik"]
+layout_mode = 2
+text = "ANORGANIK\n(Plastik, Kaleng, Kertas)"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="VBoxResidu" type="VBoxContainer" parent="PanelContainer/VBox/AreaTong"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="BtnTongResidu" type="Button" parent="PanelContainer/VBox/AreaTong/VBoxResidu"]
+custom_minimum_size = Vector2(140, 160)
+layout_mode = 2
+icon = ExtResource("4_tong_res")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="DescRes" type="Label" parent="PanelContainer/VBox/AreaTong/VBoxResidu"]
+layout_mode = 2
+text = "RESIDU\n(Baterai, Benda Rusak)"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="SubJudulTas" type="Label" parent="PanelContainer/VBox"]
+layout_mode = 2
+text = "🎒 Sampah di Tas Karakter:"
+label_settings = SubResource("LabelSettings_sub")
+horizontal_alignment = 1
+
+[node name="DaftarSampah" type="PanelContainer" parent="PanelContainer/VBox"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="PanelContainer/VBox/DaftarSampah"]
+layout_mode = 2
+
+[node name="HBoxKartu" type="HBoxContainer" parent="PanelContainer/VBox/DaftarSampah/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="KosongLabel" type="Label" parent="PanelContainer/VBox/DaftarSampah"]
+visible = false
+layout_mode = 2
+text = "Tas sampah kosong! Kalahkan monster di kota untuk mendapatkan sampah."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TombolBawah" type="HBoxContainer" parent="PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnTutup" type="Button" parent="PanelContainer/VBox/TombolBawah"]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+text = "🚪 KEMBALI KE KOTA"

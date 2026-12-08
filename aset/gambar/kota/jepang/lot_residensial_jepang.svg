@@ -1,0 +1,250 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 270" width="280" height="270">
+  <defs>
+    <!-- Soft Ambient Ground Contact Shadow -->
+    <radialGradient id="res_ground_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Rooftop Gravel / Membrane Surface -->
+    <linearGradient id="res_roof_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#718093"/>
+      <stop offset="100%" stop-color="#57606f"/>
+    </linearGradient>
+
+    <!-- Salmon Coral Facade (Natural Matte Finish, Controlled Warmth) -->
+    <linearGradient id="res_salmon_facade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ea9e93"/>
+      <stop offset="100%" stop-color="#d3776c"/>
+    </linearGradient>
+
+    <!-- East Side Wall in Shade (Consistent Oblique Volume) -->
+    <linearGradient id="res_side_wall_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b33939"/>
+      <stop offset="100%" stop-color="#802323"/>
+    </linearGradient>
+
+    <!-- Anime Window Glass (Soft Sky Gradient Reflection) -->
+    <linearGradient id="res_window_glass" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f1f2f6"/>
+      <stop offset="40%" stop-color="#dfe4ea"/>
+      <stop offset="100%" stop-color="#70a1ff" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. SOFT DIRECTIONAL GROUND DROP SHADOW (Falls South-East onto Sidewalk) -->
+  <ellipse cx="140" cy="262" rx="134" ry="7" fill="url(#res_ground_shadow)"/>
+
+  <!-- 2. PRIVATE PROPERTY LOT: CONCRETE PAVING & GARDEN -->
+  <rect x="8" y="26" width="264" height="236" rx="2" fill="#e4e7eb" stroke="#a4b0be" stroke-width="1.2"/>
+  
+  <!-- Garden Soil Patch (Right Side) -->
+  <rect x="140" y="228" width="130" height="32" rx="1" fill="#747d8c" opacity="0.3"/>
+
+  <!-- Front Entry Walkway (Slate Paving Slabs leading to Genkan) -->
+  <rect x="22" y="210" width="88" height="52" fill="#ced6e0" stroke="#a4b0be" stroke-width="1.2"/>
+  <line x1="66" y1="210" x2="66" y2="262" stroke="#a4b0be" stroke-width="1.2"/>
+  <line x1="22" y1="236" x2="110" y2="236" stroke="#a4b0be" stroke-width="1.2"/>
+
+  <!-- 3. JAPANESE CONCRETE BLOCK PERIMETER WALL (Block-bei) WITH 3D TOP COPING -->
+  <!-- Left Wall with Top Cap Thickness -->
+  <rect x="8" y="28" width="8" height="234" fill="#dcdde1" stroke="#57606f" stroke-width="1.2"/>
+  <rect x="7" y="26" width="10" height="236" fill="#f1f2f6" stroke="#57606f" stroke-width="1" opacity="0.6"/> <!-- Cap highlight -->
+  <!-- Back Wall -->
+  <rect x="8" y="26" width="264" height="7" fill="#dcdde1" stroke="#57606f" stroke-width="1.2"/>
+
+  <!-- Front Right Low Garden Wall (With 3D Coping) -->
+  <!-- Wall Base & Front Face -->
+  <rect x="136" y="252" width="134" height="11" rx="1" fill="#dcdde1" stroke="#57606f" stroke-width="1.2"/>
+  <!-- Wall Top Coping (Showing Oblique Thickness) -->
+  <polygon points="134,252 136,249 270,249 270,252" fill="#f1f2f6" stroke="#57606f" stroke-width="1"/>
+  <!-- Expansion Joints in Block Wall -->
+  <line x1="180" y1="252" x2="180" y2="263" stroke="#8395a7" stroke-width="1"/>
+  <line x1="225" y1="252" x2="225" y2="263" stroke="#8395a7" stroke-width="1"/>
+  <!-- Gate Post (Monchu) at Walkway Entrance -->
+  <rect x="126" y="246" width="10" height="17" fill="#dfe4ea" stroke="#57606f" stroke-width="1.2"/>
+  <polygon points="125,246 126,244 136,244 136,246" fill="#ffffff" stroke="#57606f" stroke-width="1"/>
+  <rect x="128" y="250" width="6" height="4" fill="#2f3542"/> <!-- House number badge -->
+
+  <!-- Garden Shrubs (Tamasaki Boxwood Hedging behind wall) -->
+  <ellipse cx="160" cy="245" rx="14" ry="7" fill="#20bf6b" stroke="#1e3799" stroke-width="0.8"/>
+  <ellipse cx="195" cy="244" rx="18" ry="8" fill="#10ac84" stroke="#1e3799" stroke-width="0.8"/>
+  <ellipse cx="235" cy="245" rx="20" ry="8" fill="#20bf6b" stroke="#1e3799" stroke-width="0.8"/>
+  <ellipse cx="260" cy="246" rx="10" ry="6" fill="#10ac84" stroke="#1e3799" stroke-width="0.8"/>
+
+  <!-- 4. MAIN RESIDENTIAL BUILDING (TRUE OBLIQUE 60° VOLUME) -->
+
+  <!-- Concrete Foundation Plinth (Base Ledge) -->
+  <rect x="24" y="202" width="186" height="12" rx="1" fill="#b2bec3" stroke="#57606f" stroke-width="1.2"/>
+  <!-- Plinth East Side Wall (3D depth) -->
+  <polygon points="210,202 232,190 232,200 210,214" fill="#718093" stroke="#57606f" stroke-width="1.2"/>
+
+  <!-- FIRST FLOOR: SOUTH FACADE & EAST SIDE WALL -->
+  <rect x="28" y="146" width="178" height="58" fill="url(#res_salmon_facade)" stroke="#843b31" stroke-width="1.2"/>
+  <!-- First Floor East Side Wall (22px width showing realistic 3D volume) -->
+  <polygon points="206,146 228,134 228,192 206,204" fill="url(#res_side_wall_grad)" stroke="#631b1b" stroke-width="1.2"/>
+
+  <!-- Intermediate Floor Overhang / Ledge (Between 1st and 2nd floor) -->
+  <rect x="24" y="142" width="186" height="5" rx="1" fill="#dfe6e9" stroke="#57606f" stroke-width="1.2"/>
+  <polygon points="210,142 232,130 232,134 210,147" fill="#b2bec3" stroke="#57606f" stroke-width="1"/>
+  <!-- Cast Shadow under Intermediate Ledge onto 1st Floor Facade -->
+  <rect x="28" y="147" width="178" height="6" fill="#1e272e" opacity="0.22"/>
+
+  <!-- SECOND FLOOR: SOUTH FACADE & EAST SIDE WALL -->
+  <rect x="32" y="90" width="170" height="54" fill="url(#res_salmon_facade)" stroke="#843b31" stroke-width="1.2"/>
+  <!-- Second Floor East Side Wall -->
+  <polygon points="202,90 224,78 224,132 202,144" fill="url(#res_side_wall_grad)" stroke="#631b1b" stroke-width="1.2"/>
+  <!-- Side Window on East Wall (Showing true 3D architecture!) -->
+  <polygon points="210,102 220,96 220,118 210,124" fill="#74b9ff" stroke="#2c3e50" stroke-width="1" opacity="0.75"/>
+
+  <!-- 5. ROOFTOP TERRACE IN 60° OBLIQUE VIEW -->
+  <!-- Parapet Cantilevered Coping (Overhangs Facade by 4px) -->
+  <path d="M 28 88 L 44 38 L 226 38 L 210 88 Z" fill="url(#res_roof_grad)" stroke="#34495e" stroke-width="1.4"/>
+  <!-- Parapet Outer Rim Top Cap (Crisp Metal / Concrete Coping) -->
+  <polygon points="26,88 42,36 228,36 212,88" fill="none" stroke="#2c3e50" stroke-width="1.4"/>
+  <line x1="26" y1="88" x2="212" y2="88" stroke="#dfe6e9" stroke-width="3"/>
+  <line x1="42" y1="36" x2="228" y2="36" stroke="#dfe6e9" stroke-width="2.5"/>
+  <!-- Cast Shadow under Roof Parapet onto 2nd Floor Facade -->
+  <rect x="32" y="90" width="170" height="7" fill="#1e272e" opacity="0.25"/>
+
+  <!-- Rooftop Japanese TV Antenna Mast (Yagi Antenna) -->
+  <g id="tv_antenna_refined" stroke="#34495e" stroke-width="1.2" fill="none">
+    <line x1="50" y1="40" x2="50" y2="12" stroke-width="1.5"/>
+    <line x1="44" y1="18" x2="56" y2="18"/>
+    <line x1="42" y1="23" x2="58" y2="23"/>
+    <line x1="45" y1="28" x2="55" y2="28"/>
+    <path d="M 43 14 L 50 16 L 57 14"/>
+    <line x1="50" y1="34" x2="46" y2="40"/>
+    <line x1="50" y1="34" x2="54" y2="40"/>
+  </g>
+
+  <!-- Side Rainwater Downspout (Tate-doi) running down East Wall -->
+  <path d="M 224 40 L 226 44 L 226 194 L 228 198" stroke="#718093" stroke-width="2" fill="none"/>
+  <circle cx="226" cy="85" r="1.8" fill="#2c3e50"/>
+  <circle cx="226" cy="140" r="1.8" fill="#2c3e50"/>
+
+  <!-- TWIN ROOFTOP AC OUTDOOR CONDENSER UNITS (TRUE 3D OBLIQUE PRISMS) -->
+  <!-- Left AC Unit -->
+  <g id="ac_unit_1" transform="translate(70, 46)">
+    <!-- Top Lid -->
+    <polygon points="0,9 9,0 46,0 37,9" fill="#f5f6fa" stroke="#34495e" stroke-width="1.2"/>
+    <!-- Front Face -->
+    <rect x="0" y="9" width="37" height="22" rx="1" fill="#ecf0f1" stroke="#34495e" stroke-width="1.2"/>
+    <circle cx="16" cy="20" r="7" fill="#bdc3c7" stroke="#34495e" stroke-width="1"/>
+    <circle cx="16" cy="20" r="2.5" fill="#34495e"/>
+    <line x1="27" y1="15" x2="33" y2="15" stroke="#34495e" stroke-width="1.2"/>
+    <line x1="27" y1="20" x2="33" y2="20" stroke="#34495e" stroke-width="1.2"/>
+    <line x1="27" y1="25" x2="33" y2="25" stroke="#34495e" stroke-width="1.2"/>
+    <!-- Side Wall (In Shadow) -->
+    <polygon points="37,9 46,0 46,22 37,31" fill="#95a5a6" stroke="#34495e" stroke-width="1.2"/>
+  </g>
+
+  <!-- Right AC Unit -->
+  <g id="ac_unit_2" transform="translate(136, 46)">
+    <polygon points="0,9 9,0 46,0 37,9" fill="#f5f6fa" stroke="#34495e" stroke-width="1.2"/>
+    <rect x="0" y="9" width="37" height="22" rx="1" fill="#ecf0f1" stroke="#34495e" stroke-width="1.2"/>
+    <circle cx="16" cy="20" r="7" fill="#bdc3c7" stroke="#34495e" stroke-width="1"/>
+    <circle cx="16" cy="20" r="2.5" fill="#34495e"/>
+    <line x1="27" y1="15" x2="33" y2="15" stroke="#34495e" stroke-width="1.2"/>
+    <line x1="27" y1="20" x2="33" y2="20" stroke="#34495e" stroke-width="1.2"/>
+    <line x1="27" y1="25" x2="33" y2="25" stroke="#34495e" stroke-width="1.2"/>
+    <polygon points="37,9 46,0 46,22 37,31" fill="#95a5a6" stroke="#34495e" stroke-width="1.2"/>
+  </g>
+
+  <!-- 6. SECOND FLOOR: 3-PANEL RECESSED ARCHITECTURAL WINDOWS -->
+  <g id="f2_windows_recessed" transform="translate(50, 98)">
+    <!-- Window 1 (Left) -->
+    <rect x="0" y="0" width="38" height="36" rx="1" fill="#57606f" stroke="#2c3e50" stroke-width="1.2"/> <!-- Frame Recess -->
+    <rect x="2" y="2" width="34" height="32" fill="url(#res_window_glass)"/>
+    <line x1="19" y1="2" x2="19" y2="34" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="2" y="2" width="34" height="4" fill="#1e272e" opacity="0.25"/> <!-- Lintel shadow -->
+    <rect x="-1" y="36" width="40" height="3" rx="1" fill="#dfe6e9" stroke="#2c3e50" stroke-width="1"/> <!-- Sill -->
+
+    <!-- Window 2 (Center) -->
+    <rect x="48" y="0" width="38" height="36" rx="1" fill="#57606f" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="50" y="2" width="34" height="32" fill="url(#res_window_glass)"/>
+    <line x1="67" y1="2" x2="67" y2="34" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="50" y="2" width="34" height="4" fill="#1e272e" opacity="0.25"/>
+    <rect x="47" y="36" width="40" height="3" rx="1" fill="#dfe6e9" stroke="#2c3e50" stroke-width="1"/>
+
+    <!-- Window 3 (Right) -->
+    <rect x="96" y="0" width="38" height="36" rx="1" fill="#57606f" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="98" y="2" width="34" height="32" fill="url(#res_window_glass)"/>
+    <line x1="115" y1="2" x2="115" y2="34" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="98" y="2" width="34" height="4" fill="#1e272e" opacity="0.25"/>
+    <rect x="95" y="36" width="40" height="3" rx="1" fill="#dfe6e9" stroke="#2c3e50" stroke-width="1"/>
+  </g>
+
+  <!-- 7. FIRST FLOOR: RECESSED GENKAN ENTRANCE & LIVING ROOM WINDOW -->
+
+  <!-- Genkan Entrance (Recessed Porch with 3D Canopy Awning) -->
+  <g id="genkan_refined" transform="translate(42, 150)">
+    <!-- 3D Sloped Entrance Canopy -->
+    <polygon points="-6,4 4,-1 54,-1 44,4" fill="#57606f" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="-6" y="4" width="50" height="4" fill="#2d3436" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="-6" y="8" width="50" height="4" fill="#1e272e" opacity="0.22"/> <!-- Awning shadow -->
+
+    <!-- Recessed Door Frame -->
+    <rect x="0" y="8" width="44" height="46" rx="1" fill="#3d3d3d" stroke="#2c3e50" stroke-width="1.2"/>
+    <!-- Sliding Glass Door Panels -->
+    <rect x="3" y="11" width="18" height="40" fill="url(#res_window_glass)" stroke="#2c3e50" stroke-width="1"/>
+    <rect x="23" y="11" width="18" height="40" fill="url(#res_window_glass)" stroke="#2c3e50" stroke-width="1"/>
+    <!-- Wood Slat Grille on Lower Door Panel -->
+    <rect x="3" y="32" width="18" height="19" fill="#a0522d" opacity="0.9"/>
+    <rect x="23" y="32" width="18" height="19" fill="#8b4513" opacity="0.9"/>
+    <line x1="12" y1="12" x2="12" y2="32" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="32" y1="12" x2="32" y2="32" stroke="#2c3e50" stroke-width="1"/>
+    <circle cx="20" cy="30" r="1.5" fill="#2d3436"/>
+
+    <!-- Japanese Entry Lantern Lamp (Warm Glow) -->
+    <rect x="47" y="12" width="7" height="9" rx="1" fill="#f6b93b" stroke="#2c3e50" stroke-width="1"/>
+    <!-- Hyosatsu Nameplate -->
+    <rect x="47" y="24" width="9" height="13" rx="1" fill="#ffffff" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="51.5" y1="26" x2="51.5" y2="34" stroke="#2c3e50" stroke-width="1"/> <!-- Kanji line -->
+  </g>
+
+  <!-- Large Living Room Picture Window with 3D Planter Box -->
+  <g id="living_window_refined" transform="translate(108, 154)">
+    <rect x="0" y="0" width="88" height="38" rx="1" fill="#3d3d3d" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="2" y="2" width="84" height="34" fill="url(#res_window_glass)"/>
+    <line x1="44" y1="2" x2="44" y2="36" stroke="#2c3e50" stroke-width="1.2"/>
+    <rect x="2" y="2" width="84" height="4" fill="#1e272e" opacity="0.25"/>
+
+    <!-- Ceramic Window Box Planter with Foliage -->
+    <rect x="-2" y="38" width="92" height="7" rx="1" fill="#dfe6e9" stroke="#2c3e50" stroke-width="1"/>
+    <!-- Foliage in Planter -->
+    <ellipse cx="14" cy="38" rx="10" ry="4" fill="#20bf6b"/>
+    <ellipse cx="44" cy="38" rx="12" ry="4" fill="#10ac84"/>
+    <ellipse cx="74" cy="38" rx="11" ry="4" fill="#20bf6b"/>
+  </g>
+
+  <!-- Genkan Entrance Slate Steps -->
+  <rect x="36" y="204" width="56" height="7" rx="1" fill="#ced6e0" stroke="#57606f" stroke-width="1.2"/>
+
+  <!-- 8. COMMUTER MAMANCHARI BICYCLE (PARKED IN YARD IN 3/4 OBLIQUE VIEW) -->
+  <g id="bike_oblique_3d" transform="translate(124, 214)">
+    <!-- Ground Shadow of Bike -->
+    <ellipse cx="28" cy="32" rx="26" ry="3.5" fill="#1e272e" opacity="0.3"/>
+    <!-- Rear Wheel -->
+    <ellipse cx="12" cy="22" rx="10" ry="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <ellipse cx="12" cy="22" rx="7" ry="6" fill="none" stroke="#a4b0be" stroke-width="1"/>
+    <!-- Front Wheel -->
+    <ellipse cx="44" cy="22" rx="10" ry="9" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+    <ellipse cx="44" cy="22" rx="7" ry="6" fill="none" stroke="#a4b0be" stroke-width="1"/>
+    <!-- Frame Tubes (Japanese Commuter Blue) -->
+    <path d="M 12 22 L 25 22 L 28 10 L 44 22" fill="none" stroke="#0984e3" stroke-width="1.8"/>
+    <path d="M 25 22 L 21 8" stroke="#0984e3" stroke-width="1.8"/>
+    <!-- Seat / Saddle (Black) -->
+    <ellipse cx="20" cy="7" rx="4.5" ry="2" fill="#2d3436"/>
+    <!-- Handlebars & Front Wire Basket -->
+    <path d="M 44 22 L 40 8 L 38 6 L 43 6" fill="none" stroke="#2d3436" stroke-width="1.5"/>
+    <!-- Wire Mesh Basket on Front -->
+    <rect x="39" y="8" width="9" height="7" rx="1" fill="#dcdde1" stroke="#2c3e50" stroke-width="1"/>
+    <line x1="42" y1="8" x2="42" y2="15" stroke="#2c3e50" stroke-width="0.8"/>
+    <line x1="45" y1="8" x2="45" y2="15" stroke="#2c3e50" stroke-width="0.8"/>
+    <!-- Rear Luggage Carrier Rack -->
+    <line x1="12" y1="14" x2="24" y2="14" stroke="#718093" stroke-width="1.5"/>
+    <line x1="12" y1="22" x2="16" y2="14" stroke="#718093" stroke-width="1"/>
+  </g>
+</svg>

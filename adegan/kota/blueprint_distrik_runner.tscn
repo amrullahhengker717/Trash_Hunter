@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/blueprint_distrik_runner.gd" id="1_bp"]
+
+[node name="BlueprintDistrikRunner" type="Node2D"]
+script = ExtResource("1_bp")

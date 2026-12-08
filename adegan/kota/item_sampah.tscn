@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/item_sampah.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://aset/gambar/sampah/sampah_botol.svg" id="2_visual"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_item"]
+radius = 32.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_info"]
+font_size = 13
+outline_size = 3
+outline_color = Color(0.08, 0.1, 0.12, 1)
+
+[node name="ItemSampah" type="Area2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_item")
+
+[node name="Visual" type="Sprite2D" parent="."]
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("2_visual")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_item")
+
+[node name="InfoLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -65.0
+offset_top = -48.0
+offset_right = 65.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "[E] Ambil Sampah"
+label_settings = SubResource("LabelSettings_info")
+horizontal_alignment = 1

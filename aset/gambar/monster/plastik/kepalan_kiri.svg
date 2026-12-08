@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="fistGradL" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#af7ac5"/>
+      <stop offset="50%" stop-color="#8e44ad"/>
+      <stop offset="100%" stop-color="#4a235a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Heavy Plastic Crusher Fist (Left) -->
+  <path d="M15 30 C10 15 25 8 45 8 C65 8 75 18 72 35 C70 55 60 72 40 72 C20 72 12 55 15 30 Z" 
+        fill="url(#fistGradL)" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Wrapped Tape Around Forearm / Wrist Joint -->
+  <rect x="22" y="54" width="36" height="16" rx="4" fill="#f1c40f" stroke="#1a202c" stroke-width="3"/>
+  <line x1="28" y1="56" x2="34" y2="68" stroke="#1a202c" stroke-width="3"/>
+  <line x1="42" y1="56" x2="48" y2="68" stroke="#1a202c" stroke-width="3"/>
+
+  <!-- Knuckle Ridges (4 Compressed Bottle Caps) -->
+  <circle cx="26" cy="22" r="9" fill="#3498db" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="44" cy="20" r="9.5" fill="#e74c3c" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="60" cy="25" r="8.5" fill="#f1c40f" stroke="#1a202c" stroke-width="3"/>
+
+  <!-- Specular Knuckle Shine -->
+  <path d="M22 16 Q34 10 52 12" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.8"/>
+</svg>

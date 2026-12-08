@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 40" width="800" height="40">
+  <defs>
+    <!-- Concrete Block-bei Gradient -->
+    <linearGradient id="block_bei_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#94a3b8"/>
+    </linearGradient>
+    <!-- Coping Cap Rim -->
+    <linearGradient id="coping_rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <!-- Neighbor Garden Bamboo/Cedar Greenery -->
+    <linearGradient id="back_garden_green" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="60%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. NEIGHBOR BACK GARDEN GREENERY PEEKING OVER WALL -->
+  <!-- Clump 1 (X=320..380 in Machiya/Ramen alley gap) -->
+  <g fill="url(#back_garden_green)" opacity="0.9">
+    <ellipse cx="340" cy="8" rx="18" ry="8"/>
+    <ellipse cx="360" cy="6" rx="22" ry="9"/>
+    <ellipse cx="375" cy="9" rx="14" ry="6"/>
+  </g>
+  <!-- Clump 2 (X=730..770 in Ramen/Salmon alley gap) -->
+  <g fill="url(#back_garden_green)" opacity="0.9">
+    <ellipse cx="740" cy="7" rx="16" ry="7"/>
+    <ellipse cx="758" cy="5" rx="20" ry="8"/>
+  </g>
+
+  <!-- 2. MAIN CONCRETE BLOCK WALL (Block-bei) -->
+  <rect x="0" y="10" width="800" height="28" fill="url(#block_bei_grad)" stroke="#475569" stroke-width="1.2"/>
+  
+  <!-- Horizontal Block Mortar Grooves -->
+  <line x1="0" y1="19" x2="800" y2="19" stroke="#64748b" stroke-width="1"/>
+  <line x1="0" y1="28" x2="800" y2="28" stroke="#64748b" stroke-width="1"/>
+  
+  <!-- Staggered Vertical Block Joints (Every 60px) -->
+  <g stroke="#64748b" stroke-width="1">
+    <line x1="60" y1="10" x2="60" y2="19"/>
+    <line x1="180" y1="10" x2="180" y2="19"/>
+    <line x1="300" y1="10" x2="300" y2="19"/>
+    <line x1="420" y1="10" x2="420" y2="19"/>
+    <line x1="540" y1="10" x2="540" y2="19"/>
+    <line x1="660" y1="10" x2="660" y2="19"/>
+    <line x1="780" y1="10" x2="780" y2="19"/>
+
+    <line x1="120" y1="19" x2="120" y2="28"/>
+    <line x1="240" y1="19" x2="240" y2="28"/>
+    <line x1="360" y1="19" x2="360" y2="28"/>
+    <line x1="480" y1="19" x2="480" y2="28"/>
+    <line x1="600" y1="19" x2="600" y2="28"/>
+    <line x1="720" y1="19" x2="720" y2="28"/>
+
+    <line x1="60" y1="28" x2="60" y2="38"/>
+    <line x1="180" y1="28" x2="180" y2="38"/>
+    <line x1="300" y1="28" x2="300" y2="38"/>
+    <line x1="420" y1="28" x2="420" y2="38"/>
+    <line x1="540" y1="28" x2="540" y2="38"/>
+    <line x1="660" y1="28" x2="660" y2="38"/>
+    <line x1="780" y1="28" x2="780" y2="38"/>
+  </g>
+
+  <!-- 3. TOP COPING CAP WITH 3D BEVEL (Kasagi) -->
+  <polygon points="-2,10 0,6 800,6 802,10" fill="url(#coping_rim)" stroke="#475569" stroke-width="1"/>
+  <line x1="0" y1="6" x2="800" y2="6" stroke="#ffffff" stroke-width="1.5"/>
+</svg>

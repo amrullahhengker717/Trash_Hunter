@@ -1,0 +1,487 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/dunia_kota.gd" id="1_dunia"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_lurus_frontal.png" id="2_jl_lurus"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_zebra_cross_frontal.png" id="3_jl_zebra"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_marka_arah_frontal.png" id="4_jl_marka"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_vertikal_frontal.svg" id="5_jl_vert"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/gedung_modern_1.svg" id="6_gedung1"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/gedung_modern_2.svg" id="7_gedung2"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/pohon_kota.svg" id="8_pohon"]
+[ext_resource type="PackedScene" path="res://adegan/kota/stasiun_pemilahan.tscn" id="9_stasiun"]
+[ext_resource type="PackedScene" path="res://adegan/kota/pemain.tscn" id="10_pemain"]
+[ext_resource type="PackedScene" path="res://adegan/kota/monster_sampah.tscn" id="11_monster"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/monster_kardus.svg" id="12_tex_kardus"]
+[ext_resource type="PackedScene" path="res://adegan/pertarungan/arena_tinju.tscn" id="13_tinju"]
+[ext_resource type="PackedScene" path="res://adegan/antarmuka/hud.tscn" id="14_hud"]
+[ext_resource type="PackedScene" path="res://adegan/pemilahan/arena_pemilahan.tscn" id="15_arena"]
+[ext_resource type="PackedScene" path="res://adegan/antarmuka/game_over_popup.tscn" id="16_gameover"]
+
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_simpang_t_frontal.png" id="20_jl_tjunc_utara"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_simpang_t_selatan_frontal.png" id="21_jl_tjunc_selatan"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/ubin_rumput_taman_frontal.png" id="22_rumput"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangunan/kafe_bakery.svg" id="23_kafe"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangunan/toko_buku.svg" id="24_tokobuku"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangunan/pasar_segar.svg" id="25_pasarsegar"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangunan/rumah_salmon_ac.svg" id="26_rumahsalmon"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangunan/townhouse_modern.svg" id="27_townhouse"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/pohon_sakura.svg" id="28_sakura"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/tiang_lampu_kota.svg" id="29_lampu"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/tempat_sampah_trotoar.svg" id="30_tongtrotoar"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangku_taman.svg" id="31_bangku"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/hidran_kebakaran.svg" id="32_hidran"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/taksi_kuning.svg" id="33_taksi"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/monster_kaleng.svg" id="34_tex_kaleng"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blok1"]
+size = Vector2(440, 280)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_blok2"]
+size = Vector2(440, 280)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_top"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bottom"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_left"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_right"]
+normal = Vector2(-1, 0)
+
+[node name="DuniaKota" type="Node2D"]
+script = ExtResource("1_dunia")
+
+[node name="PermukaanKota" type="Node2D" parent="."]
+z_index = -5
+
+[node name="JalanUtara_Kiri" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(464, 350)
+texture = ExtResource("20_jl_tjunc_utara")
+
+[node name="JalanUtara_Tengah" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(1392, 350)
+texture = ExtResource("20_jl_tjunc_utara")
+
+[node name="JalanUtara_Kanan" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(2320, 350)
+texture = ExtResource("20_jl_tjunc_utara")
+
+[node name="Avenue_Barat" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(464, 750)
+texture = ExtResource("5_jl_vert")
+
+[node name="Avenue_Tengah" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(1392, 750)
+texture = ExtResource("5_jl_vert")
+
+[node name="Avenue_Timur" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(2320, 750)
+texture = ExtResource("5_jl_vert")
+
+[node name="JalanSelatan_Kiri" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(464, 1150)
+texture = ExtResource("21_jl_tjunc_selatan")
+
+[node name="JalanSelatan_Tengah" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(1392, 1150)
+texture = ExtResource("21_jl_tjunc_selatan")
+
+[node name="JalanSelatan_Kanan" type="Sprite2D" parent="PermukaanKota"]
+position = Vector2(2320, 1150)
+texture = ExtResource("21_jl_tjunc_selatan")
+
+[node name="LatarBelakangGedungUtara" type="Node2D" parent="."]
+z_index = -3
+
+[node name="KafeBakery1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(220, -10)
+texture = ExtResource("23_kafe")
+
+[node name="PohonSakura1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(464, 50)
+texture = ExtResource("28_sakura")
+
+[node name="TokoBuku1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(720, -30)
+texture = ExtResource("24_tokobuku")
+
+[node name="PohonKota1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(960, 50)
+texture = ExtResource("8_pohon")
+
+[node name="RumahSalmon1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(1180, -20)
+texture = ExtResource("26_rumahsalmon")
+
+[node name="PohonSakura2" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(1392, 50)
+texture = ExtResource("28_sakura")
+
+[node name="PasarSegar1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(1620, 0)
+texture = ExtResource("25_pasarsegar")
+
+[node name="PohonKota2" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(1880, 50)
+texture = ExtResource("8_pohon")
+
+[node name="Townhouse1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(2120, -20)
+texture = ExtResource("27_townhouse")
+
+[node name="PohonSakura3" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(2360, 50)
+texture = ExtResource("28_sakura")
+
+[node name="GedungModern1" type="Sprite2D" parent="LatarBelakangGedungUtara"]
+position = Vector2(2580, -10)
+texture = ExtResource("6_gedung1")
+
+[node name="BlokBangunanTengah" type="Node2D" parent="."]
+
+[node name="BlokBarat" type="StaticBody2D" parent="BlokBangunanTengah"]
+position = Vector2(928, 750)
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlokBangunanTengah/BlokBarat"]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_blok1")
+
+[node name="TamanRumput" type="Sprite2D" parent="BlokBangunanTengah/BlokBarat"]
+z_index = -4
+position = Vector2(0, 0)
+scale = Vector2(2.1, 1.25)
+texture = ExtResource("22_rumput")
+
+[node name="TownhouseA" type="Sprite2D" parent="BlokBangunanTengah/BlokBarat"]
+position = Vector2(-110, -50)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("27_townhouse")
+
+[node name="KafeA" type="Sprite2D" parent="BlokBangunanTengah/BlokBarat"]
+position = Vector2(110, -40)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("23_kafe")
+
+[node name="PohonA" type="Sprite2D" parent="BlokBangunanTengah/BlokBarat"]
+position = Vector2(0, 50)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("28_sakura")
+
+[node name="BangkuA" type="Sprite2D" parent="BlokBangunanTengah/BlokBarat"]
+position = Vector2(0, 105)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("31_bangku")
+
+[node name="TempatSampahA" type="Sprite2D" parent="BlokBangunanTengah/BlokBarat"]
+position = Vector2(75, 105)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="BlokTimur" type="StaticBody2D" parent="BlokBangunanTengah"]
+position = Vector2(1856, 750)
+collision_layer = 4
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlokBangunanTengah/BlokTimur"]
+position = Vector2(0, -20)
+shape = SubResource("RectangleShape2D_blok2")
+
+[node name="TamanRumput" type="Sprite2D" parent="BlokBangunanTengah/BlokTimur"]
+z_index = -4
+position = Vector2(0, 0)
+scale = Vector2(2.1, 1.25)
+texture = ExtResource("22_rumput")
+
+[node name="PasarB" type="Sprite2D" parent="BlokBangunanTengah/BlokTimur"]
+position = Vector2(-110, -35)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("25_pasarsegar")
+
+[node name="RumahB" type="Sprite2D" parent="BlokBangunanTengah/BlokTimur"]
+position = Vector2(110, -50)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("26_rumahsalmon")
+
+[node name="PohonB" type="Sprite2D" parent="BlokBangunanTengah/BlokTimur"]
+position = Vector2(0, 50)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("8_pohon")
+
+[node name="BangkuB" type="Sprite2D" parent="BlokBangunanTengah/BlokTimur"]
+position = Vector2(0, 105)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("31_bangku")
+
+[node name="HidranB" type="Sprite2D" parent="BlokBangunanTengah/BlokTimur"]
+position = Vector2(-75, 105)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("32_hidran")
+
+[node name="PropertiKota" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Lampu_U_1" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(100, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_2" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(360, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_3" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(600, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_4" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(840, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_5" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1080, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_6" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1320, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_7" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1560, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_8" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1800, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_9" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2040, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_10" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2280, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_11" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2520, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_U_12" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2700, 95)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_1" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(100, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_2" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(360, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_3" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(600, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_4" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(840, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_5" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1080, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_6" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1320, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_7" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1560, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_8" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1800, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_9" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2040, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_10" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2280, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_11" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2520, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_S_12" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2700, 1240)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_Av_1" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(335, 670)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_Av_2" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(595, 830)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_Av_3" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1260, 670)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_Av_4" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1520, 830)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_Av_5" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2190, 670)
+texture = ExtResource("29_lampu")
+
+[node name="Lampu_Av_6" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2450, 830)
+texture = ExtResource("29_lampu")
+
+[node name="TongTrotoar_Kafe" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(360, 150)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="TongTrotoar_Buku" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(840, 150)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="TongTrotoar_Pasar" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1740, 150)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="TongTrotoar_Stasiun" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1110, 750)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="TongTrotoar_Selatan1" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(500, 1315)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="TongTrotoar_Selatan2" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1450, 1315)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="TongTrotoar_Selatan3" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2400, 1315)
+texture = ExtResource("30_tongtrotoar")
+
+[node name="Bangku_Kafe" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(395, 155)
+texture = ExtResource("31_bangku")
+
+[node name="Bangku_Buku" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(880, 155)
+texture = ExtResource("31_bangku")
+
+[node name="Bangku_Townhouse" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2240, 155)
+texture = ExtResource("31_bangku")
+
+[node name="Bangku_Selatan" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1200, 1315)
+texture = ExtResource("31_bangku")
+
+[node name="Hidran_Barat" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(290, 155)
+texture = ExtResource("32_hidran")
+
+[node name="Hidran_Tengah" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1220, 155)
+texture = ExtResource("32_hidran")
+
+[node name="Hidran_Timur" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2490, 155)
+texture = ExtResource("32_hidran")
+
+[node name="Hidran_Selatan1" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(290, 1315)
+texture = ExtResource("32_hidran")
+
+[node name="Hidran_Selatan2" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(2490, 1315)
+texture = ExtResource("32_hidran")
+
+[node name="Taksi_Utara" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(980, 250)
+texture = ExtResource("33_taksi")
+
+[node name="Taksi_Selatan" type="Sprite2D" parent="PropertiKota"]
+position = Vector2(1850, 1260)
+scale = Vector2(-1, 1)
+texture = ExtResource("33_taksi")
+
+[node name="PagarBatasDunia" type="StaticBody2D" parent="."]
+collision_layer = 4
+collision_mask = 3
+
+[node name="BatasAtas" type="CollisionShape2D" parent="PagarBatasDunia"]
+position = Vector2(1392, 140)
+shape = SubResource("WorldBoundaryShape2D_top")
+
+[node name="BatasBawah" type="CollisionShape2D" parent="PagarBatasDunia"]
+position = Vector2(1392, 1380)
+shape = SubResource("WorldBoundaryShape2D_bottom")
+
+[node name="BatasKiri" type="CollisionShape2D" parent="PagarBatasDunia"]
+position = Vector2(20, 750)
+shape = SubResource("WorldBoundaryShape2D_left")
+
+[node name="BatasKanan" type="CollisionShape2D" parent="PagarBatasDunia"]
+position = Vector2(2764, 750)
+shape = SubResource("WorldBoundaryShape2D_right")
+
+[node name="StasiunPemilahan" parent="." instance=ExtResource("9_stasiun")]
+position = Vector2(1200, 750)
+
+[node name="Pemain" parent="." instance=ExtResource("10_pemain")]
+position = Vector2(400, 350)
+
+[node name="MonsterPlastik" parent="." instance=ExtResource("11_monster")]
+position = Vector2(750, 350)
+monster_name = "Monster Plastik"
+drop_item_name = "Botol Plastik Bekas"
+drop_item_category = "anorganik"
+drop_item_texture = "res://aset/gambar/sampah/sampah_botol.svg"
+
+[node name="MonsterKardus" parent="." instance=ExtResource("11_monster")]
+position = Vector2(1850, 1150)
+monster_name = "Monster Kardus"
+max_hp = 130
+speed = 80.0
+attack_damage = 10
+custom_texture = ExtResource("12_tex_kardus")
+drop_item_name = "Sisa Apel Busuk"
+drop_item_category = "organik"
+drop_item_texture = "res://aset/gambar/sampah/sampah_apel.svg"
+
+[node name="MonsterBaterai" parent="." instance=ExtResource("11_monster")]
+position = Vector2(800, 1150)
+monster_name = "Monster Kaleng Residu"
+max_hp = 150
+speed = 85.0
+attack_damage = 15
+custom_texture = ExtResource("34_tex_kaleng")
+drop_item_name = "Baterai Bekas Berbahaya"
+drop_item_category = "residu"
+drop_item_texture = "res://aset/gambar/sampah/sampah_baterai.svg"
+
+[node name="KameraUtama" type="Camera2D" parent="."]
+position = Vector2(400, 350)
+zoom = Vector2(0.85, 0.85)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="HUD" parent="." instance=ExtResource("14_hud")]
+
+[node name="ArenaPemilahan" parent="." groups=["arena_pemilahan"] instance=ExtResource("15_arena")]
+
+[node name="ArenaTinju" parent="." groups=["arena_tinju"] instance=ExtResource("13_tinju")]
+
+[node name="GameOverPopup" parent="." instance=ExtResource("16_gameover")]

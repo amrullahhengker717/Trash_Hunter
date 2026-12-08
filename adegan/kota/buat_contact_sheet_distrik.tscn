@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/buat_contact_sheet_distrik.gd" id="1_cs"]
+
+[node name="BuatContactSheetDistrik" type="Node"]
+script = ExtResource("1_cs")

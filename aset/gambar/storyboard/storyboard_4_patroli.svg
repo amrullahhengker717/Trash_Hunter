@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <!-- Gradien Langit Pagi Cerah Penuh Harapan -->
+    <linearGradient id="skyPatrol" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="960" height="360" fill="url(#skyPatrol)"/>
+
+  <!-- Pohon Sakura Mekar di Latar Belakang -->
+  <circle cx="150" cy="180" r="85" fill="#f472b6" opacity="0.85"/>
+  <circle cx="110" cy="210" r="75" fill="#ec4899" opacity="0.85"/>
+  <circle cx="820" cy="170" r="90" fill="#f472b6" opacity="0.85"/>
+  <circle cx="860" cy="200" r="80" fill="#ec4899" opacity="0.85"/>
+
+  <!-- Kelopak Bunga Sakura Berguguran Indah -->
+  <ellipse cx="280" cy="120" rx="10" ry="6" fill="#fbcfe8" transform="rotate(25 280 120)"/>
+  <ellipse cx="360" cy="190" rx="12" ry="7" fill="#f472b6" transform="rotate(-35 360 190)"/>
+  <ellipse cx="640" cy="140" rx="11" ry="6" fill="#fbcfe8" transform="rotate(45 640 140)"/>
+  <ellipse cx="710" cy="210" rx="10" ry="7" fill="#f472b6" transform="rotate(-20 710 210)"/>
+
+  <!-- Fasad Bangunan Jepang Rapi di Bawah -->
+  <!-- Konbini & Rumah Machiya -->
+  <rect x="80" y="220" width="180" height="140" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+  <rect x="80" y="220" width="180" height="25" fill="#0284c7"/>
+  <rect x="290" y="200" width="160" height="160" fill="#d97706" stroke="#78350f" stroke-width="4"/>
+  <rect x="520" y="210" width="170" height="150" fill="#f8fafc" stroke="#334155" stroke-width="4"/>
+  <rect x="710" y="190" width="180" height="170" fill="#475569" stroke="#1e293b" stroke-width="4"/>
+
+  <!-- Jalan Kota Luas (Grid Distrik Kota) -->
+  <rect x="0" y="360" width="960" height="180" fill="#334155"/>
+  <line x1="0" y1="450" x2="960" y2="450" stroke="#f8fafc" stroke-width="8" stroke-dasharray="45,35"/>
+  
+  <!-- Tempat Sampah 3 Kategori di Trotoar -->
+  <g transform="translate(480, 410)">
+    <rect x="-65" y="0" width="35" height="50" rx="6" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+    <rect x="-17" y="0" width="35" height="50" rx="6" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+    <rect x="30" y="0" width="35" height="50" rx="6" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+  </g>
+
+  <!-- Superhero Berdiri Gagah Siap Beraksi (Pemandangan Punggung / Heroic Stance) -->
+  <g transform="translate(480, 260)">
+    <!-- Jubah Melambai Ditiup Angin -->
+    <path d="M -40,30 Q -100,100 -120,150 Q -30,130 0,120 Q 30,130 120,150 Q 100,100 40,30 Z" fill="#16a34a" stroke="#14532d" stroke-width="3"/>
+    <!-- Tubuh Belakang Superhero -->
+    <rect x="-40" y="0" width="80" height="90" rx="14" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+    <circle cx="0" cy="40" r="20" fill="#ffffff"/>
+    <!-- 3 Panah Daur Ulang -->
+    <path d="M 0,28 L 6,38 L -6,38 Z" fill="#15803d"/>
+    <path d="M 8,46 L 12,36 L 3,40 Z" fill="#15803d"/>
+    <path d="M -8,46 L -3,40 L -12,36 Z" fill="#15803d"/>
+    
+    <!-- Sabuk Kuning -->
+    <rect x="-40" y="80" width="80" height="16" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+    
+    <!-- Celana & Sepatu -->
+    <rect x="-35" y="98" width="32" height="40" fill="#1e293b"/>
+    <rect x="3" y="98" width="32" height="40" fill="#1e293b"/>
+    <rect x="-36" y="135" width="34" height="20" rx="5" fill="#dc2626"/>
+    <rect x="2" y="135" width="34" height="20" rx="5" fill="#dc2626"/>
+
+    <!-- Kepala Tampak Belakang -->
+    <circle cx="0" cy="-35" r="30" fill="#fed7aa"/>
+    <path d="M -30,-45 Q 0,-70 30,-45 Q 20,-30 -30,-30 Z" fill="#334155"/>
+    <rect x="-28" y="-45" width="56" height="12" rx="3" fill="#16a34a"/>
+
+    <!-- Sarung Tinju Merah Raksasa di Sisi Pinggang -->
+    <circle cx="-60" cy="50" r="26" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+    <circle cx="60" cy="50" r="26" fill="#dc2626" stroke="#7f1d1d" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <!-- Dinding Kelas & Lantai Kayu -->
+  <rect x="0" y="0" width="960" height="380" fill="#f5eedc"/>
+  <rect x="0" y="380" width="960" height="160" fill="#b08968"/>
+  <line x1="0" y1="380" x2="960" y2="380" stroke="#7f5539" stroke-width="6"/>
+  <!-- Pola Papan Lantai Kayu -->
+  <line x1="160" y1="380" x2="140" y2="540" stroke="#9c6644" stroke-width="2"/>
+  <line x1="360" y1="380" x2="340" y2="540" stroke="#9c6644" stroke-width="2"/>
+  <line x1="560" y1="380" x2="540" y2="540" stroke="#9c6644" stroke-width="2"/>
+  <line x1="760" y1="380" x2="740" y2="540" stroke="#9c6644" stroke-width="2"/>
+
+  <!-- Jendela Kelas Jepang di Kiri -->
+  <rect x="40" y="50" width="200" height="260" fill="#e0f2fe" stroke="#64748b" stroke-width="8"/>
+  <line x1="140" y1="50" x2="140" y2="310" stroke="#64748b" stroke-width="4"/>
+  <line x1="40" y1="180" x2="240" y2="180" stroke="#64748b" stroke-width="4"/>
+  <polygon points="40,310 240,310 480,540 180,540" fill="#ffffff" opacity="0.15"/>
+
+  <!-- Papan Tulis Hijau Besar -->
+  <rect x="280" y="40" width="620" height="280" rx="8" fill="#1e3a2b" stroke="#78350f" stroke-width="12"/>
+  <line x1="320" y1="90" x2="860" y2="90" stroke="#86efac" stroke-width="3" stroke-dasharray="10,6"/>
+  
+  <!-- Kotak Hijau: Organik -->
+  <rect x="330" y="115" width="150" height="170" rx="8" fill="#14532d" stroke="#4ade80" stroke-width="3"/>
+  <circle cx="405" cy="170" r="32" fill="#22c55e"/>
+  <!-- Ikon Apel / Daun Organik (Path Vektor) -->
+  <circle cx="396" cy="172" r="14" fill="#ef4444"/>
+  <circle cx="414" cy="172" r="14" fill="#ef4444"/>
+  <path d="M 405,158 Q 412,145 418,144" stroke="#78350f" stroke-width="3" fill="none"/>
+  <ellipse cx="414" cy="150" rx="7" ry="4" fill="#86efac" transform="rotate(-30 414 150)"/>
+  <!-- Label Baris Warna Hijau -->
+  <rect x="355" y="225" width="100" height="12" rx="4" fill="#4ade80"/>
+  <rect x="370" y="248" width="70" height="8" rx="3" fill="#86efac"/>
+
+  <!-- Kotak Kuning: Anorganik -->
+  <rect x="515" y="115" width="150" height="170" rx="8" fill="#713f12" stroke="#facc15" stroke-width="3"/>
+  <circle cx="590" cy="170" r="32" fill="#eab308"/>
+  <!-- Ikon Botol / Kardus (Path Vektor) -->
+  <rect x="582" y="150" width="16" height="34" rx="3" fill="#38bdf8"/>
+  <rect x="586" y="142" width="8" height="8" fill="#0284c7"/>
+  <!-- Label Baris Warna Kuning -->
+  <rect x="540" y="225" width="100" height="12" rx="4" fill="#facc15"/>
+  <rect x="555" y="248" width="70" height="8" rx="3" fill="#fef08a"/>
+
+  <!-- Kotak Merah: Residu/B3 -->
+  <rect x="700" y="115" width="150" height="170" rx="8" fill="#7f1d1d" stroke="#f87171" stroke-width="3"/>
+  <circle cx="775" cy="170" r="32" fill="#ef4444"/>
+  <!-- Ikon Kaleng / Baterai (Path Vektor) -->
+  <rect x="765" y="152" width="20" height="28" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <rect x="771" y="146" width="8" height="6" fill="#f59e0b"/>
+  <line x1="765" y1="165" x2="785" y2="165" stroke="#ef4444" stroke-width="2"/>
+  <!-- Label Baris Warna Merah -->
+  <rect x="725" y="225" width="100" height="12" rx="4" fill="#f87171"/>
+  <rect x="740" y="248" width="70" height="8" rx="3" fill="#fca5a5"/>
+
+  <!-- Karakter Guru (Pak Guru) di Depan Papan Tulis -->
+  <g transform="translate(320, 260)">
+    <rect x="-35" y="60" width="70" height="120" rx="10" fill="#2563eb" stroke="#1e40af" stroke-width="3"/>
+    <polygon points="-12,60 12,60 0,95" fill="#f8fafc"/>
+    <polygon points="-4,60 4,60 0,85" fill="#dc2626"/>
+    <!-- Kepala & Wajah -->
+    <circle cx="0" cy="15" r="32" fill="#fed7aa" stroke="#ea580c" stroke-width="2"/>
+    <!-- Rambut Rapi -->
+    <path d="M -30,10 Q 0,-25 30,10 Q 15,-10 -30,10 Z" fill="#334155"/>
+    <!-- Kacamata & Senyum -->
+    <rect x="-24" y="6" width="18" height="12" rx="2" fill="none" stroke="#1e293b" stroke-width="2"/>
+    <rect x="6" y="6" width="18" height="12" rx="2" fill="none" stroke="#1e293b" stroke-width="2"/>
+    <line x1="-6" y1="12" x2="6" y2="12" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="-15" cy="12" r="3" fill="#0f172a"/>
+    <circle cx="15" cy="12" r="3" fill="#0f172a"/>
+    <path d="M -12,24 Q 0,32 12,24" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+    <!-- Tangan Menunjuk dengan Tongkat Pointer -->
+    <line x1="25" y1="90" x2="160" y2="-40" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="160" cy="-40" r="7" fill="#dc2626"/>
+  </g>
+
+  <!-- Meja Murid di Depan Kanan -->
+  <g transform="translate(760, 410)">
+    <rect x="-100" y="0" width="200" height="35" rx="4" fill="#a16207" stroke="#713f12" stroke-width="3"/>
+    <rect x="-90" y="35" width="14" height="95" fill="#78350f"/>
+    <rect x="76" y="35" width="14" height="95" fill="#78350f"/>
+    <!-- Buku Catatan Murid Terbuka -->
+    <rect x="-50" y="-12" width="50" height="22" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="0" y="-12" width="50" height="22" fill="#ffffff" stroke="#cbd5e1"/>
+    <line x1="-42" y1="-5" x2="-8" y2="-5" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="-42" y1="2" x2="-14" y2="2" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="8" y1="-5" x2="42" y2="-5" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,207 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 270" width="280" height="270">
+  <defs>
+    <!-- Soft Ambient Ground Contact Shadow -->
+    <radialGradient id="trad_ground_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Japanese Ceramic Tile Roof Gradient (Kawara Charcoal Slate) -->
+    <linearGradient id="kawara_roof_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3f4b59"/>
+      <stop offset="40%" stop-color="#2f3945"/>
+      <stop offset="100%" stop-color="#1e252e"/>
+    </linearGradient>
+
+    <!-- Warm Japanese Cedar Wood Siding (Sugi / Hinoki) -->
+    <linearGradient id="cedar_wood_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f5e6d3"/>
+      <stop offset="50%" stop-color="#e8cfb5"/>
+      <stop offset="100%" stop-color="#d4b494"/>
+    </linearGradient>
+
+    <!-- Charred Cedar East Side Wall in Shade (Shou Sugi Ban) -->
+    <linearGradient id="charred_side_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c343f"/>
+      <stop offset="100%" stop-color="#181e25"/>
+    </linearGradient>
+
+    <!-- Soft Glass Window Reflection -->
+    <linearGradient id="trad_glass_grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="40%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. SOFT DIRECTIONAL GROUND DROP SHADOW -->
+  <ellipse cx="140" cy="262" rx="134" ry="7" fill="url(#trad_ground_shadow)"/>
+
+  <!-- 2. LOT BASE: GRAVEL COURTYARD & STEPPING STONES -->
+  <rect x="8" y="26" width="264" height="236" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  
+  <!-- Moss & Gravel Garden Corner (Right Side) -->
+  <rect x="140" y="226" width="130" height="34" rx="2" fill="#cbd5e1" opacity="0.6"/>
+  <!-- Stepping Stones (Tobi-ishi) to Entrance -->
+  <ellipse cx="45" cy="246" rx="12" ry="5.5" fill="#64748b" stroke="#334155" stroke-width="1"/>
+  <ellipse cx="65" cy="235" rx="11" ry="5.0" fill="#64748b" stroke="#334155" stroke-width="1"/>
+  <ellipse cx="50" cy="222" rx="10" ry="4.5" fill="#64748b" stroke="#334155" stroke-width="1"/>
+
+  <!-- Traditional Stone Lantern (Ishidourou) in Garden -->
+  <g id="stone_lantern" transform="translate(235, 238)">
+    <polygon points="0,0 3,-6 11,-6 14,0" fill="#94a3b8" stroke="#334155" stroke-width="0.8"/>
+    <rect x="4" y="0" width="6" height="5" fill="#fef08a" stroke="#334155" stroke-width="0.8"/> <!-- Amber lamp light -->
+    <rect x="3" y="5" width="8" height="4" fill="#64748b" stroke="#334155" stroke-width="0.8"/>
+    <rect x="5" y="9" width="4" height="7" fill="#475569"/>
+    <ellipse cx="7" cy="16" rx="6" ry="2" fill="#334155"/>
+  </g>
+
+  <!-- 3. JAPANESE BAMBOO & CEDAR PERIMETER FENCE (Take-gaki / Itabei) -->
+  <!-- Left Wall with Top Cap -->
+  <rect x="8" y="28" width="8" height="234" fill="#c29a6b" stroke="#684729" stroke-width="1.2"/>
+  <rect x="7" y="26" width="10" height="236" fill="#dfbe96" stroke="#684729" stroke-width="0.8"/>
+  <!-- Back Fence -->
+  <rect x="8" y="26" width="264" height="7" fill="#c29a6b" stroke="#684729" stroke-width="1.2"/>
+
+  <!-- Front Bamboo Slat Fence (Right Side) -->
+  <rect x="136" y="252" width="134" height="11" rx="1" fill="#c29a6b" stroke="#684729" stroke-width="1.2"/>
+  <polygon points="134,252 136,249 270,249 270,252" fill="#dfbe96" stroke="#684729" stroke-width="0.8"/>
+  <!-- Vertical Bamboo Ribs -->
+  <g stroke="#78350f" stroke-width="0.8">
+    <line x1="150" y1="252" x2="150" y2="263"/>
+    <line x1="170" y1="252" x2="170" y2="263"/>
+    <line x1="190" y1="252" x2="190" y2="263"/>
+    <line x1="210" y1="252" x2="210" y2="263"/>
+    <line x1="230" y1="252" x2="230" y2="263"/>
+    <line x1="250" y1="252" x2="250" y2="263"/>
+  </g>
+  <!-- Wooden Gate Post (Monchu) -->
+  <rect x="126" y="244" width="10" height="19" fill="#78350f" stroke="#451a03" stroke-width="1.2"/>
+  <polygon points="125,244 126,241 136,241 136,244" fill="#92400e" stroke="#451a03" stroke-width="0.8"/>
+  <rect x="128" y="248" width="6" height="5" fill="#f8fafc"/> <!-- Nameplate -->
+
+  <!-- Bonsai / Potted Japanese Pine in Courtyard -->
+  <g id="potted_pine" transform="translate(165, 238)">
+    <rect x="0" y="8" width="16" height="8" rx="2" fill="#0f766e" stroke="#134e4a" stroke-width="0.8"/>
+    <path d="M 8 8 C 8 4, 12 2, 9 -2" stroke="#451a03" stroke-width="1.8" fill="none"/>
+    <ellipse cx="6" cy="-2" rx="7" ry="3.5" fill="#047857"/>
+    <ellipse cx="14" cy="-3" rx="6" ry="3.0" fill="#059669"/>
+    <ellipse cx="9" cy="-6" rx="5" ry="2.5" fill="#10b981"/>
+  </g>
+
+  <!-- 4. MAIN HOUSE (OBLIQUE 60° JAPANESE TRADITIONAL ARCHITECTURE) -->
+
+  <!-- Foundation Stone Base Plinth -->
+  <rect x="24" y="202" width="186" height="12" rx="1" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="210,202 232,190 232,200 210,214" fill="#475569" stroke="#334155" stroke-width="1"/>
+
+  <!-- FIRST FLOOR: SOUTH FACADE & CHARRED CEDAR EAST SIDE WALL -->
+  <rect x="28" y="146" width="178" height="58" fill="url(#cedar_wood_grad)" stroke="#78350f" stroke-width="1.2"/>
+  <!-- East Side Wall in 3D Depth (22px width) -->
+  <polygon points="206,146 228,134 228,192 206,204" fill="url(#charred_side_grad)" stroke="#1e252e" stroke-width="1.2"/>
+
+  <!-- Intermediate Traditional Pent Roof Eave (Hisashi) -->
+  <!-- Sloping Ceramic Tile Eave between 1st & 2nd Floor -->
+  <polygon points="22,146 32,138 214,138 206,146" fill="url(#kawara_roof_grad)" stroke="#1e252e" stroke-width="1.2"/>
+  <polygon points="206,146 214,138 234,126 226,134" fill="#1e252e" stroke="#0f172a" stroke-width="1"/>
+  <!-- Front Gutter Edge -->
+  <line x1="22" y1="146" x2="206" y2="146" stroke="#475569" stroke-width="2.5"/>
+  <!-- Cast Shadow under Hisashi Eave -->
+  <rect x="28" y="147" width="178" height="6" fill="#1e272e" opacity="0.3"/>
+
+  <!-- SECOND FLOOR: SOUTH FACADE & WOODEN VERTICAL SLATS (Kosan-bari) -->
+  <rect x="32" y="90" width="170" height="50" fill="url(#cedar_wood_grad)" stroke="#78350f" stroke-width="1.2"/>
+  <!-- Kosan-bari Architectural Slat Lines -->
+  <g stroke="#b45309" stroke-width="0.8" opacity="0.6">
+    <line x1="42" y1="90" x2="42" y2="138"/>
+    <line x1="52" y1="90" x2="52" y2="138"/>
+    <line x1="182" y1="90" x2="182" y2="138"/>
+    <line x1="192" y1="90" x2="192" y2="138"/>
+  </g>
+  <!-- Second Floor East Side Wall -->
+  <polygon points="202,90 224,78 224,128 202,138" fill="url(#charred_side_grad)" stroke="#1e252e" stroke-width="1.2"/>
+
+  <!-- 5. ICONIC JAPANESE KAWARA HIP ROOF (60° OBLIQUE VIEW) -->
+  <!-- Sloping Roof Main Hip Face -->
+  <polygon points="18,90 48,34 212,34 220,90" fill="url(#kawara_roof_grad)" stroke="#1e252e" stroke-width="1.4"/>
+  <!-- East Sloping Hip End (Giving 3D Gable Depth) -->
+  <polygon points="212,34 238,48 220,90" fill="#181e25" stroke="#0f172a" stroke-width="1.2"/>
+
+  <!-- Traditional Ceramic Tile Ridges (Kawara Horizontal Texture Lines) -->
+  <g stroke="#475569" stroke-width="1.2">
+    <line x1="24" y1="78" x2="218" y2="78"/>
+    <line x1="32" y1="64" x2="216" y2="64"/>
+    <line x1="40" y1="50" x2="214" y2="50"/>
+  </g>
+  <!-- Ridge Top Cap (Mune-gawara) -->
+  <polygon points="46,34 214,34 214,31 46,31" fill="#64748b" stroke="#1e252e" stroke-width="1.2"/>
+  <!-- Eave Overhang Shadow onto 2nd Floor -->
+  <rect x="32" y="90" width="170" height="7" fill="#1e272e" opacity="0.32"/>
+
+  <!-- 6. SECOND FLOOR: TRADITIONAL SHOJI / LATTICE WINDOWS (Koshi-mado) -->
+  <g id="f2_trad_windows" transform="translate(68, 96)">
+    <rect x="0" y="0" width="98" height="34" rx="1" fill="#451a03" stroke="#1e252e" stroke-width="1.2"/>
+    <rect x="2" y="2" width="94" height="30" fill="url(#trad_glass_grad)"/>
+    <!-- Wooden Koshi Lattice Grille -->
+    <g stroke="#78350f" stroke-width="1">
+      <line x1="24" y1="2" x2="24" y2="32"/>
+      <line x1="48" y1="2" x2="48" y2="32"/>
+      <line x1="72" y1="2" x2="72" y2="32"/>
+      <line x1="2" y1="16" x2="96" y2="16"/>
+    </g>
+    <!-- Lintel Shadow & Window Sill -->
+    <rect x="2" y="2" width="94" height="4" fill="#1e272e" opacity="0.25"/>
+    <rect x="-1" y="34" width="100" height="3" fill="#92400e" stroke="#451a03" stroke-width="0.8"/>
+  </g>
+
+  <!-- 7. FIRST FLOOR: GENKAN SLIDING CEDAR ENTRANCE & TEA WINDOW -->
+
+  <!-- Traditional Genkan Entrance Porch -->
+  <g id="trad_genkan" transform="translate(38, 150)">
+    <!-- Small Porch Eave -->
+    <polygon points="-4,4 4,-2 52,-2 44,4" fill="#334155" stroke="#1e252e" stroke-width="1"/>
+    <rect x="-4" y="4" width="48" height="3" fill="#1e293b"/>
+    <!-- Wooden Door Frame -->
+    <rect x="0" y="7" width="42" height="47" rx="1" fill="#451a03" stroke="#1e252e" stroke-width="1.2"/>
+    <!-- Sliding Cedar Slatted Doors -->
+    <rect x="3" y="10" width="18" height="42" fill="#d97706" stroke="#78350f" stroke-width="0.8"/>
+    <rect x="21" y="10" width="18" height="42" fill="#b45309" stroke="#78350f" stroke-width="0.8"/>
+    <!-- Wooden Horizontal Slats on Doors -->
+    <g stroke="#78350f" stroke-width="0.8">
+      <line x1="3" y1="18" x2="21" y2="18"/>
+      <line x1="3" y1="26" x2="21" y2="26"/>
+      <line x1="3" y1="34" x2="21" y2="34"/>
+      <line x1="21" y1="18" x2="39" y2="18"/>
+      <line x1="21" y1="26" x2="39" y2="26"/>
+      <line x1="21" y1="34" x2="39" y2="34"/>
+    </g>
+    <!-- Black Cast Iron Handle -->
+    <rect x="18" y="28" width="2" height="10" fill="#1e293b"/>
+    <!-- Warm Paper Entry Lantern (Andon) -->
+    <rect x="44" y="12" width="7" height="11" rx="1" fill="#fef08a" stroke="#78350f" stroke-width="0.8"/>
+    <line x1="44" y1="17" x2="51" y2="17" stroke="#78350f" stroke-width="0.6"/>
+  </g>
+
+  <!-- First Floor Tea Room Window (Yukimi-shoji Style) -->
+  <g id="tea_window" transform="translate(108, 154)">
+    <rect x="0" y="0" width="88" height="38" rx="1" fill="#451a03" stroke="#1e252e" stroke-width="1.2"/>
+    <rect x="2" y="2" width="84" height="34" fill="url(#trad_glass_grad)"/>
+    <g stroke="#78350f" stroke-width="1">
+      <line x1="44" y1="2" x2="44" y2="36"/>
+      <line x1="2" y1="18" x2="86" y2="18"/>
+    </g>
+    <!-- Bamboo Blind (Sudare) partially rolled down -->
+    <rect x="2" y="2" width="84" height="12" fill="#d97706" opacity="0.85"/>
+    <g stroke="#92400e" stroke-width="0.6">
+      <line x1="2" y1="5" x2="86" y2="5"/>
+      <line x1="2" y1="8" x2="86" y2="8"/>
+      <line x1="2" y1="11" x2="86" y2="11"/>
+    </g>
+    <!-- Lower Wood Ledge -->
+    <rect x="-1" y="38" width="90" height="3" fill="#92400e" stroke="#451a03" stroke-width="0.8"/>
+  </g>
+
+  <!-- Slate Entry Platform Steps -->
+  <rect x="32" y="204" width="54" height="7" rx="1" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+</svg>

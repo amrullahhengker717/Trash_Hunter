@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 80" width="150" height="80">
+  <defs>
+    <linearGradient id="taxiYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+    <linearGradient id="windshieldGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Drop Shadow -->
+  <ellipse cx="75" cy="76" rx="68" ry="4" fill="#1a202c" opacity="0.4"/>
+
+  <!-- Wheels (Frontal perspective) -->
+  <rect x="22" y="62" width="22" height="15" rx="5" fill="#0f172a"/>
+  <rect x="26" y="66" width="14" height="8" rx="2" fill="#94a3b8"/>
+  <rect x="106" y="62" width="22" height="15" rx="5" fill="#0f172a"/>
+  <rect x="110" y="66" width="14" height="8" rx="2" fill="#94a3b8"/>
+
+  <!-- Taxi Cabin & Roof -->
+  <path d="M38 35 L52 14 L98 14 L112 35 Z" fill="url(#taxiYellow)" stroke="#1a202c" stroke-width="3"/>
+  <!-- Taxi Roof Top Sign -->
+  <rect x="62" y="5" width="26" height="10" rx="3" fill="#ffffff" stroke="#1a202c" stroke-width="2"/>
+  <text x="75" y="13" font-family="'Arial Black', sans-serif" font-size="7" font-weight="900" fill="#1a202c" text-anchor="middle">TAXI</text>
+
+  <!-- Windshield & Rear Window -->
+  <polygon points="42,33 54,16 96,16 108,33" fill="url(#windshieldGlass)" stroke="#1a202c" stroke-width="2"/>
+
+  <!-- Main Lower Car Body -->
+  <rect x="12" y="32" width="126" height="36" rx="8" fill="url(#taxiYellow)" stroke="#1a202c" stroke-width="3.5"/>
+
+  <!-- Black-and-White Checkerboard Racing Stripe -->
+  <g transform="translate(14, 46)">
+    <rect x="0" y="0" width="122" height="7" fill="#ffffff" stroke="#1a202c" stroke-width="1"/>
+    <rect x="0" y="0" width="10" height="7" fill="#0f172a"/>
+    <rect x="20" y="0" width="10" height="7" fill="#0f172a"/>
+    <rect x="40" y="0" width="10" height="7" fill="#0f172a"/>
+    <rect x="60" y="0" width="10" height="7" fill="#0f172a"/>
+    <rect x="80" y="0" width="10" height="7" fill="#0f172a"/>
+    <rect x="100" y="0" width="10" height="7" fill="#0f172a"/>
+  </g>
+
+  <!-- Headlights & Taillights -->
+  <rect x="12" y="38" width="6" height="10" rx="2" fill="#fef08a" stroke="#1a202c" stroke-width="1.5"/>
+  <rect x="132" y="38" width="6" height="10" rx="2" fill="#ef4444" stroke="#1a202c" stroke-width="1.5"/>
+
+  <!-- Front & Rear Chrome Bumpers -->
+  <rect x="8" y="58" width="10" height="6" rx="2" fill="#e2e8f0" stroke="#1a202c" stroke-width="1.5"/>
+  <rect x="132" y="58" width="10" height="6" rx="2" fill="#e2e8f0" stroke="#1a202c" stroke-width="1.5"/>
+</svg>

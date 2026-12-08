@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/test_monster_visibility.gd" id="1_test"]
+
+[node name="TestMonsterVisibility" type="Node"]
+script = ExtResource("1_test")

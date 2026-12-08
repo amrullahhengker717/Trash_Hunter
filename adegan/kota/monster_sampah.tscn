@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/monster_sampah.gd" id="1_monster"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/monster_plastik.svg" id="2_visual"]
+
+[ext_resource type="SpriteFrames" path="res://aset/gambar/monster/plastik/animasi_jalan.tres" id="3_botol"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 30.0
+height = 74.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.18, 0.2, 0.25, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.9, 0.25, 0.2, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="LabelSettings" id="LabelSettings_nama"]
+font_size = 12
+outline_size = 3
+outline_color = Color(0.1, 0.1, 0.15, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font_size = 11
+font_color = Color(1, 0.88, 0.25, 1)
+outline_size = 3
+outline_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="MonsterSampah" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_monster")
+
+[node name="Visual" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -45)
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_visual")
+
+[node name="AnimasiBotol" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.17, 0.17)
+offset = Vector2(0, -253)
+sprite_frames = ExtResource("3_botol")
+animation = &"diam"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -30)
+shape = SubResource("CapsuleShape2D_body")
+
+[node name="UI" type="Node2D" parent="."]
+position = Vector2(0, -95)
+
+[node name="HpBar" type="ProgressBar" parent="UI"]
+offset_left = -32.0
+offset_top = 0.0
+offset_right = 32.0
+offset_bottom = 8.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+max_value = 110.0
+value = 110.0
+show_percentage = false
+
+[node name="NamaLabel" type="Label" parent="UI"]
+offset_left = -60.0
+offset_top = -18.0
+offset_right = 60.0
+offset_bottom = 2.0
+text = "Monster Plastik"
+label_settings = SubResource("LabelSettings_nama")
+horizontal_alignment = 1
+
+[node name="PromptTantangLabel" type="Label" parent="UI"]
+visible = false
+offset_left = -110.0
+offset_top = -36.0
+offset_right = 110.0
+offset_bottom = -18.0
+text = "Tekan E untuk menantang"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+

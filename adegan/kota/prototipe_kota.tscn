@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dd7jyucypq3nk"]
+
+[ext_resource type="Texture2D" uid="uid://bxar0bd105ho0" path="res://aset/gambar/kota/permukaan_frontal/jalan_lurus_frontal.png" id="1_jalan_lurus"]
+[ext_resource type="Texture2D" uid="uid://bo3sdyy7spckw" path="res://aset/gambar/kota/permukaan_frontal/jalan_zebra_cross_frontal.png" id="2_zebra_cross"]
+[ext_resource type="Texture2D" uid="uid://cfjmaxuncpqx5" path="res://aset/gambar/kota/permukaan_frontal/jalan_marka_arah_frontal.png" id="3_marka_arah"]
+
+[node name="PrototipeKota" type="Node2D" unique_id=1595813696]
+
+[node name="PermukaanKota" type="Node2D" parent="." unique_id=805645197]
+
+[node name="JalanLurusKiri" type="Sprite2D" parent="PermukaanKota" unique_id=2047791417]
+position = Vector2(464, 400)
+texture = ExtResource("1_jalan_lurus")
+
+[node name="JalanZebraTengah" type="Sprite2D" parent="PermukaanKota" unique_id=976876999]
+position = Vector2(1390, 400)
+texture = ExtResource("2_zebra_cross")
+
+[node name="JalanMarkaKanan" type="Sprite2D" parent="PermukaanKota" unique_id=930129662]
+position = Vector2(2320, 400)
+texture = ExtResource("3_marka_arah")
+
+[node name="KameraUtama" type="Camera2D" parent="." unique_id=1475191521]
+position = Vector2(1392, 400)
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true

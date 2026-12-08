@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 270" width="280" height="270">
+  <defs>
+    <!-- Soft Ambient Ground Contact Shadow -->
+    <radialGradient id="ramen_ground_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Japanese Shokudo Amber Cedar Wood -->
+    <linearGradient id="ramen_wood_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="60%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+
+    <!-- 2nd Floor Residence Stucco Wall (Warm Beige) -->
+    <linearGradient id="f2_stucco_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="100%" stop-color="#f5efe6"/>
+    </linearGradient>
+
+    <!-- East Side Wall in Shade -->
+    <linearGradient id="ramen_side_shade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5c4033"/>
+      <stop offset="100%" stop-color="#3d2817"/>
+    </linearGradient>
+
+    <!-- Rooftop Waterproof Membrane -->
+    <linearGradient id="ramen_roof_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+
+    <!-- Warm Glowing Interior Light -->
+    <linearGradient id="shokudo_glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="60%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. SOFT DIRECTIONAL GROUND DROP SHADOW -->
+  <ellipse cx="140" cy="262" rx="134" ry="7" fill="url(#ramen_ground_shadow)"/>
+
+  <!-- 2. LOT BASE PAVING & ENTRANCE SLATE -->
+  <rect x="8" y="26" width="264" height="236" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  
+  <!-- Concrete Forecourt Slabs -->
+  <rect x="20" y="212" width="240" height="50" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="80" y1="212" x2="80" y2="262" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="140" y1="212" x2="140" y2="262" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="200" y1="212" x2="200" y2="262" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="20" y1="237" x2="260" y2="237" stroke="#94a3b8" stroke-width="1.2"/>
+
+  <!-- Left Concrete Boundary Wall (Separating from adjacent lot) -->
+  <rect x="8" y="28" width="8" height="234" fill="#dcdde1" stroke="#57606f" stroke-width="1.2"/>
+  <polygon points="7,26 8,24 16,24 15,26" fill="#f1f2f6" stroke="#57606f" stroke-width="0.8"/>
+
+  <!-- 3. MAIN SHOKUDO BUILDING (60° OBLIQUE VOLUME) -->
+
+  <!-- Foundation Base Plinth -->
+  <rect x="22" y="202" width="186" height="12" rx="1" fill="#64748b" stroke="#334155" stroke-width="1.2"/>
+  <polygon points="208,202 230,190 230,200 208,214" fill="#475569" stroke="#334155" stroke-width="1"/>
+
+  <!-- FIRST FLOOR: TRADITIONAL RAMEN SHOP FRONT -->
+  <rect x="26" y="146" width="178" height="58" fill="url(#ramen_wood_grad)" stroke="#78350f" stroke-width="1.2"/>
+  <!-- East Side Wall in 3D Oblique Shade (22px width) -->
+  <polygon points="204,146 226,134 226,192 204,204" fill="url(#ramen_side_shade)" stroke="#2b1810" stroke-width="1.2"/>
+  <!-- Kitchen Side Door on East Wall -->
+  <polygon points="208,150 218,144 218,190 208,196" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+
+  <!-- Eave Canopy Overhang with Indigo Noren Curtains -->
+  <!-- Sloping Wood Canopy -->
+  <polygon points="20,146 28,138 210,138 202,146" fill="#451a03" stroke="#1c0a02" stroke-width="1.2"/>
+  <polygon points="202,146 210,138 232,126 224,134" fill="#2d1305" stroke="#1c0a02" stroke-width="1"/>
+  <!-- Canopy Fascia Ledge -->
+  <rect x="20" y="146" width="184" height="4" fill="#78350f" stroke="#451a03" stroke-width="1"/>
+
+  <!-- Indigo Japanese Fabric Noren Curtains ("ラーメン" / Shokudo Noren) -->
+  <g id="ramen_noren" transform="translate(36, 150)">
+    <!-- 4 Slit Noren Panels in Deep Indigo -->
+    <rect x="0" y="0" width="28" height="24" fill="#1e3a8a" stroke="#172554" stroke-width="0.8"/>
+    <rect x="32" y="0" width="28" height="24" fill="#1e3a8a" stroke="#172554" stroke-width="0.8"/>
+    <rect x="64" y="0" width="28" height="24" fill="#1e3a8a" stroke="#172554" stroke-width="0.8"/>
+    <rect x="96" y="0" width="28" height="24" fill="#1e3a8a" stroke="#172554" stroke-width="0.8"/>
+    <!-- White Japanese Kanji / Kana Character Stencils on Noren -->
+    <circle cx="14" cy="12" r="5" fill="#f8fafc" opacity="0.9"/>
+    <circle cx="46" cy="12" r="5" fill="#f8fafc" opacity="0.9"/>
+    <circle cx="78" cy="12" r="5" fill="#f8fafc" opacity="0.9"/>
+    <circle cx="110" cy="12" r="5" fill="#f8fafc" opacity="0.9"/>
+    <!-- Small Kanji details inside circles -->
+    <line x1="11" y1="12" x2="17" y2="12" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="43" y1="12" x2="49" y2="12" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="75" y1="12" x2="81" y2="12" stroke="#1e3a8a" stroke-width="1.2"/>
+    <line x1="107" y1="12" x2="113" y2="12" stroke="#1e3a8a" stroke-width="1.2"/>
+  </g>
+
+  <!-- Red Paper Lanterns (Aka-Chochin) Hanging at Entrance -->
+  <g id="lantern_left" transform="translate(26, 148)">
+    <line x1="6" y1="0" x2="6" y2="6" stroke="#1e293b" stroke-width="1"/>
+    <ellipse cx="6" cy="15" rx="6" ry="9" fill="#dc2626" stroke="#991b1b" stroke-width="1"/>
+    <rect x="3" y="6" width="6" height="2" fill="#1e293b"/>
+    <rect x="3" y="22" width="6" height="2" fill="#1e293b"/>
+    <!-- Glow line -->
+    <ellipse cx="6" cy="15" rx="3" ry="6" fill="#f87171" opacity="0.6"/>
+  </g>
+  <g id="lantern_right" transform="translate(164, 148)">
+    <line x1="6" y1="0" x2="6" y2="6" stroke="#1e293b" stroke-width="1"/>
+    <ellipse cx="6" cy="15" rx="6" ry="9" fill="#dc2626" stroke="#991b1b" stroke-width="1"/>
+    <rect x="3" y="6" width="6" height="2" fill="#1e293b"/>
+    <rect x="3" y="22" width="6" height="2" fill="#1e293b"/>
+    <ellipse cx="6" cy="15" rx="3" ry="6" fill="#f87171" opacity="0.6"/>
+  </g>
+
+  <!-- Sliding Glass Storefront with Warm Interior Glow -->
+  <g id="shokudo_glass" transform="translate(36, 174)">
+    <rect x="0" y="0" width="124" height="28" fill="url(#shokudo_glow)" stroke="#78350f" stroke-width="1"/>
+    <line x1="40" y1="0" x2="40" y2="28" stroke="#78350f" stroke-width="1"/>
+    <line x1="82" y1="0" x2="82" y2="28" stroke="#78350f" stroke-width="1"/>
+    <!-- Silhouette of Counter / Stools -->
+    <line x1="0" y1="16" x2="124" y2="16" stroke="#78350f" stroke-width="1.5"/>
+    <circle cx="20" cy="22" r="3" fill="#b45309"/>
+    <circle cx="62" cy="22" r="3" fill="#b45309"/>
+    <circle cx="102" cy="22" r="3" fill="#b45309"/>
+  </g>
+
+  <!-- SECOND FLOOR: RESIDENCE WITH BEIGE STUCCO & LATTICE WINDOWS -->
+  <rect x="30" y="90" width="170" height="50" fill="url(#f2_stucco_grad)" stroke="#94a3b8" stroke-width="1.2"/>
+  <!-- Second Floor East Side Wall -->
+  <polygon points="200,90 222,78 222,128 200,138" fill="url(#ramen_side_shade)" stroke="#2b1810" stroke-width="1.2"/>
+  <!-- Second Floor Windows with Flower Planter Box -->
+  <g id="f2_ramen_windows" transform="translate(60, 98)">
+    <rect x="0" y="0" width="50" height="32" rx="1" fill="#475569" stroke="#1e293b" stroke-width="1"/>
+    <rect x="2" y="2" width="46" height="28" fill="#93c5fd" fill-opacity="0.6"/>
+    <line x1="25" y1="2" x2="25" y2="30" stroke="#1e293b" stroke-width="1"/>
+    <!-- Ceramic Planter with Red Geraniums -->
+    <rect x="-2" y="32" width="54" height="5" rx="1" fill="#78350f" stroke="#451a03" stroke-width="0.8"/>
+    <circle cx="8" cy="31" r="2.5" fill="#ef4444"/>
+    <circle cx="18" cy="31" r="2.5" fill="#22c55e"/>
+    <circle cx="28" cy="31" r="2.5" fill="#ef4444"/>
+    <circle cx="38" cy="31" r="2.5" fill="#22c55e"/>
+    <circle cx="46" cy="31" r="2.5" fill="#ef4444"/>
+  </g>
+
+  <!-- 4. ROOFTOP IN 60° OBLIQUE VIEW WITH KITCHEN EXHAUST DUCT -->
+  <!-- Parapet Cantilever -->
+  <path d="M 26 88 L 42 38 L 224 38 L 208 88 Z" fill="url(#ramen_roof_grad)" stroke="#334155" stroke-width="1.4"/>
+  <polygon points="24,88 40,36 226,36 210,88" fill="none" stroke="#1e293b" stroke-width="1.4"/>
+  <line x1="24" y1="88" x2="210" y2="88" stroke="#cbd5e1" stroke-width="3"/>
+  <line x1="40" y1="36" x2="226" y2="36" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="30" y="90" width="170" height="6" fill="#1e272e" opacity="0.25"/> <!-- Roof shadow -->
+
+  <!-- Stainless Steel Commercial Kitchen Exhaust Hood / Duct (Haiki-Duct) -->
+  <g id="kitchen_exhaust" transform="translate(150, 44)">
+    <polygon points="0,8 8,0 36,0 28,8" fill="#f1f2f6" stroke="#334155" stroke-width="1.2"/>
+    <rect x="0" y="8" width="28" height="24" rx="1" fill="#cbd5e1" stroke="#334155" stroke-width="1.2"/>
+    <polygon points="28,8 36,0 36,24 28,32" fill="#94a3b8" stroke="#334155" stroke-width="1.2"/>
+    <!-- Exhaust Fan Louver Slits -->
+    <line x1="4" y1="15" x2="24" y2="15" stroke="#475569" stroke-width="1.5"/>
+    <line x1="4" y1="20" x2="24" y2="20" stroke="#475569" stroke-width="1.5"/>
+    <line x1="4" y1="25" x2="24" y2="25" stroke="#475569" stroke-width="1.5"/>
+  </g>
+
+  <!-- Rooftop AC Condenser Unit -->
+  <g id="roof_ac_ramen" transform="translate(70, 48)">
+    <polygon points="0,8 7,0 38,0 31,8" fill="#f8fafc" stroke="#334155" stroke-width="1"/>
+    <rect x="0" y="8" width="31" height="18" rx="1" fill="#e2e8f0" stroke="#334155" stroke-width="1"/>
+    <circle cx="13" cy="17" r="5.5" fill="#94a3b8" stroke="#334155" stroke-width="0.8"/>
+    <circle cx="13" cy="17" r="2" fill="#334155"/>
+    <polygon points="31,8 38,0 38,18 31,26" fill="#94a3b8" stroke="#334155" stroke-width="1"/>
+  </g>
+
+  <!-- 5. FORECOURT PROPS (CHALKBOARD MENU & UMBRELLA STAND) -->
+  <!-- A-Frame Chalkboard Standing Menu (Kanban) in 3/4 Angle -->
+  <g id="menu_board" transform="translate(180, 222)">
+    <polygon points="0,4 3,0 19,0 16,4" fill="#78350f" stroke="#451a03" stroke-width="0.8"/>
+    <rect x="0" y="4" width="16" height="22" rx="1" fill="#1e293b" stroke="#451a03" stroke-width="1"/>
+    <!-- Colorful chalk writing lines -->
+    <line x1="3" y1="8" x2="13" y2="8" stroke="#facc15" stroke-width="1"/>
+    <line x1="3" y1="12" x2="11" y2="12" stroke="#ffffff" stroke-width="0.8"/>
+    <line x1="3" y1="16" x2="14" y2="16" stroke="#f87171" stroke-width="0.8"/>
+    <line x1="3" y1="20" x2="9" y2="20" stroke="#4ade80" stroke-width="0.8"/>
+    <!-- Stand A-frame legs -->
+    <line x1="2" y1="26" x2="1" y2="32" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="14" y1="26" x2="15" y2="32" stroke="#78350f" stroke-width="1.5"/>
+  </g>
+</svg>

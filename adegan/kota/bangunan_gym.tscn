@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/bangunan_gym.gd" id="1_gym"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/bangunan/gym_tinju_superhero.svg" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(230, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pintu"]
+size = Vector2(80, 60)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font_size = 13
+font_color = Color(1, 0.85, 0.2, 1)
+outline_size = 4
+outline_color = Color(0.1, 0.1, 0.15, 1)
+
+[node name="GedungGym" type="StaticBody2D" groups=["gym"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_gym")
+
+[node name="Visual" type="Sprite2D" parent="."]
+position = Vector2(0, -145)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -95)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="AreaPintu" type="Area2D" parent="."]
+position = Vector2(0, 10)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaPintu"]
+shape = SubResource("RectangleShape2D_pintu")
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -90.0
+offset_top = -260.0
+offset_right = 90.0
+offset_bottom = -238.0
+text = "[E] Masuk Gym Superhero"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1

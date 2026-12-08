@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 170" width="160" height="170">
+  <defs>
+    <linearGradient id="canMasterMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7f8c8d"/>
+      <stop offset="35%" stop-color="#bdc3c7"/>
+      <stop offset="70%" stop-color="#95a5a6"/>
+      <stop offset="100%" stop-color="#34495e"/>
+    </linearGradient>
+    <radialGradient id="electricEyeGlow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00d2d3"/>
+      <stop offset="100%" stop-color="#01a3a4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Drop Shadow -->
+  <ellipse cx="80" cy="162" rx="55" ry="8" fill="#1a202c" opacity="0.4"/>
+
+  <!-- Feet -->
+  <rect x="40" y="142" width="32" height="18" rx="4" fill="#34495e" stroke="#1a202c" stroke-width="3"/>
+  <rect x="36" y="154" width="38" height="6" rx="2" fill="#1a202c"/>
+  <rect x="88" y="142" width="32" height="18" rx="4" fill="#34495e" stroke="#1a202c" stroke-width="3"/>
+  <rect x="86" y="154" width="38" height="6" rx="2" fill="#1a202c"/>
+
+  <!-- Oil Drum Torso -->
+  <rect x="42" y="65" width="76" height="78" rx="10" fill="url(#canMasterMetal)" stroke="#1a202c" stroke-width="4"/>
+  <line x1="42" y1="84" x2="118" y2="84" stroke="#1a202c" stroke-width="3"/>
+  <line x1="42" y1="120" x2="118" y2="120" stroke="#1a202c" stroke-width="3"/>
+
+  <!-- Radiation / Hazard Center Badge -->
+  <circle cx="80" cy="102" r="14" fill="#f1c40f" stroke="#1a202c" stroke-width="2.5"/>
+  <polygon points="80,92 84,100 76,100" fill="#1a202c"/>
+  <polygon points="72,109 77,102 83,102" fill="#1a202c"/>
+  <polygon points="88,109 83,102 77,102" fill="#1a202c"/>
+
+  <!-- Spray Can Helmet Head -->
+  <rect x="74" y="6" width="12" height="10" rx="2" fill="#e74c3c" stroke="#1a202c" stroke-width="2"/>
+  <rect x="68" y="16" width="24" height="6" fill="#bdc3c7" stroke="#1a202c" stroke-width="2"/>
+
+  <path d="M56 30 C56 20 66 18 80 18 C94 18 104 20 104 30 L104 70 C104 74 56 74 56 70 Z" 
+        fill="url(#canMasterMetal)" stroke="#1a202c" stroke-width="3.5"/>
+
+  <!-- Brow Plate -->
+  <polygon points="52,32 108,32 102,40 58,40" fill="#2c3e50" stroke="#1a202c" stroke-width="2"/>
+
+  <!-- Glowing Cyan Visor Eye Slot -->
+  <rect x="62" y="42" width="36" height="12" rx="3" fill="#1a202c"/>
+  <ellipse cx="71" cy="48" rx="6" ry="3.5" fill="url(#electricEyeGlow2)"/>
+  <ellipse cx="89" cy="48" rx="6" ry="3.5" fill="url(#electricEyeGlow2)"/>
+  <circle cx="71" cy="48" r="1" fill="#ffffff"/>
+  <circle cx="89" cy="48" r="1" fill="#ffffff"/>
+
+  <!-- Vent Mouth -->
+  <line x1="66" y1="62" x2="94" y2="62" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="70" y1="66" x2="90" y2="66" stroke="#1a202c" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Shoulders & Sledge Fists (Guard Stance) -->
+  <!-- Left Shoulder & Fist -->
+  <circle cx="28" cy="68" r="16" fill="url(#canMasterMetal)" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="28" cy="68" r="6" fill="#f1c40f"/>
+  <rect x="14" y="94" width="28" height="34" rx="6" fill="url(#canMasterMetal)" stroke="#1a202c" stroke-width="3"/>
+  <rect x="12" y="96" width="32" height="12" rx="3" fill="#e74c3c" stroke="#1a202c" stroke-width="2"/>
+
+  <!-- Right Shoulder & Fist -->
+  <circle cx="132" cy="68" r="16" fill="url(#canMasterMetal)" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="132" cy="68" r="6" fill="#f1c40f"/>
+  <rect x="118" y="94" width="28" height="34" rx="6" fill="url(#canMasterMetal)" stroke="#1a202c" stroke-width="3"/>
+  <rect x="116" y="96" width="32" height="12" rx="3" fill="#e74c3c" stroke="#1a202c" stroke-width="2"/>
+</svg>

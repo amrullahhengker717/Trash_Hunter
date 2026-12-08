@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/stasiun_pemilahan.gd" id="1_stasiun"]
+[ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_organik.svg" id="2_org"]
+[ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_anorganik.svg" id="3_anorg"]
+[ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_residu.svg" id="4_res"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stasiun"]
+size = Vector2(220, 90)
+
+[sub_resource type="LabelSettings" id="LabelSettings_prompt"]
+font_size = 14
+outline_size = 4
+outline_color = Color(0.1, 0.15, 0.2, 1)
+
+[node name="StasiunPemilahan" type="Area2D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_stasiun")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_stasiun")
+
+[node name="TongOrganik" type="Sprite2D" parent="."]
+position = Vector2(-60, 0)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_org")
+
+[node name="TongAnorganik" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("3_anorg")
+
+[node name="TongResidu" type="Sprite2D" parent="."]
+position = Vector2(60, 0)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("4_res")
+
+[node name="Signboard" type="Label" parent="."]
+offset_left = -110.0
+offset_top = -65.0
+offset_right = 110.0
+offset_bottom = -42.0
+text = "♻️ TEMPAT PEMILAHAN"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+visible = false
+offset_left = -130.0
+offset_top = 45.0
+offset_right = 130.0
+offset_bottom = 68.0
+text = "[E] / Sentuh untuk Memilah"
+label_settings = SubResource("LabelSettings_prompt")
+horizontal_alignment = 1

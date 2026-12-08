@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200">
+  <defs>
+    <radialGradient id="sakuraBlossom" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#fbcfe8"/>
+      <stop offset="50%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </radialGradient>
+    <linearGradient id="sakuraTrunk" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Drop Shadow -->
+  <ellipse cx="80" cy="192" rx="55" ry="7" fill="#1a202c" opacity="0.35"/>
+
+  <!-- Sidewalk Tree Grate -->
+  <rect x="50" y="185" width="60" height="12" rx="3" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+
+  <!-- Elegant Slender Trunk -->
+  <path d="M74 186 C74 150 68 130 62 115 L72 115 C78 130 84 135 88 125 L96 125 C92 140 84 155 84 186 Z" 
+        fill="url(#sakuraTrunk)" stroke="#1a202c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M68 122 C58 110 46 102 36 94" stroke="#78350f" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M86 126 C96 112 108 100 120 94" stroke="#78350f" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Soft Pink Cherry Blossom Canopy -->
+  <circle cx="50" cy="108" r="30" fill="#9d174d" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="110" cy="108" r="30" fill="#9d174d" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="44" cy="78" r="34" fill="url(#sakuraBlossom)" stroke="#1a202c" stroke-width="3.5"/>
+  <circle cx="116" cy="78" r="34" fill="url(#sakuraBlossom)" stroke="#1a202c" stroke-width="3.5"/>
+  <circle cx="80" cy="58" r="44" fill="url(#sakuraBlossom)" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Blossom Highlights & Petals -->
+  <circle cx="68" cy="48" r="5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="94" cy="52" r="4" fill="#ffffff" opacity="0.8"/>
+  <circle cx="52" cy="74" r="4.5" fill="#ffffff" opacity="0.8"/>
+  <circle cx="108" cy="74" r="4" fill="#ffffff" opacity="0.8"/>
+</svg>

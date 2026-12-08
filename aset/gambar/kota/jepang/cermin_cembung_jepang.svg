@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 150" width="40" height="150">
+  <defs>
+    <radialGradient id="mirror_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="convex_reflection" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#dff9fb"/>
+      <stop offset="70%" stop-color="#7ed6df"/>
+      <stop offset="100%" stop-color="#22a6b3"/>
+    </radialGradient>
+    <linearGradient id="orange_post" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f39c12"/>
+      <stop offset="50%" stop-color="#e67e22"/>
+      <stop offset="100%" stop-color="#d35400"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="20" cy="146" rx="14" ry="4" fill="url(#mirror_shadow)"/>
+
+  <!-- Orange Steel Post -->
+  <rect x="17" y="32" width="6" height="114" rx="2" fill="url(#orange_post)" stroke="#2c3e50" stroke-width="1.5"/>
+  <rect x="15" y="142" width="10" height="4" rx="1" fill="#7f8c8d" stroke="#2c3e50" stroke-width="1"/>
+
+  <!-- Convex Round Mirror (Carve Mirror) -->
+  <g id="mirror_head" transform="translate(20, 24)">
+    <!-- Orange Protective Outer Housing -->
+    <circle cx="0" cy="0" r="19" fill="#e67e22" stroke="#2c3e50" stroke-width="2"/>
+    <!-- Top Sunshade Visor -->
+    <path d="M -16 -6 C -16 -24 16 -24 16 -6 Z" fill="#d35400" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Convex Silver/Sky Reflector -->
+    <circle cx="0" cy="0" r="15" fill="url(#convex_reflection)" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Curved Fish-eye Highlight Line -->
+    <path d="M -10 -4 Q 0 -10 10 -4" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.8"/>
+  </g>
+</svg>

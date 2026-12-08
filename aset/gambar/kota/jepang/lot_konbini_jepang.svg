@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 270" width="280" height="270">
+  <defs>
+    <!-- Soft Ground Ambient Shadow -->
+    <radialGradient id="konbini_ground_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Rooftop Membrane Surface -->
+    <linearGradient id="konbini_roof_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4b6584"/>
+      <stop offset="100%" stop-color="#34495e"/>
+    </linearGradient>
+
+    <!-- Warm Glowing Store Interior (Inviting Anime Convenience Store Glow) -->
+    <linearGradient id="konbini_interior_glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff9f0"/>
+      <stop offset="55%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+
+    <!-- Awning Japanese Green -->
+    <linearGradient id="konbini_green_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+
+    <!-- East Side Wall in Shade -->
+    <linearGradient id="konbini_side_wall" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#718093"/>
+    <!-- Ambient Occlusion Drop Shadow under Awning -->
+    <linearGradient id="awning_shadow_grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.5"/>
+      <stop offset="45%" stop-color="#1e293b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. SOFT DIRECTIONAL GROUND DROP SHADOW -->
+  <ellipse cx="140" cy="262" rx="134" ry="7" fill="url(#konbini_ground_shadow)"/>
+
+  <!-- 2. COMMERCIAL LOT: SIDEWALK CONCRETE & PARKING BAY -->
+  <rect x="8" y="26" width="264" height="236" rx="2" fill="#ced6e0" stroke="#a4b0be" stroke-width="1.2"/>
+  
+  <!-- Right Side Customer Parking Bay (Fine Dark Asphalt) -->
+  <rect x="194" y="142" width="72" height="118" fill="#3f4752" stroke="#2c3e50" stroke-width="1.2"/>
+  <line x1="202" y1="146" x2="202" y2="254" stroke="#f8fafc" stroke-width="2.5"/>
+  <line x1="258" y1="146" x2="258" y2="254" stroke="#f8fafc" stroke-width="2.5"/>
+  <!-- 3D Concrete Wheel Stop (Kuruma-dome) -->
+  <polygon points="208,235 212,232 250,232 246,235" fill="#f1f2f6" stroke="#2c3e50" stroke-width="1"/>
+  <rect x="208" y="235" width="38" height="6" rx="1" fill="#bdc3c7" stroke="#2c3e50" stroke-width="1"/>
+  <rect x="214" y="236.5" width="7" height="3" fill="#f59e0b"/>
+  <rect x="233" y="236.5" width="7" height="3" fill="#f59e0b"/>
+
+  <!-- 3. STORE BUILDING STRUCTURE (TRUE OBLIQUE 60° VOLUME) -->
+
+  <!-- Concrete Plinth Base -->
+  <rect x="16" y="210" width="176" height="12" rx="1" fill="#b2bec3" stroke="#57606f" stroke-width="1.2"/>
+  <!-- Plinth East Side Depth -->
+  <polygon points="192,210 208,198 208,206 192,222" fill="#718093" stroke="#57606f" stroke-width="1"/>
+
+  <!-- Main South Facade Wall -->
+  <rect x="20" y="85" width="172" height="127" fill="#f8fafc" stroke="#57606f" stroke-width="1.2"/>
+  
+  <!-- Receding East Side Wall (22px width showing 3D depth) -->
+  <polygon points="192,85 214,73 214,197 192,210" fill="url(#konbini_side_wall)" stroke="#34495e" stroke-width="1.2"/>
+  <!-- Side Service Door & Conduit Pipe on East Wall -->
+  <polygon points="196,145 204,141 204,188 196,193" fill="#475569" stroke="#1e293b" stroke-width="0.8"/>
+  <line x1="208" y1="80" x2="208" y2="195" stroke="#1e293b" stroke-width="1.5"/>
+
+  <!-- 4. ROOFTOP IN 60° OBLIQUE VIEW -->
+  <path d="M 16 85 L 32 36 L 216 36 L 196 85 Z" fill="url(#konbini_roof_grad)" stroke="#34495e" stroke-width="1.4"/>
+  <!-- Parapet Cap Rim -->
+  <polygon points="14,85 30,34 218,34 200,85" fill="none" stroke="#2c3e50" stroke-width="1.4"/>
+  <line x1="14" y1="85" x2="200" y2="85" stroke="#f1f2f6" stroke-width="3.5"/>
+  <line x1="30" y1="34" x2="218" y2="34" stroke="#f1f2f6" stroke-width="2.5"/>
+
+  <!-- Rooftop HVAC Chiller Unit with Fan (True 3D Prism) -->
+  <g id="hvac_unit_refined" transform="translate(114, 42)">
+    <polygon points="0,7 8,0 44,0 36,7" fill="#dfe6e9" stroke="#34495e" stroke-width="1.2"/>
+    <rect x="0" y="7" width="36" height="18" rx="1" fill="#bdc3c7" stroke="#34495e" stroke-width="1.2"/>
+    <circle cx="18" cy="16" r="6" fill="#718093" stroke="#34495e" stroke-width="1"/>
+    <circle cx="18" cy="16" r="2" fill="#2c3e50"/>
+    <polygon points="36,7 44,0 44,18 36,25" fill="#95a5a6" stroke="#34495e" stroke-width="1.2"/>
+  </g>
+
+  <!-- STOREFRONT SIGNBOARD: DAILY MART 24H -->
+  <g id="signboard_obl_refined" transform="translate(24, 48)">
+    <polygon points="0,5 6,0 156,0 150,5" fill="#dfe6e9" stroke="#34495e" stroke-width="1.2"/>
+    <rect x="0" y="5" width="150" height="25" rx="2" fill="#ffffff" stroke="#34495e" stroke-width="1.2"/>
+    <!-- Tri-color Branding Stripes -->
+    <rect x="3" y="8" width="144" height="3" fill="#ea580c"/>
+    <rect x="3" y="11" width="144" height="3" fill="#16a34a"/>
+    <rect x="3" y="14" width="144" height="3" fill="#dc2626"/>
+
+    <!-- Vector Sunrise Mart Emblem -->
+    <circle cx="20" cy="22" r="5" fill="#ea580c"/>
+    <path d="M 17 22 L 23 22 M 20 19 L 20 25" stroke="#ffffff" stroke-width="1.2"/>
+    <circle cx="20" cy="22" r="2.2" fill="#16a34a"/>
+
+    <!-- Vector Typography "DAILY MART" -->
+    <g id="brand_typography" transform="translate(32, 18)" fill="#1e293b">
+      <!-- D -->
+      <path d="M 0 0 L 5 0 C 7.5 0 8.5 1.5 8.5 4 C 8.5 6.5 7.5 8 5 8 L 0 8 Z M 2 2 L 4.5 2 C 5.8 2 6.5 2.7 6.5 4 C 6.5 5.3 5.8 6 4.5 6 L 2 6 Z"/>
+      <!-- A -->
+      <path d="M 10 8 L 13.5 0 L 15.5 0 L 19 8 L 17 8 L 16.2 6 L 12.8 6 L 12 8 Z M 13.4 4.5 L 15.6 4.5 L 14.5 1.8 Z"/>
+      <!-- I -->
+      <path d="M 21 0 L 23 0 L 23 8 L 21 8 Z"/>
+      <!-- L -->
+      <path d="M 25 0 L 27 0 L 27 6.5 L 32 6.5 L 32 8 L 25 8 Z"/>
+      <!-- Y -->
+      <path d="M 33 0 L 35.5 4 L 35.5 8 L 37.5 8 L 37.5 4 L 40 0 L 38 0 L 36.5 2.5 L 35 0 Z"/>
+      <!-- Dot -->
+      <circle cx="44" cy="4" r="1.5" fill="#dc2626"/>
+      <!-- M -->
+      <path d="M 48 8 L 48 0 L 50.5 0 L 52.5 4 L 54.5 0 L 57 0 L 57 8 L 55 8 L 55 2.8 L 53.2 6.5 L 51.8 6.5 L 50 2.8 L 50 8 Z"/>
+      <!-- A -->
+      <path d="M 59 8 L 62.5 0 L 64.5 0 L 68 8 L 66 8 L 65.2 6 L 61.8 6 L 61 8 Z M 62.4 4.5 L 64.6 4.5 L 63.5 1.8 Z"/>
+      <!-- R -->
+      <path d="M 70 0 L 75 0 C 77 0 78 1.2 78 3 C 78 4.2 77.2 5 76 5.4 L 78.5 8 L 76.2 8 L 74 5.5 L 72 5.5 L 72 8 L 70 8 Z M 72 2 L 74.5 2 C 75.5 2 76 2.4 76 3 C 76 3.6 75.5 4 74.5 4 L 72 4 Z"/>
+      <!-- T -->
+      <path d="M 79 0 L 86 0 L 86 1.8 L 83.5 1.8 L 83.5 8 L 81.5 8 L 81.5 1.8 L 79 1.8 Z"/>
+
+      <!-- Japanese Sub-badge "24H" -->
+      <rect x="91" y="0.5" width="18" height="7" rx="1.5" fill="#16a34a"/>
+      <path d="M 94 2 L 97 2 L 97 3.5 L 95 5 L 97 5 L 97 6 L 93.5 6 L 93.5 5 L 95.5 3.5 L 94 3.5 Z" fill="#ffffff"/>
+      <path d="M 98 2 L 98 4.5 L 99.5 4.5 L 99.5 2 L 100.5 2 L 100.5 6 L 99.5 6 L 99.5 5.2 L 98 5.2 L 98 6 L 97 6 L 97 2 Z" fill="#ffffff"/>
+      <path d="M 102 2 L 102 6 L 103 6 L 103 4.5 L 104.5 4.5 L 104.5 6 L 105.5 6 L 105.5 2 L 104.5 2 L 104.5 3.7 L 103 3.7 L 103 2 Z" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- 5. 3D CANTILEVERED STRIPED AWNING (WITH REAL OVERHANG DEPTH) -->
+  <g id="awning_obl_refined" transform="translate(18, 98)">
+    <!-- Sloping Top Surface of Awning (Depth 16px) -->
+    <polygon points="0,16 8,0 178,0 170,16" fill="url(#konbini_green_grad)" stroke="#15803d" stroke-width="1.2"/>
+    <!-- White Crisp Awning Stripes -->
+    <polygon points="20,16 26,0 48,0 42,16" fill="#ffffff"/>
+    <polygon points="62,16 68,0 90,0 84,16" fill="#ffffff"/>
+    <polygon points="104,16 110,0 132,0 126,16" fill="#ffffff"/>
+    <polygon points="146,16 152,0 174,0 168,16" fill="#ffffff"/>
+    <!-- Scalloped Front Valance -->
+    <!-- Scalloped Front Valance -->
+    <rect x="0" y="16" width="170" height="7" rx="1" fill="#16a34a" stroke="#15803d" stroke-width="1"/>
+    <!-- Deep Ambient Occlusion Drop Shadow under Awning onto Storefront Glass -->
+    <rect x="0" y="23" width="170" height="24" fill="url(#awning_shadow_grad)"/>
+  </g>
+
+  <!-- 6. FLOOR-TO-CEILING GLASS STOREFRONT WITH GLOW -->
+  <g id="windows_obl_refined" transform="translate(26, 130)">
+    <rect x="0" y="0" width="160" height="82" rx="1" fill="url(#konbini_interior_glow)" stroke="#475569" stroke-width="1.2"/>
+    
+    <!-- Magazine Display (Left) -->
+    <g id="magazines_shelf" transform="translate(6, 42)">
+      <rect x="0" y="0" width="38" height="36" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+      <rect x="3" y="4" width="32" height="6" rx="1" fill="#ef4444"/>
+      <rect x="3" y="13" width="32" height="6" rx="1" fill="#3b82f6"/>
+      <rect x="3" y="22" width="32" height="6" rx="1" fill="#f59e0b"/>
+    </g>
+
+    <!-- Automatic Sliding Glass Doors (Center) -->
+    <g id="sliding_doors" transform="translate(52, 4)">
+      <rect x="0" y="0" width="28" height="76" rx="1" fill="#93c5fd" fill-opacity="0.25" stroke="#475569" stroke-width="1.2"/>
+      <rect x="28" y="0" width="28" height="76" rx="1" fill="#93c5fd" fill-opacity="0.25" stroke="#475569" stroke-width="1.2"/>
+      <!-- Blue Touch Sensor Buttons -->
+      <circle cx="14" cy="42" r="2.5" fill="#2563eb"/>
+      <circle cx="42" cy="42" r="2.5" fill="#2563eb"/>
+      <!-- Automatic Door Top Track & Sensor Housing -->
+      <rect x="-4" y="-3" width="64" height="4" rx="1" fill="#334155"/>
+      <circle cx="28" cy="-1" r="1" fill="#22c55e"/>
+    </g>
+
+    <!-- Cold Beverage Showcase Cooler (Right) -->
+    <g id="cooler_shelf" transform="translate(116, 22)">
+      <rect x="0" y="0" width="38" height="56" fill="#93c5fd" fill-opacity="0.3" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="3" y1="18" x2="35" y2="18" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="3" y1="36" x2="35" y2="36" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="9" cy="10" r="2.2" fill="#ef4444"/>
+      <circle cx="19" cy="10" r="2.2" fill="#22c55e"/>
+      <circle cx="29" cy="10" r="2.2" fill="#f59e0b"/>
+    </g>
+
+    <line x1="48" y1="0" x2="48" y2="82" stroke="#475569" stroke-width="1.5"/>
+    <line x1="112" y1="0" x2="112" y2="82" stroke="#475569" stroke-width="1.5"/>
+  </g>
+
+  <!-- Stainless Steel Safety Bollards in Front of Entrance -->
+  <g id="store_bollards" fill="#94a3b8" stroke="#334155" stroke-width="1">
+    <rect x="74" y="214" width="4" height="14" rx="1"/>
+    <rect x="136" y="214" width="4" height="14" rx="1"/>
+    <!-- Yellow safety bands -->
+    <rect x="74" y="216" width="4" height="3" fill="#f59e0b" stroke="none"/>
+    <rect x="136" y="216" width="4" height="3" fill="#f59e0b" stroke="none"/>
+  </g>
+
+  <!-- 7. TWIN VENDING MACHINES & CAN RECYCLE BIN (TRUE 3D OBLIQUE PRISMS) -->
+  <g id="vending_area_3d" transform="translate(198, 146)">
+    <!-- Blue Drink Machine (Cold Beverages) -->
+    <g id="vending_blue">
+      <!-- 3D Angled Top Surface (Shows 60° Oblique Depth!) -->
+      <polygon points="0,5 5,0 33,0 28,5" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1"/>
+      <!-- Front Face -->
+      <rect x="0" y="5" width="28" height="65" rx="1.5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.2"/>
+      <!-- Illuminated Display Window -->
+      <rect x="3" y="15" width="22" height="24" rx="1" fill="#ffffff" stroke="#1e3a8a" stroke-width="0.8"/>
+      <!-- Bottle Sample Rows -->
+      <circle cx="7" cy="21" r="2" fill="#ef4444"/>
+      <circle cx="14" cy="21" r="2" fill="#22c55e"/>
+      <circle cx="21" cy="21" r="2" fill="#f59e0b"/>
+      <circle cx="7" cy="31" r="2" fill="#8b5cf6"/>
+      <circle cx="14" cy="31" r="2" fill="#06b6d4"/>
+      <circle cx="21" cy="31" r="2" fill="#ec4899"/>
+      <!-- Coin Slot & Digital Price Panel -->
+      <rect x="4" y="44" width="10" height="4" rx="0.5" fill="#1e293b"/>
+      <circle cx="18" cy="46" r="1.5" fill="#f59e0b"/>
+      <!-- Delivery Flap Door -->
+      <rect x="4" y="52" width="20" height="12" rx="1" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+      <!-- Side Wall (In Shadow) -->
+      <polygon points="28,5 33,0 33,65 28,70" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1"/>
+    </g>
+
+    <!-- Red Drink Machine (Hot & Cold Beverages) -->
+    <g id="vending_red" transform="translate(36, 0)">
+      <!-- 3D Angled Top Surface -->
+      <polygon points="0,5 5,0 33,0 28,5" fill="#f87171" stroke="#991b1b" stroke-width="1"/>
+      <rect x="0" y="5" width="28" height="65" rx="1.5" fill="#dc2626" stroke="#991b1b" stroke-width="1.2"/>
+      <rect x="3" y="15" width="22" height="24" rx="1" fill="#ffffff" stroke="#991b1b" stroke-width="0.8"/>
+      <circle cx="7" cy="21" r="2" fill="#ea580c"/>
+      <circle cx="14" cy="21" r="2" fill="#78350f"/>
+      <circle cx="21" cy="21" r="2" fill="#ea580c"/>
+      <circle cx="7" cy="31" r="2" fill="#2563eb"/>
+      <circle cx="14" cy="31" r="2" fill="#16a34a"/>
+      <circle cx="21" cy="31" r="2" fill="#f59e0b"/>
+      <rect x="4" y="44" width="10" height="4" rx="0.5" fill="#1e293b"/>
+      <circle cx="18" cy="46" r="1.5" fill="#f59e0b"/>
+      <rect x="4" y="52" width="20" height="12" rx="1" fill="#1e293b" stroke="#0f172a" stroke-width="0.8"/>
+      <!-- Side Wall -->
+      <polygon points="28,5 33,0 33,65 28,70" fill="#b91c1c" stroke="#991b1b" stroke-width="1"/>
+    </g>
+
+    <!-- Green Twin Can/Bottle Recycling Bin -->
+    <g id="recycle_bin" transform="translate(71, 14)">
+      <!-- 3D Top Lid with Recycling Dual Inlets -->
+      <polygon points="0,4 4,0 12,0 8,4" fill="#86efac" stroke="#166534" stroke-width="0.8"/>
+      <rect x="0" y="4" width="8" height="44" rx="1" fill="#16a34a" stroke="#166534" stroke-width="1"/>
+      <!-- Dual Holes for Cans & PET -->
+      <circle cx="4" cy="14" r="1.8" fill="#14532d"/>
+      <circle cx="4" cy="22" r="1.8" fill="#14532d"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+  <defs>
+    <!-- Radial Heroic Glow -->
+    <radialGradient id="heroGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="35%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="960" height="540" fill="url(#heroGlow)"/>
+
+  <!-- Sinar Sorot Heroik (Burst Rays) -->
+  <polygon points="480,240 400,0 460,0" fill="#ffffff" opacity="0.2"/>
+  <polygon points="480,240 540,0 600,0" fill="#ffffff" opacity="0.2"/>
+  <polygon points="480,240 850,100 880,160" fill="#ffffff" opacity="0.18"/>
+  <polygon points="480,240 860,320 840,380" fill="#ffffff" opacity="0.18"/>
+  <polygon points="480,240 100,100 80,160" fill="#ffffff" opacity="0.18"/>
+  <polygon points="480,240 100,320 120,380" fill="#ffffff" opacity="0.18"/>
+
+  <!-- Karakter Superhero (Murid Terinspirasi Menjadi Pelindung Kota) -->
+  <g transform="translate(480, 240)">
+    <!-- Aura Energi Hijau Daun Pelindung Lingkungan -->
+    <circle cx="0" cy="0" r="160" fill="#22c55e" opacity="0.25"/>
+    <circle cx="0" cy="0" r="130" fill="#4ade80" opacity="0.35"/>
+
+    <!-- Jubah Heroik Hijau Mengembang di Belakang -->
+    <path d="M -70,20 Q -130,120 -150,190 Q -50,170 0,160 Q 50,170 150,190 Q 130,120 70,20 Z" fill="#15803d" stroke="#14532d" stroke-width="4"/>
+
+    <!-- Badan & Rompi Superhero -->
+    <rect x="-55" y="0" width="110" height="130" rx="18" fill="#16a34a" stroke="#14532d" stroke-width="4"/>
+    
+    <!-- Lambang Daur Ulang Superhero di Dada (Vektor Segitiga Panah) -->
+    <circle cx="0" cy="50" r="28" fill="#ffffff" stroke="#15803d" stroke-width="3"/>
+    <!-- 3 Panah Daur Ulang Hijau -->
+    <path d="M 0,34 L 8,46 L -8,46 Z" fill="#15803d"/>
+    <path d="M 12,56 L 18,42 L 6,48 Z" fill="#15803d"/>
+    <path d="M -12,56 L -6,48 L -18,42 Z" fill="#15803d"/>
+    <circle cx="0" cy="52" r="5" fill="#22c55e"/>
+
+    <!-- Sabuk Emas Superhero -->
+    <rect x="-55" y="110" width="110" height="24" rx="4" fill="#eab308" stroke="#a16207" stroke-width="3"/>
+    <rect x="-16" y="106" width="32" height="32" rx="6" fill="#facc15" stroke="#713f12" stroke-width="2"/>
+    <circle cx="0" cy="122" r="7" fill="#dc2626"/>
+
+    <!-- Celana Superhero -->
+    <rect x="-50" y="134" width="45" height="50" fill="#1e293b"/>
+    <rect x="5" y="134" width="45" height="50" fill="#1e293b"/>
+
+    <!-- Sepatu Tempur Merah Solid -->
+    <rect x="-52" y="180" width="48" height="25" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+    <rect x="4" y="180" width="48" height="25" rx="6" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+
+    <!-- Kepala, Wajah & Headband Superhero -->
+    <circle cx="0" cy="-60" r="42" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/>
+    <!-- Headband Pelindung Dahi -->
+    <rect x="-42" y="-95" width="84" height="20" rx="4" fill="#15803d" stroke="#14532d" stroke-width="2"/>
+    <polygon points="-8,-85 0,-93 8,-85 0,-77" fill="#facc15"/>
+    
+    <!-- Rambut Rapi Bergaya Aksi -->
+    <path d="M -40,-95 Q 0,-125 40,-95 Q 20,-115 -40,-95 Z" fill="#334155"/>
+    
+    <!-- Mata Bertekad Kuat -->
+    <ellipse cx="-16" cy="-55" rx="7" ry="8" fill="#0f172a"/>
+    <ellipse cx="16" cy="-55" rx="7" ry="8" fill="#0f172a"/>
+    <circle cx="-14" cy="-57" r="3" fill="#ffffff"/>
+    <circle cx="18" cy="-57" r="3" fill="#ffffff"/>
+    <path d="M -12,-38 Q 0,-30 12,-38" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- Sarung Tinju Heroik Merah Raksasa (Punch Hero Style) -->
+    <!-- Tangan Kiri Mengepal Siaga -->
+    <g transform="translate(-90, 45)">
+      <circle cx="0" cy="0" r="38" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>
+      <ellipse cx="-10" cy="-10" rx="18" ry="12" fill="#ef4444"/>
+      <rect x="18" y="-18" width="16" height="36" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    </g>
+    <!-- Tangan Kanan Terangkat Membara Tekad -->
+    <g transform="translate(90, 45)">
+      <circle cx="0" cy="0" r="38" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>
+      <ellipse cx="10" cy="-10" rx="18" ry="12" fill="#ef4444"/>
+      <rect x="-34" y="-18" width="16" height="36" rx="4" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,802 @@
+extends CanvasLayer
+
+class_name ArenaTinju
+
+signal pertarungan_selesai(menang: bool, monster_data: Dictionary)
+
+# Node Referensi
+@onready var bg: TextureRect = $Latar/TextureRect
+@onready var pemain_tinju: AnimatedSprite2D = $AreaPertarungan/PemainRear
+@onready var efek_pukul: Sprite2D = $AreaPertarungan/EfekPukul
+
+@onready var monster_node: Node2D = $AreaPertarungan/Monster
+@onready var monster_sprite: Sprite2D = $AreaPertarungan/Monster/Visual
+@onready var monster_rig: Node2D = $AreaPertarungan/Monster.get_node_or_null("MonsterRig")
+@onready var animasi_botol: AnimatedSprite2D = $AreaPertarungan/Monster/AnimasiBotol
+@onready var visual_monster: Node2D = animasi_botol
+@onready var telegraph_label: Label = $UI/TelegraphLabel
+@onready var telegraph_icon: Label = $AreaPertarungan/Monster/TelegraphIcon
+
+@onready var hp_bar_pemain: ProgressBar = $UI/PanelPemain/VBox/HpBarPemain
+@onready var hp_text_pemain: Label = $UI/PanelPemain/VBox/HpTextPemain
+@onready var hp_bar_monster: ProgressBar = $UI/PanelMonster/VBox/HpBarMonster
+@onready var nama_monster_label: Label = $UI/PanelMonster/VBox/NamaMonsterLabel
+
+@onready var feedback_floating: Label = $UI/FeedbackFloating
+@onready var cooldown_bar: ProgressBar = $UI/CooldownBar
+@onready var efek_stun: Node2D = $AreaPertarungan/Monster.get_node_or_null("EfekStun") as Node2D
+@onready var critical_splash: Control = $UI.get_node_or_null("CriticalSplash") as Control
+@onready var area_pertarungan: Node2D = $AreaPertarungan
+
+const ANCAMAN_MONSTER = {&"jab": 0.44, &"hook": 0.65, &"uppercut": 0.88}
+const PENGALI_DAMAGE_MONSTER = {&"jab": 0.65, &"hook": 1.0, &"uppercut": 1.4}
+const WAKTU_ABA_ABA_ELAK = 0.15
+const DURASI_ELAK = 0.35
+const AWAL_ELAK_AKTIF = 0.06
+const AKHIR_ELAK_AKTIF = 0.28
+const JEDA_ELAK_MONSTER = 2.6
+const POSISI_MONSTER = Vector2(576, 290)
+
+var pukulan_pemain_kanan: bool = true
+var jenis_pukulan_botol: StringName = &"jab"
+var pukulan_pemain_sebelumnya: String = ""
+var jeda_elak_monster: float = 0.0
+var aba_aba_elak: bool = false
+var nomor_duel: int = 0
+var reaksi_pemain: Tween
+var gerak_serangan_monster: Tween
+
+var shake_intensity: float = 0.0
+var shake_duration: float = 0.0
+
+# Mobile Buttons
+@onready var btn_jab: Button = $UI/KontrolSentuh/BtnJab
+@onready var btn_hook: Button = $UI/KontrolSentuh/BtnHook
+@onready var btn_uppercut: Button = $UI/KontrolSentuh/BtnUppercut
+@onready var btn_dodge_left: Button = $UI/KontrolSentuh/BtnDodgeLeft
+@onready var btn_dodge_right: Button = $UI/KontrolSentuh/BtnDodgeRight
+@onready var btn_block: Button = $UI/KontrolSentuh/BtnBlock
+
+# State Enums
+enum PlayerState { IDLE, ATTACKING, BLOCKING, DODGING, HURT, KNOCKED_OUT }
+enum MonsterState { IDLE, TELEGRAPH, ATTACKING, VULNERABLE, HURT, KNOCKED_OUT, DODGING }
+
+var player_state: PlayerState = PlayerState.IDLE
+var monster_state: MonsterState = MonsterState.IDLE
+
+# State Data
+var monster_info: Dictionary = {}
+var monster_max_hp: int = MonsterSampah.HP_MONSTER_DASAR
+var monster_hp: int = MonsterSampah.HP_MONSTER_DASAR
+var monster_attack_power: int = 15
+
+var player_hp: int = GameManager.MAX_HP_BASE
+var player_max_hp: int = GameManager.MAX_HP_BASE
+
+var current_dodge_dir: String = "" # "kiri" atau "kanan"
+var dodge_timer: float = 0.0
+var attack_cooldown: float = 0.0
+var durasi_cooldown: float = 0.0
+
+var monster_timer: float = 1.5
+var incoming_attack_dir: String = "" # "kiri" atau "kanan"
+
+var is_active: bool = false
+var is_in_combat: bool = false
+var combat_resolved: bool = false
+
+# Compatibility getters for QA and external checks
+var is_dodging: bool:
+	get:
+		return player_state == PlayerState.DODGING and dodge_timer >= AWAL_ELAK_AKTIF and dodge_timer <= AKHIR_ELAK_AKTIF
+
+var is_player_busy: bool:
+	get:
+		return player_state != PlayerState.IDLE and player_state != PlayerState.BLOCKING
+	set(val):
+		if not val and player_state != PlayerState.KNOCKED_OUT:
+			player_state = PlayerState.IDLE
+
+func _ready() -> void:
+	visible = false
+	if efek_pukul:
+		efek_pukul.visible = false
+	if telegraph_label:
+		telegraph_label.visible = false
+	if telegraph_icon:
+		telegraph_icon.visible = false
+	if feedback_floating:
+		feedback_floating.visible = false
+	if critical_splash:
+		critical_splash.visible = false
+	if efek_stun:
+		efek_stun.hentikan_stun()
+		
+	setup_touch_buttons()
+
+func setup_touch_buttons() -> void:
+	btn_jab.pressed.connect(func(): eksekusi_pukulan("jab"))
+	btn_hook.pressed.connect(func(): eksekusi_pukulan("hook"))
+	btn_uppercut.pressed.connect(func(): eksekusi_pukulan("uppercut"))
+	
+	btn_dodge_left.pressed.connect(func(): eksekusi_dodge("kiri"))
+	btn_dodge_right.pressed.connect(func(): eksekusi_dodge("kanan"))
+	
+	# Block button (support press & release)
+	btn_block.button_down.connect(mulai_block)
+	btn_block.button_up.connect(lepas_block)
+
+func mulai_pertarungan(data: Dictionary) -> void:
+	if is_in_combat:
+		return
+		
+	nomor_duel += 1
+	is_in_combat = true
+	combat_resolved = false
+	is_active = true
+	visible = true
+
+	monster_info = data
+	monster_max_hp = data.get("max_hp", MonsterSampah.HP_MONSTER_DASAR)
+	monster_hp = monster_max_hp
+	monster_attack_power = data.get("attack_damage", 15)
+	
+	player_max_hp = GameManager.max_hp
+	player_hp = GameManager.player_hp
+	
+	if nama_monster_label:
+		nama_monster_label.text = MonsterSampah.NAMA_MONSTER_BOTOL if MonsterSampah.SEMUA_MONSTER_BOTOL else data.get("name", "Monster Sampah")
+	if hp_bar_monster:
+		hp_bar_monster.max_value = monster_max_hp
+		hp_bar_monster.value = monster_hp
+		
+	update_player_hp_ui()
+	
+	# Muat tekstur monster & setup rig
+	var tex_path = data.get("texture", "res://aset/gambar/monster/monster_plastik.svg")
+	if ResourceLoader.exists(tex_path) and monster_sprite:
+		monster_sprite.texture = load(tex_path)
+		
+	var mon_name = data.get("name", "").to_lower()
+	var mon_type = "plastik"
+	if "kardus" in tex_path.to_lower() or "kardus" in mon_name:
+		mon_type = "kardus"
+	elif "kaleng" in tex_path.to_lower() or "kaleng" in mon_name or "baterai" in mon_name:
+		mon_type = "kaleng"
+		
+	animasi_botol.visible = MonsterSampah.SEMUA_MONSTER_BOTOL or mon_type == "plastik"
+	reset_visual_monster()
+	if monster_rig and monster_rig.visible:
+		monster_rig.set_monster_type(mon_type)
+		
+	player_state = PlayerState.IDLE
+	monster_state = MonsterState.IDLE
+	monster_timer = 1.5
+	attack_cooldown = 0.0
+	current_dodge_dir = ""
+	dodge_timer = 0.0
+	
+	if telegraph_label:
+		telegraph_label.visible = false
+	if telegraph_icon:
+		telegraph_icon.visible = false
+	if efek_pukul:
+		efek_pukul.visible = false
+	if critical_splash:
+		critical_splash.visible = false
+	if efek_stun:
+		efek_stun.hentikan_stun()
+	
+	pukulan_pemain_kanan = true
+	pukulan_pemain_sebelumnya = ""
+	jeda_elak_monster = 0.0
+	reset_visual_pemain()
+		
+	tampilkan_feedback("PERTANDINGAN DIMULAI! [J: Jab, K: Hook, L: Uppercut, Space: Block, A/D: Dodge]", Color.YELLOW)
+
+func reset_visual_monster() -> void:
+	if area_pertarungan:
+		area_pertarungan.position = Vector2.ZERO
+	shake_duration = 0.0
+	
+	if efek_stun:
+		efek_stun.hentikan_stun()
+	if critical_splash:
+		critical_splash.visible = false
+		
+	if not monster_node:
+		return
+	if gerak_serangan_monster and gerak_serangan_monster.is_valid():
+		gerak_serangan_monster.kill()
+	monster_node.position = POSISI_MONSTER
+	monster_node.rotation = 0.0
+	monster_node.scale = Vector2(1.0, 1.0)
+	monster_node.modulate = Color.WHITE
+	monster_node.visible = true
+	
+	if monster_rig:
+		monster_rig.position = Vector2.ZERO
+		monster_rig.rotation = 0.0
+		monster_rig.scale = Vector2(1.65, 1.65)
+		monster_rig.modulate = Color.WHITE
+		monster_rig.reset_rig()
+		monster_rig.visible = not animasi_botol.visible
+			
+	if monster_sprite:
+		monster_sprite.position = Vector2.ZERO
+		monster_sprite.rotation = 0.0
+		monster_sprite.scale = Vector2(1.65, 1.65)
+		monster_sprite.modulate = Color.WHITE
+		monster_sprite.visible = not animasi_botol.visible and monster_rig == null
+
+	animasi_botol.modulate = Color.WHITE
+	animasi_botol.play(&"idle")
+	if animasi_botol.visible:
+		visual_monster = animasi_botol
+	elif monster_rig:
+		visual_monster = monster_rig
+	else:
+		visual_monster = monster_sprite
+
+func reset_visual_pemain() -> void:
+	if reaksi_pemain and reaksi_pemain.is_valid():
+		reaksi_pemain.kill()
+	pemain_tinju.modulate = Color.WHITE
+	pemain_tinju.rotation = 0.0
+	pemain_tinju.play(&"idle")
+
+func tampilkan_reaksi_pemain(tumbang: bool) -> void:
+	reset_visual_pemain()
+	pemain_tinju.modulate = Color(1.0, 0.55, 0.55) if not tumbang else Color.WHITE
+	reaksi_pemain = create_tween()
+	if tumbang:
+		reaksi_pemain.tween_property(pemain_tinju, "rotation", -1.2, 0.42)
+	else:
+		reaksi_pemain.tween_property(pemain_tinju, "rotation", -0.15, 0.06)
+		reaksi_pemain.tween_property(pemain_tinju, "rotation", 0.0, 0.16)
+		reaksi_pemain.parallel().tween_property(pemain_tinju, "modulate", Color.WHITE, 0.16)
+
+func _process(delta: float) -> void:
+	if not is_active or combat_resolved:
+		return
+		
+	update_shake(delta)
+		
+	# Update Attack Cooldown
+	if attack_cooldown > 0.0:
+		attack_cooldown = maxf(0.0, attack_cooldown - delta)
+		if cooldown_bar:
+			cooldown_bar.value = (1.0 - attack_cooldown / durasi_cooldown) * 100.0
+	else:
+		if cooldown_bar:
+			cooldown_bar.value = 100.0
+			
+	# Update Dodge Window Timer
+	if player_state == PlayerState.DODGING:
+		dodge_timer += delta
+		if dodge_timer >= DURASI_ELAK:
+			player_state = PlayerState.IDLE
+			current_dodge_dir = ""
+			reset_visual_pemain()
+				
+	handle_keyboard_input()
+	update_monster_ai(delta)
+
+func handle_keyboard_input() -> void:
+	if not is_active or combat_resolved:
+		return
+	if player_state == PlayerState.KNOCKED_OUT or player_state == PlayerState.HURT:
+		return
+		
+	# Block (Tahan Spasi atau B)
+	var block_pressed = Input.is_key_pressed(KEY_SPACE) or Input.is_key_pressed(KEY_B)
+	if block_pressed and player_state == PlayerState.IDLE:
+		mulai_block()
+	elif not block_pressed and player_state == PlayerState.BLOCKING and not btn_block.is_pressed():
+		lepas_block()
+		
+	if player_state != PlayerState.IDLE:
+		return
+		
+	# Serangan Pukulan
+	if Input.is_action_just_pressed("ui_accept") or Input.is_key_pressed(KEY_J) or Input.is_key_pressed(KEY_1):
+		eksekusi_pukulan("jab")
+	elif Input.is_key_pressed(KEY_K) or Input.is_key_pressed(KEY_2):
+		eksekusi_pukulan("hook")
+	elif Input.is_key_pressed(KEY_L) or Input.is_key_pressed(KEY_3):
+		eksekusi_pukulan("uppercut")
+
+func _input(event: InputEvent) -> void:
+	if not is_active or player_state != PlayerState.IDLE or combat_resolved:
+		return
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_A, KEY_LEFT:
+				eksekusi_dodge("kiri")
+			KEY_D, KEY_RIGHT:
+				eksekusi_dodge("kanan")
+
+# ==================== KONTROL BLOCK ====================
+func mulai_block() -> void:
+	if not is_active or combat_resolved:
+		return
+	if player_state == PlayerState.IDLE:
+		player_state = PlayerState.BLOCKING
+		pemain_tinju.play(&"block")
+
+func lepas_block() -> void:
+	if player_state == PlayerState.BLOCKING:
+		player_state = PlayerState.IDLE
+		pemain_tinju.play(&"block_release")
+
+# ==================== MEKANIK PUKULAN PEMAIN ====================
+func eksekusi_pukulan(tipe: String) -> void:
+	if player_state != PlayerState.IDLE or attack_cooldown > 0.0 or not is_active or combat_resolved:
+		return
+
+	var arah_pukul = "kanan" if pukulan_pemain_kanan else "kiri"
+	var animasi_pukul = StringName(tipe + "_" + arah_pukul)
+	var frames = pemain_tinju.sprite_frames
+	if not frames.has_animation(animasi_pukul):
+		return
+
+	var damage: int
+	var kecepatan = 1.0
+	var jeda_tambahan = 0.0
+	match tipe:
+		"jab":
+			damage = GameManager.get_jab_damage()
+			kecepatan = 0.25 / GameManager.get_jab_cooldown()
+		"hook":
+			damage = GameManager.get_hook_damage()
+			jeda_tambahan = 0.06
+		"uppercut":
+			damage = GameManager.get_uppercut_damage()
+			jeda_tambahan = 0.08
+		_:
+			return
+
+	# Tiga frame pertama berakhir saat frame impact mulai.
+	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, 3) / kecepatan
+	var pemulihan = durasi_frame(frames, animasi_pukul, 3, frames.get_frame_count(animasi_pukul)) / kecepatan
+	durasi_cooldown = waktu_impact + pemulihan + jeda_tambahan
+	attack_cooldown = durasi_cooldown
+	player_state = PlayerState.ATTACKING
+	pemain_tinju.play(animasi_pukul, kecepatan)
+	pukulan_pemain_kanan = not pukulan_pemain_kanan
+
+	var serangan_berulang = (tipe == pukulan_pemain_sebelumnya)
+	pukulan_pemain_sebelumnya = tipe
+	var duel_saat_ini = nomor_duel
+	if serangan_berulang and tipe != "jab" and jeda_elak_monster <= 0.0:
+		# Monster hanya bereaksi mendekati impact jika masih siap menghindar.
+		var waktu_reaksi = 0.12
+		await get_tree().create_timer(waktu_impact - waktu_reaksi).timeout
+		if not pukulan_pemain_aktif(duel_saat_ini):
+			return
+		if monster_state == MonsterState.IDLE:
+			monster_mengelak(arah_pukul)
+		waktu_impact = waktu_reaksi
+
+	await get_tree().create_timer(waktu_impact).timeout
+	if not pukulan_pemain_aktif(duel_saat_ini):
+		return
+
+	if monster_state == MonsterState.DODGING:
+		tampilkan_feedback("MONSTER MENGELAK!", Color.CYAN)
+	else:
+		if monster_state == MonsterState.VULNERABLE:
+			damage = int(damage * 1.5)
+			tampilkan_critical_hit(damage, tipe)
+			shake_screen(9.0, 0.28)
+		else:
+			var shake_pwr = 2.5 if tipe == "jab" else (5.0 if tipe == "hook" else 7.5)
+			shake_screen(shake_pwr, 0.16)
+		terapkan_damage_ke_monster(damage, tipe)
+
+	await get_tree().create_timer(pemulihan).timeout
+	if pukulan_pemain_aktif(duel_saat_ini):
+		player_state = PlayerState.IDLE
+		reset_visual_pemain()
+
+func durasi_frame(frames: SpriteFrames, animasi: StringName, awal: int, akhir: int) -> float:
+	var durasi = 0.0
+	for index in range(awal, akhir):
+		durasi += frames.get_frame_duration(animasi, index)
+	return durasi / frames.get_animation_speed(animasi)
+
+func pukulan_pemain_aktif(duel_saat_ini: int) -> bool:
+	return nomor_duel == duel_saat_ini and is_active and not combat_resolved and player_state == PlayerState.ATTACKING
+
+# ==================== MEKANIK DODGE (MENGHINDAR) ====================
+func eksekusi_dodge(arah: String) -> void:
+	if player_state != PlayerState.IDLE or not is_active or combat_resolved:
+		return
+		
+	player_state = PlayerState.DODGING
+	current_dodge_dir = arah
+	dodge_timer = 0.0
+	
+	pemain_tinju.play(StringName("dodge_" + arah))
+
+func monster_mengelak(arah_pukul: String) -> void:
+	monster_state = MonsterState.DODGING
+	monster_timer = DURASI_ELAK
+	jeda_elak_monster = JEDA_ELAK_MONSTER
+	var arah_elak = "kiri" if arah_pukul == "kanan" else "kanan"
+	if animasi_botol.visible:
+		animasi_botol.play(StringName("dodge_" + arah_elak))
+	else:
+		var offset_x = -64.0 if arah_elak == "kiri" else 64.0
+		gerak_serangan_monster = create_tween()
+		gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x + offset_x, 0.10)
+		gerak_serangan_monster.tween_interval(0.10)
+		gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x, 0.15)
+
+# ==================== DAMAGE & FEEDBACK MONSTER ====================
+func terapkan_damage_ke_monster(amount: int, tipe_pukul: String) -> void:
+	if not is_active or combat_resolved or monster_state == MonsterState.KNOCKED_OUT:
+		return
+		
+	monster_hp = maxi(0, monster_hp - amount)
+	update_monster_hp_ui()
+		
+	# Efek tinju visual di monster
+	if efek_pukul:
+		efek_pukul.global_position = monster_node.global_position + Vector2(randf_range(-30, 30), randf_range(-40, 20))
+		efek_pukul.visible = true
+		efek_pukul.scale = Vector2(1.8, 1.8) if (tipe_pukul != "jab") else Vector2(1.3, 1.3)
+		var t = create_tween()
+		t.tween_property(efek_pukul, "scale", Vector2(0.8, 0.8), 0.12)
+		t.tween_callback(func(): efek_pukul.visible = false)
+		
+	tampilkan_feedback("-%d (%s)!" % [amount, tipe_pukul.to_upper()], Color.GREEN)
+
+	# Jab tetap memberi damage, tetapi monster menyelesaikan serangan yang sedang disiapkan.
+	var monster_sedang_menyerang = monster_state == MonsterState.TELEGRAPH or monster_state == MonsterState.ATTACKING
+	if tipe_pukul != "jab" or not monster_sedang_menyerang or monster_hp == 0:
+		reaksi_monster_kena_pukul(tipe_pukul)
+
+	if monster_hp == 0:
+		menangkan_pertarungan()
+
+func reaksi_monster_kena_pukul(tipe_pukul: String) -> void:
+	var jadwalkan_serangan_baru = monster_state != MonsterState.IDLE and monster_state != MonsterState.HURT
+	if efek_stun:
+		efek_stun.hentikan_stun()
+	sembunyikan_telegraph()
+	if gerak_serangan_monster and gerak_serangan_monster.is_running():
+		gerak_serangan_monster.kill()
+		monster_node.position = POSISI_MONSTER
+	monster_node.rotation = 0.0
+
+	monster_state = MonsterState.HURT
+	if animasi_botol.visible:
+		animasi_botol.play(&"idle")
+	elif monster_rig:
+		monster_rig.play_action("hit")
+		
+	var orig_pos = POSISI_MONSTER
+	var tween = create_tween()
+	visual_monster.modulate = Color(2.5, 0.4, 0.4, 1.0)
+	
+	if tipe_pukul == "uppercut":
+		# Lift-off vertikal dramatis khas Punch Hero
+		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(monster_node, "position:y", orig_pos.y - 70.0, 0.12)
+		tween.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(monster_node, "position:y", orig_pos.y, 0.22)
+	elif tipe_pukul == "hook":
+		# Putaran lateral kuat khas Punch Hero
+		tween.tween_property(monster_node, "position:x", orig_pos.x + 35.0, 0.08)
+		tween.parallel().tween_property(monster_node, "rotation", 0.22, 0.08)
+		tween.tween_property(monster_node, "position:x", orig_pos.x, 0.14)
+		tween.parallel().tween_property(monster_node, "rotation", 0.0, 0.14)
+	else:
+		# Jab snap cepat
+		tween.tween_property(monster_node, "position:x", orig_pos.x + randf_range(-14.0, 14.0), 0.05)
+		tween.tween_property(monster_node, "position:x", orig_pos.x, 0.08)
+		
+	tween.tween_callback(func():
+		visual_monster.modulate = Color.WHITE
+		if not combat_resolved and monster_state == MonsterState.HURT:
+			monster_kembali_siap(jadwalkan_serangan_baru)
+	)
+
+# ==================== AI MONSTER DENGAN TELEGRAPHING ====================
+func update_monster_ai(delta: float) -> void:
+	if not is_active or combat_resolved or monster_state == MonsterState.KNOCKED_OUT:
+		return
+
+	jeda_elak_monster = maxf(0.0, jeda_elak_monster - delta)
+	monster_timer -= delta
+
+	match monster_state:
+		MonsterState.IDLE:
+			if monster_sprite.visible:
+				monster_sprite.position.y = sin(Time.get_ticks_msec() * 0.008) * 6.0
+			if monster_timer <= 0.0:
+				mulai_telegraph_serangan()
+		MonsterState.TELEGRAPH:
+			if not aba_aba_elak and monster_timer <= WAKTU_ABA_ABA_ELAK:
+				aba_aba_elak = true
+				tampilkan_telegraph()
+			if monster_timer <= 0.0:
+				lepaskan_serangan_monster()
+		MonsterState.VULNERABLE:
+			monster_node.rotation = sin(Time.get_ticks_msec() * 0.015) * 0.12
+			if monster_timer <= 0.0:
+				monster_node.rotation = 0.0
+				if efek_stun:
+					efek_stun.hentikan_stun()
+				monster_kembali_siap()
+		MonsterState.DODGING:
+			if monster_timer <= 0.0:
+				monster_kembali_siap()
+
+func monster_kembali_siap(jadwalkan_serangan_baru: bool = true) -> void:
+	monster_state = MonsterState.IDLE
+	if jadwalkan_serangan_baru:
+		monster_timer = randf_range(1.2, 1.8)
+	if animasi_botol.visible:
+		animasi_botol.play(&"idle")
+	elif monster_rig:
+		monster_rig.play_action("idle")
+
+func mulai_telegraph_serangan() -> void:
+	if not is_active or combat_resolved or monster_state != MonsterState.IDLE:
+		return
+
+	monster_state = MonsterState.TELEGRAPH
+	jenis_pukulan_botol = ANCAMAN_MONSTER.keys().pick_random()
+	monster_timer = ANCAMAN_MONSTER[jenis_pukulan_botol]
+	incoming_attack_dir = "kiri" if randf() < 0.5 else "kanan"
+	aba_aba_elak = false
+
+	if animasi_botol.visible:
+		animasi_botol.play(StringName("telegraph_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir]))
+	elif monster_rig:
+		monster_rig.play_action("telegraph_" + incoming_attack_dir)
+	tampilkan_telegraph()
+
+func tampilkan_telegraph() -> void:
+	if telegraph_label:
+		telegraph_label.visible = true
+		if aba_aba_elak:
+			var arah_elak = "KANAN" if incoming_attack_dir == "kiri" else "KIRI"
+			telegraph_label.text = "ELAK KE %s SEKARANG!" % arah_elak
+			telegraph_label.modulate = Color.YELLOW
+		else:
+			telegraph_label.text = "AWAS: %s %s!" % [jenis_pukulan_botol.to_upper(), incoming_attack_dir.to_upper()]
+			telegraph_label.modulate = Color.ORANGE_RED
+	if telegraph_icon:
+		telegraph_icon.visible = true
+		telegraph_icon.position.x = -60 if incoming_attack_dir == "kiri" else 60
+		telegraph_icon.modulate = telegraph_label.modulate if telegraph_label else Color.WHITE
+	visual_monster.modulate = Color(1.55, 0.7, 0.55) if aba_aba_elak else Color.WHITE
+
+func sembunyikan_telegraph() -> void:
+	if telegraph_label:
+		telegraph_label.visible = false
+	if telegraph_icon:
+		telegraph_icon.visible = false
+	visual_monster.modulate = Color.WHITE
+
+func lepaskan_serangan_monster() -> void:
+	if not is_active or combat_resolved or monster_state != MonsterState.TELEGRAPH:
+		return
+
+	monster_state = MonsterState.ATTACKING
+	sembunyikan_telegraph()
+	var animasi = StringName("punch_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir])
+	var frames = animasi_botol.sprite_frames
+	var ayun = durasi_frame(frames, animasi, 0, 1)
+	var pemulihan = durasi_frame(frames, animasi, 1, frames.get_frame_count(animasi))
+	if animasi_botol.visible:
+		animasi_botol.play(animasi)
+	elif monster_rig:
+		monster_rig.play_action("punch_" + incoming_attack_dir)
+
+	var target_x = POSISI_MONSTER.x + (-60.0 if incoming_attack_dir == "kiri" else 60.0)
+	gerak_serangan_monster = create_tween()
+	gerak_serangan_monster.tween_property(monster_node, "position", Vector2(target_x, POSISI_MONSTER.y + 60.0), ayun)
+	gerak_serangan_monster.tween_property(monster_node, "position", POSISI_MONSTER, pemulihan)
+
+	var duel_saat_ini = nomor_duel
+	await get_tree().create_timer(ayun).timeout
+	if not serangan_monster_aktif(duel_saat_ini):
+		return
+
+	if is_dodging and current_dodge_dir != incoming_attack_dir:
+		monster_state = MonsterState.VULNERABLE
+		monster_timer = 1.5
+		tampilkan_feedback("TERHINDAR! SERANG BALIK SEKARANG!", Color.CYAN)
+		if efek_stun:
+			efek_stun.mulai_stun()
+		if monster_rig and monster_rig.visible:
+			monster_rig.play_action("vulnerable")
+		return
+
+	if player_state == PlayerState.BLOCKING:
+		player_hp = max(0, player_hp - 2)
+		GameManager.damage_player(2)
+		update_player_hp_ui()
+		tampilkan_feedback("TERTAHAN! -2 HP", Color.AQUAMARINE)
+	else:
+		var damage = maxi(1, roundi(monster_attack_power * PENGALI_DAMAGE_MONSTER[jenis_pukulan_botol]))
+		pemain_terkena_serangan(damage)
+
+	await get_tree().create_timer(pemulihan).timeout
+	if serangan_monster_aktif(duel_saat_ini):
+		monster_kembali_siap()
+
+func serangan_monster_aktif(duel_saat_ini: int) -> bool:
+	return nomor_duel == duel_saat_ini and is_active and not combat_resolved and monster_state == MonsterState.ATTACKING
+
+func pemain_terkena_serangan(amount: int) -> void:
+	if not is_active or combat_resolved or player_state == PlayerState.KNOCKED_OUT:
+		return
+		
+	player_hp = max(0, player_hp - amount)
+	GameManager.damage_player(amount)
+	update_player_hp_ui()
+	
+	player_state = PlayerState.HURT
+	tampilkan_reaksi_pemain(false)
+		
+	tampilkan_feedback("💥 KENA PUKUL! -%d HP" % amount, Color.RED)
+	shake_screen(6.0, 0.2)
+	
+	if player_hp <= 0:
+		kalah_pertarungan()
+	else:
+		await get_tree().create_timer(0.25).timeout
+		if is_active and not combat_resolved and player_state == PlayerState.HURT:
+			player_state = PlayerState.IDLE
+			reset_visual_pemain()
+
+func update_player_hp_ui() -> void:
+	if hp_bar_pemain:
+		hp_bar_pemain.max_value = player_max_hp
+		hp_bar_pemain.value = player_hp
+	if hp_text_pemain:
+		hp_text_pemain.text = "HP KAMU: %d / %d" % [player_hp, player_max_hp]
+
+func update_monster_hp_ui() -> void:
+	if hp_bar_monster:
+		hp_bar_monster.max_value = monster_max_hp
+		hp_bar_monster.value = monster_hp
+
+func menangkan_pertarungan() -> void:
+	if combat_resolved:
+		return
+	combat_resolved = true
+	monster_state = MonsterState.KNOCKED_OUT
+	
+	sembunyikan_telegraph()
+	if efek_pukul:
+		efek_pukul.visible = false
+	if efek_stun:
+		efek_stun.hentikan_stun()
+		
+	tampilkan_feedback("🏆 K.O.! MONSTER KALAH!", Color.GOLD)
+	shake_screen(10.0, 0.35)
+	
+	if monster_rig and monster_rig.visible:
+		monster_rig.play_action("knockdown")
+		
+	# Animasi tumbang monster
+	var tween = create_tween()
+	tween.tween_property(monster_node, "rotation", 1.6, 0.45)
+	tween.tween_property(monster_node, "scale", Vector2.ZERO, 0.45)
+	await tween.finished
+	
+	await get_tree().create_timer(0.35).timeout
+	tutup_arena()
+	pertarungan_selesai.emit(true, monster_info)
+
+func kalah_pertarungan() -> void:
+	if combat_resolved:
+		return
+	combat_resolved = true
+	player_state = PlayerState.KNOCKED_OUT
+	
+	if telegraph_label:
+		telegraph_label.visible = false
+	if telegraph_icon:
+		telegraph_icon.visible = false
+	if efek_pukul:
+		efek_pukul.visible = false
+	if efek_stun:
+		efek_stun.hentikan_stun()
+		
+	tampilkan_reaksi_pemain(true)
+		
+	tampilkan_feedback("💀 K.O.! KAMU TUMBANG!", Color.RED)
+	await get_tree().create_timer(0.6).timeout
+	tutup_arena()
+	pertarungan_selesai.emit(false, monster_info)
+
+func tutup_arena() -> void:
+	is_active = false
+	is_in_combat = false
+	combat_resolved = true
+	visible = false
+	player_state = PlayerState.IDLE
+	monster_state = MonsterState.IDLE
+	current_dodge_dir = ""
+	dodge_timer = 0.0
+	attack_cooldown = 0.0
+	monster_timer = 999.0
+	incoming_attack_dir = ""
+	
+	if telegraph_label:
+		telegraph_label.visible = false
+	if telegraph_icon:
+		telegraph_icon.visible = false
+	if efek_pukul:
+		efek_pukul.visible = false
+	if feedback_floating:
+		feedback_floating.visible = false
+	if critical_splash:
+		critical_splash.visible = false
+	if efek_stun:
+		efek_stun.hentikan_stun()
+	if area_pertarungan:
+		area_pertarungan.position = Vector2.ZERO
+		
+	# Reset visual monster & pemain agar siap untuk pertarungan berikutnya
+	reset_visual_monster()
+	reset_visual_pemain()
+
+func tampilkan_feedback(text: String, color: Color) -> void:
+	if not feedback_floating:
+		return
+	feedback_floating.text = text
+	feedback_floating.modulate = color
+	feedback_floating.visible = true
+	var tween = create_tween()
+	tween.tween_property(feedback_floating, "position:y", 180.0, 0.8)
+	tween.tween_property(feedback_floating, "modulate:a", 0.0, 0.4)
+	tween.tween_callback(func():
+		feedback_floating.visible = false
+		feedback_floating.position.y = 210.0
+		feedback_floating.modulate.a = 1.0
+	)
+
+func shake_screen(intensity: float, duration: float) -> void:
+	shake_intensity = intensity
+	shake_duration = duration
+
+func update_shake(delta: float) -> void:
+	if shake_duration > 0.0:
+		shake_duration -= delta
+		if area_pertarungan:
+			area_pertarungan.position = Vector2(
+				randf_range(-shake_intensity, shake_intensity),
+				randf_range(-shake_intensity, shake_intensity)
+			)
+		if shake_duration <= 0.0 and area_pertarungan:
+			area_pertarungan.position = Vector2.ZERO
+
+func tampilkan_critical_hit(damage: int, tipe_pukul: String) -> void:
+	if not critical_splash:
+		return
+	var text_bonus = critical_splash.get_node_or_null("VBox/TextBonus") as Label
+	if text_bonus:
+		text_bonus.text = "+150%% CRITICAL: %d DMG (%s)!" % [damage, tipe_pukul.to_upper()]
+		
+	critical_splash.visible = true
+	critical_splash.scale = Vector2(0.2, 0.2)
+	critical_splash.modulate.a = 1.0
+	
+	var tween = create_tween()
+	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(critical_splash, "scale", Vector2(1.2, 1.2), 0.18)
+	tween.set_trans(Tween.TRANS_LINEAR)
+	tween.tween_property(critical_splash, "scale", Vector2(1.0, 1.0), 0.12)
+	tween.tween_interval(0.35)
+	tween.tween_property(critical_splash, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(func():
+		critical_splash.visible = false
+	)

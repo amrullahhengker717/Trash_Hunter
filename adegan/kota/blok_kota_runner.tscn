@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/kota/blok_kota_runner.gd" id="1_runner"]
+
+[node name="BlokKotaRunner" type="Node"]
+script = ExtResource("1_runner")

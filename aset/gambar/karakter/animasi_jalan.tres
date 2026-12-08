@@ -1,0 +1,125 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Idle/tampak_depan.png" id="1"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Idle/tampak_belakang.png" id="2"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_kanan/jalan_kanan_01.png" id="3"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_kanan/jalan_kanan_02.png" id="4"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_kiri/jalan_kiri_01.png" id="5"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_kiri/jalan_kiri_02.png" id="6"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_bawah/jalan_bawah_01.png" id="7"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_bawah/jalan_bawah_02.png" id="8"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_atas/jalan_atas_01.png" id="9"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Jalan_atas/jalan_atas_02.png" id="10"]
+
+[sub_resource type="AtlasTexture" id="Frame_1"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 118, 237)
+margin = Rect2(10.5, 1, 21, 1)
+
+[sub_resource type="AtlasTexture" id="Frame_2"]
+atlas = ExtResource("2")
+region = Rect2(0, 0, 118, 238)
+margin = Rect2(10.5, 0, 21, 0)
+
+[sub_resource type="AtlasTexture" id="Frame_3"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 138, 229)
+margin = Rect2(0.5, 9, 1, 9)
+
+[sub_resource type="AtlasTexture" id="Frame_4"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 139, 228)
+margin = Rect2(0.0, 10, 0, 10)
+
+[sub_resource type="AtlasTexture" id="Frame_5"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 123, 219)
+margin = Rect2(8.0, 19, 16, 19)
+
+[sub_resource type="AtlasTexture" id="Frame_6"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 115, 218)
+margin = Rect2(12.0, 20, 24, 20)
+
+[sub_resource type="AtlasTexture" id="Frame_7"]
+atlas = ExtResource("7")
+region = Rect2(0, 0, 106, 222)
+margin = Rect2(16.5, 16, 33, 16)
+
+[sub_resource type="AtlasTexture" id="Frame_8"]
+atlas = ExtResource("8")
+region = Rect2(0, 0, 102, 218)
+margin = Rect2(18.5, 20, 37, 20)
+
+[sub_resource type="AtlasTexture" id="Frame_9"]
+atlas = ExtResource("9")
+region = Rect2(0, 0, 102, 202)
+margin = Rect2(18.5, 36, 37, 36)
+
+[sub_resource type="AtlasTexture" id="Frame_10"]
+atlas = ExtResource("10")
+region = Rect2(0, 0, 102, 181)
+margin = Rect2(18.5, 57, 37, 57)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_1")
+}],
+"loop": false,
+"name": &"diam_depan",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_2")
+}],
+"loop": false,
+"name": &"diam_belakang",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_4")
+}],
+"loop": true,
+"name": &"jalan_kanan",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_6")
+}],
+"loop": true,
+"name": &"jalan_kiri",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_9")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_10")
+}],
+"loop": true,
+"name": &"jalan_bawah",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Frame_7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Frame_8")
+}],
+"loop": true,
+"name": &"jalan_atas",
+"speed": 7.0
+}]

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 46" width="36" height="46">
+  <defs>
+    <linearGradient id="armLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8c291"/>
+      <stop offset="100%" stop-color="#e58e26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Athletic Left Deltoid & Tricep Musculature -->
+  <path d="M18 4 C10 4 4 14 4 24 C4 34 10 42 18 42 C24 42 30 34 30 24 C30 14 26 4 18 4 Z" 
+        fill="url(#armLeft)" stroke="#1a202c" stroke-width="3"/>
+  <!-- Deltoid / Tricep Separation Contour -->
+  <path d="M12 12 C18 20 22 28 20 36" stroke="#d35400" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- Highlight on shoulder curve -->
+  <path d="M8 10 C12 6 20 6 24 10" stroke="#ffffff" stroke-width="1.5" fill="none" opacity="0.6"/>
+</svg>

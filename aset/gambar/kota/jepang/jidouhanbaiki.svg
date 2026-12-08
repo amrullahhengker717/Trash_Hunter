@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" width="110" height="110">
+  <defs>
+    <radialGradient id="vending_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cold_blue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3498db"/>
+      <stop offset="100%" stop-color="#196f9d"/>
+    </linearGradient>
+    <linearGradient id="hot_red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e74c3c"/>
+      <stop offset="100%" stop-color="#b03a2e"/>
+    </linearGradient>
+    <linearGradient id="can_display_lit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdfefe"/>
+      <stop offset="100%" stop-color="#d5dbdb"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. Ambient Contact Shadow -->
+  <ellipse cx="55" cy="104" rx="52" ry="5" fill="url(#vending_shadow)"/>
+
+  <!-- 2. LEFT VENDING MACHINE (BLUE - COLD DRINKS) -->
+  <g id="blue_vending_machine" transform="translate(6, 12)">
+    <!-- Main Metal Cabinet -->
+    <rect x="0" y="0" width="44" height="88" rx="3" fill="url(#cold_blue)" stroke="#1a252f" stroke-width="2"/>
+    <!-- Top Brand Header / Logo -->
+    <rect x="3" y="3" width="38" height="12" rx="1" fill="#ffffff" stroke="#1a252f" stroke-width="1"/>
+    <rect x="6" y="6" width="32" height="6" rx="1" fill="#2980b9"/>
+    
+    <!-- Display Window (Row of Cans under Glass) -->
+    <rect x="3" y="17" width="38" height="34" rx="2" fill="url(#can_display_lit)" stroke="#1a252f" stroke-width="1.5"/>
+    <!-- Shelf 1 (4 cans) -->
+    <circle cx="8" cy="24" r="3" fill="#e74c3c"/>
+    <circle cx="16" cy="24" r="3" fill="#2ecc71"/>
+    <circle cx="24" cy="24" r="3" fill="#f1c40f"/>
+    <circle cx="32" cy="24" r="3" fill="#34495e"/>
+    <!-- Blue buttons for shelf 1 -->
+    <rect x="6" y="29" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="14" y="29" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="22" y="29" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="30" y="29" width="4" height="2" rx="0.5" fill="#3498db"/>
+
+    <!-- Shelf 2 (4 cans) -->
+    <circle cx="8" cy="38" r="3" fill="#9b59b6"/>
+    <circle cx="16" cy="38" r="3" fill="#e67e22"/>
+    <circle cx="24" cy="38" r="3" fill="#1abc9c"/>
+    <circle cx="32" cy="38" r="3" fill="#e74c3c"/>
+    <!-- Buttons for shelf 2 -->
+    <rect x="6" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="14" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="22" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="30" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+
+    <!-- Coin Slot & Digital Price Display -->
+    <rect x="5" y="55" width="14" height="7" rx="1" fill="#2c3e50"/>
+    <rect x="7" y="57" width="10" height="3" fill="#e74c3c"/> <!-- Red digital LED text 130¥ -->
+    <line x1="22" y1="56" x2="22" y2="61" stroke="#f1c40f" stroke-width="1.5"/> <!-- Coin slot -->
+    <!-- Bill Acceptor Slot -->
+    <rect x="26" y="56" width="12" height="3" rx="0.5" fill="#1a252f"/>
+
+    <!-- Dispenser Flap (Push Door) at the Bottom -->
+    <rect x="5" y="68" width="34" height="15" rx="2" fill="#2c3e50" stroke="#1a252f" stroke-width="1.5"/>
+    <rect x="9" y="72" width="26" height="7" rx="1" fill="#1a252f"/>
+    <!-- Feet stands -->
+    <rect x="4" y="88" width="6" height="3" fill="#7f8c8d"/>
+    <rect x="34" y="88" width="6" height="3" fill="#7f8c8d"/>
+  </g>
+
+  <!-- 3. RIGHT VENDING MACHINE (RED - HOT & COLD DRINKS) -->
+  <g id="red_vending_machine" transform="translate(54, 12)">
+    <rect x="0" y="0" width="44" height="88" rx="3" fill="url(#hot_red)" stroke="#1a252f" stroke-width="2"/>
+    <rect x="3" y="3" width="38" height="12" rx="1" fill="#ffffff" stroke="#1a252f" stroke-width="1"/>
+    <rect x="6" y="6" width="32" height="6" rx="1" fill="#c0392b"/>
+
+    <!-- Display Window -->
+    <rect x="3" y="17" width="38" height="34" rx="2" fill="url(#can_display_lit)" stroke="#1a252f" stroke-width="1.5"/>
+    <!-- Row 1: Hot drinks (Coffee, Tea) -->
+    <circle cx="8" cy="24" r="3" fill="#d35400"/>
+    <circle cx="16" cy="24" r="3" fill="#795548"/>
+    <circle cx="24" cy="24" r="3" fill="#e67e22"/>
+    <circle cx="32" cy="24" r="3" fill="#c0392b"/>
+    <!-- Red "HOT / あたたかい" buttons -->
+    <rect x="6" y="29" width="4" height="2" rx="0.5" fill="#e74c3c"/>
+    <rect x="14" y="29" width="4" height="2" rx="0.5" fill="#e74c3c"/>
+    <rect x="22" y="29" width="4" height="2" rx="0.5" fill="#e74c3c"/>
+    <rect x="30" y="29" width="4" height="2" rx="0.5" fill="#e74c3c"/>
+
+    <!-- Row 2: Cold energy drinks -->
+    <circle cx="8" cy="38" r="3" fill="#2980b9"/>
+    <circle cx="16" cy="38" r="3" fill="#27ae60"/>
+    <circle cx="24" cy="38" r="3" fill="#f39c12"/>
+    <circle cx="32" cy="38" r="3" fill="#e74c3c"/>
+    <!-- Blue "COLD / つめたい" buttons -->
+    <rect x="6" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="14" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="22" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+    <rect x="30" y="43" width="4" height="2" rx="0.5" fill="#3498db"/>
+
+    <!-- Coin Slot & Display -->
+    <rect x="5" y="55" width="14" height="7" rx="1" fill="#2c3e50"/>
+    <rect x="7" y="57" width="10" height="3" fill="#e74c3c"/>
+    <line x1="22" y1="56" x2="22" y2="61" stroke="#f1c40f" stroke-width="1.5"/>
+    <rect x="26" y="56" width="12" height="3" rx="0.5" fill="#1a252f"/>
+
+    <!-- Dispenser Flap -->
+    <rect x="5" y="68" width="34" height="15" rx="2" fill="#2c3e50" stroke="#1a252f" stroke-width="1.5"/>
+    <rect x="9" y="72" width="26" height="7" rx="1" fill="#1a252f"/>
+    <!-- Feet stands -->
+    <rect x="4" y="88" width="6" height="3" fill="#7f8c8d"/>
+    <rect x="34" y="88" width="6" height="3" fill="#7f8c8d"/>
+  </g>
+
+  <!-- 4. SIDE RECYCLING BIN (FOR EMPTY CANS & PET BOTTLES) -->
+  <g id="bottle_can_recycler" transform="translate(98, 48)">
+    <rect x="0" y="0" width="10" height="52" rx="2" fill="#2ecc71" stroke="#1a252f" stroke-width="1.5"/>
+    <!-- Dual round holes for bottles and cans -->
+    <circle cx="5" cy="14" r="3" fill="#1a252f"/>
+    <circle cx="5" cy="28" r="3" fill="#1a252f"/>
+    <!-- Recycle triangle emblem -->
+    <path d="M 5 38 L 7 43 L 3 43 Z" fill="#ffffff"/>
+  </g>
+</svg>

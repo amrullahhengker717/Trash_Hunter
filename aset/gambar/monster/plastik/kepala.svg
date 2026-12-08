@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100" width="120" height="100">
+  <defs>
+    <linearGradient id="headJug" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#af7ac5"/>
+      <stop offset="60%" stop-color="#8e44ad"/>
+      <stop offset="100%" stop-color="#5b2c6f"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3838"/>
+      <stop offset="100%" stop-color="#c0392b"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Gallon Jug Cranium -->
+  <!-- Jug Cap on Top -->
+  <rect x="46" y="2" width="28" height="14" rx="3" fill="#2980b9" stroke="#1a202c" stroke-width="3"/>
+  <line x1="48" y1="8" x2="72" y2="8" stroke="#ffffff" stroke-width="1.5"/>
+
+  <!-- Main Head Blob / Jug Shape -->
+  <path d="M25 35 C20 18 35 14 60 14 C85 14 100 18 95 35 C108 55 105 85 90 95 C75 102 45 102 30 95 C15 85 12 55 25 35 Z" 
+        fill="url(#headJug)" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Gallon Side Handle -->
+  <path d="M92 38 C108 42 108 68 90 72" stroke="#1a202c" stroke-width="4" fill="none"/>
+  <path d="M92 42 C104 46 104 64 90 68" stroke="#8e44ad" stroke-width="3" fill="none"/>
+
+  <!-- Warning Trash Element on Forehead -->
+  <polygon points="60,20 72,36 48,36" fill="#f1c40f" stroke="#1a202c" stroke-width="2.5"/>
+  <text x="60" y="34" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#1a202c" text-anchor="middle">!</text>
+
+  <!-- Fierce Eyes -->
+  <ellipse cx="44" cy="54" rx="14" ry="12" fill="#ffffff" stroke="#1a202c" stroke-width="3"/>
+  <ellipse cx="76" cy="54" rx="14" ry="12" fill="#ffffff" stroke="#1a202c" stroke-width="3"/>
+
+  <!-- Slanted Angry Eyebrows -->
+  <polygon points="28,42 58,49 56,53 28,45" fill="#1a202c"/>
+  <polygon points="92,42 62,49 64,53 92,45" fill="#1a202c"/>
+
+  <!-- Glowing Red Pupils -->
+  <circle cx="48" cy="55" r="6" fill="url(#eyeGlow)"/>
+  <circle cx="72" cy="55" r="6" fill="url(#eyeGlow)"/>
+  <circle cx="46" cy="53" r="2" fill="#ffffff"/>
+  <circle cx="70" cy="53" r="2" fill="#ffffff"/>
+
+  <!-- Gritting Mouth with Plastic Cutlery / Teeth -->
+  <path d="M38 74 Q60 88 82 74 Q60 80 38 74 Z" fill="#1a202c" stroke="#1a202c" stroke-width="2.5"/>
+  <!-- Sharp Teeth -->
+  <polygon points="44,75 48,81 52,76" fill="#ffffff"/>
+  <polygon points="54,76 58,82 62,77" fill="#ffffff"/>
+  <polygon points="64,77 68,82 72,76" fill="#ffffff"/>
+  <polygon points="74,76 77,80 80,75" fill="#ffffff"/>
+</svg>

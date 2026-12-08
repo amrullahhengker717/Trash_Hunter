@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" width="160" height="200">
+  <ellipse cx="80" cy="190" rx="50" ry="10" fill="#1e2530" opacity="0.4"/>
+  <!-- Broad Athletic Back & Torso -->
+  <path d="M44 80 L38 140 C38 150 122 150 122 140 L116 80 Z" fill="#27ae60" stroke="#151c24" stroke-width="4"/>
+  <!-- Back Vest / Spine line -->
+  <line x1="80" y1="80" x2="80" y2="140" stroke="#1e8449" stroke-width="4" stroke-linecap="round"/>
+  <path d="M50 100 Q80 120 110 100" stroke="#1e8449" stroke-width="3" fill="none"/>
+  <!-- Belt / Waistband -->
+  <rect x="44" y="140" width="72" height="12" rx="3" fill="#151c24"/>
+  <!-- Boxing Shorts -->
+  <rect x="44" y="152" width="34" height="30" rx="4" fill="#2b3a4a" stroke="#151c24" stroke-width="3"/>
+  <rect x="82" y="152" width="34" height="30" rx="4" fill="#2b3a4a" stroke="#151c24" stroke-width="3"/>
+  <!-- Shoulders & Upper Arms -->
+  <path d="M38 80 C24 95 22 115 30 130 C38 125 44 105 44 85 Z" fill="#f5cba7" stroke="#151c24" stroke-width="3"/>
+  <path d="M122 80 C136 95 138 115 130 130 C122 125 116 105 116 85 Z" fill="#f5cba7" stroke="#151c24" stroke-width="3"/>
+  <!-- Neck -->
+  <rect x="70" y="55" width="20" height="28" rx="4" fill="#f5cba7" stroke="#151c24" stroke-width="3"/>
+  <!-- Head seen from behind -->
+  <ellipse cx="80" cy="45" rx="26" ry="28" fill="#f5cba7" stroke="#151c24" stroke-width="3"/>
+  <!-- Backward Cap -->
+  <path d="M54 44 C54 22 106 22 106 44 C96 46 64 46 54 44 Z" fill="#2ecc71" stroke="#151c24" stroke-width="3"/>
+  <!-- Cap strap & visor facing backward -->
+  <rect x="70" y="46" width="20" height="8" rx="2" fill="#27ae60" stroke="#151c24" stroke-width="2"/>
+  <path d="M68 54 Q80 62 92 54" fill="#1e8449" stroke="#151c24" stroke-width="2"/>
+  <!-- Short hair at nape -->
+  <path d="M60 48 Q80 56 100 48 Q80 52 60 48 Z" fill="#34495e"/>
+  <!-- Boxing Gloves in Guard Position (Ready in front of chest) -->
+  <g id="guard_gloves">
+    <!-- Left Glove Guard -->
+    <ellipse cx="46" cy="80" rx="22" ry="24" fill="#e74c3c" stroke="#151c24" stroke-width="4"/>
+    <rect x="36" y="94" width="20" height="12" rx="4" fill="#c0392b" stroke="#151c24" stroke-width="3"/>
+    <ellipse cx="40" cy="74" rx="8" ry="10" fill="#c0392b" opacity="0.5"/>
+    <!-- Right Glove Guard -->
+    <ellipse cx="114" cy="80" rx="22" ry="24" fill="#e74c3c" stroke="#151c24" stroke-width="4"/>
+    <rect x="104" y="94" width="20" height="12" rx="4" fill="#c0392b" stroke="#151c24" stroke-width="3"/>
+    <ellipse cx="120" cy="74" rx="8" ry="10" fill="#c0392b" opacity="0.5"/>
+  </g>
+</svg>

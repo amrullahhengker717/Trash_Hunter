@@ -1,0 +1,425 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/pertarungan/arena_tinju.gd" id="1_arena"]
+[ext_resource type="Texture2D" path="res://aset/gambar/kota/arena_tinju_bg.svg" id="2_bg"]
+[ext_resource type="SpriteFrames" path="res://aset/gambar/karakter/animasi_tinju.tres" id="3_tinju_pemain"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/monster_plastik.svg" id="4_monster_vis"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/efek_tinju.svg" id="5_efek"]
+[ext_resource type="PackedScene" path="res://adegan/monster/monster_artikulat_rig.tscn" id="6_mon_rig"]
+[ext_resource type="Script" path="res://skrip/pertarungan/efek_bintang_stun.gd" id="7_stun"]
+[ext_resource type="Texture2D" path="res://aset/gambar/karakter/splash_critical.svg" id="8_splash"]
+
+[ext_resource type="SpriteFrames" path="res://aset/gambar/monster/plastik/animasi_tinju.tres" id="9_tinju_botol"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_crit_title"]
+font_size = 28
+font_color = Color(1, 0.95, 0.2, 1)
+outline_size = 6
+outline_color = Color(0.85, 0.15, 0.1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_crit_sub"]
+font_size = 14
+font_color = Color(1, 1, 1, 1)
+outline_size = 4
+outline_color = Color(0.1, 0.1, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_top"]
+bg_color = Color(0.12, 0.15, 0.2, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.3, 0.3, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mon_hp_bg"]
+bg_color = Color(0.2, 0.22, 0.26, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mon_hp_fill"]
+bg_color = Color(0.92, 0.25, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_mon_name"]
+font_size = 16
+outline_size = 4
+outline_color = Color(0.1, 0.1, 0.12, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_telegraph"]
+font_size = 22
+font_color = Color(1, 0.3, 0.2, 1)
+outline_size = 5
+outline_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_feedback"]
+font_size = 26
+font_color = Color(1, 0.85, 0.2, 1)
+outline_size = 6
+outline_color = Color(0.05, 0.05, 0.05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ply_hp_fill"]
+bg_color = Color(0.2, 0.85, 0.35, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cd_fill"]
+bg_color = Color(0.2, 0.65, 0.95, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="ArenaTinju" type="CanvasLayer"]
+process_mode = 3
+layer = 12
+script = ExtResource("1_arena")
+
+[node name="Latar" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Latar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="AreaPertarungan" type="Node2D" parent="."]
+
+[node name="Monster" type="Node2D" parent="AreaPertarungan"]
+position = Vector2(576, 290)
+
+[node name="MonsterRig" parent="AreaPertarungan/Monster" instance=ExtResource("6_mon_rig")]
+visible = false
+scale = Vector2(1.65, 1.65)
+
+[node name="Visual" type="Sprite2D" parent="AreaPertarungan/Monster"]
+visible = false
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("4_monster_vis")
+
+[node name="AnimasiBotol" type="AnimatedSprite2D" parent="AreaPertarungan/Monster"]
+position = Vector2(0, 60)
+scale = Vector2(0.86, 0.86)
+offset = Vector2(9.358, -131.49)
+sprite_frames = ExtResource("9_tinju_botol")
+animation = &"idle"
+
+[node name="TelegraphIcon" type="Label" parent="AreaPertarungan/Monster"]
+visible = false
+offset_left = -20.0
+offset_top = -140.0
+offset_right = 20.0
+offset_bottom = -95.0
+text = "⚠️"
+label_settings = SubResource("LabelSettings_telegraph")
+horizontal_alignment = 1
+
+[node name="EfekStun" type="Node2D" parent="AreaPertarungan/Monster"]
+position = Vector2(0, -165)
+script = ExtResource("7_stun")
+
+[node name="PemainRear" type="AnimatedSprite2D" parent="AreaPertarungan"]
+position = Vector2(576, 506)
+scale = Vector2(0.9, 0.9)
+offset = Vector2(0.0, -140.455)
+sprite_frames = ExtResource("3_tinju_pemain")
+animation = &"idle"
+
+[node name="EfekPukul" type="Sprite2D" parent="AreaPertarungan"]
+visible = false
+position = Vector2(576, 260)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("5_efek")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelMonster" type="PanelContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 20.0
+offset_right = 170.0
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_top")
+
+[node name="VBox" type="VBoxContainer" parent="UI/PanelMonster"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="NamaMonsterLabel" type="Label" parent="UI/PanelMonster/VBox"]
+layout_mode = 2
+text = "Monster Plastik"
+label_settings = SubResource("LabelSettings_mon_name")
+horizontal_alignment = 1
+
+[node name="HpBarMonster" type="ProgressBar" parent="UI/PanelMonster/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_mon_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_mon_hp_fill")
+max_value = 110.0
+value = 110.0
+show_percentage = false
+
+[node name="TelegraphLabel" type="Label" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -140.0
+offset_right = 300.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "⚠️ AWAS: PUKULAN KANAN! ELAK KE KIRI!"
+label_settings = SubResource("LabelSettings_telegraph")
+horizontal_alignment = 1
+
+[node name="FeedbackFloating" type="Label" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "💥 -30 (HOOK)!"
+label_settings = SubResource("LabelSettings_feedback")
+horizontal_alignment = 1
+
+[node name="CriticalSplash" type="Control" parent="UI"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -150.0
+offset_right = 160.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(160, 60)
+
+[node name="BurstSprite" type="TextureRect" parent="UI/CriticalSplash"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("8_splash")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="UI/CriticalSplash"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -2
+alignment = 1
+
+[node name="TextCritical" type="Label" parent="UI/CriticalSplash/VBox"]
+layout_mode = 2
+text = "💥 CRITICAL HIT!"
+label_settings = SubResource("LabelSettings_crit_title")
+horizontal_alignment = 1
+
+[node name="TextBonus" type="Label" parent="UI/CriticalSplash/VBox"]
+layout_mode = 2
+text = "+150% DAMAGE BONUS!"
+label_settings = SubResource("LabelSettings_crit_sub")
+horizontal_alignment = 1
+
+[node name="PanelPemain" type="PanelContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -160.0
+offset_right = 160.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel_top")
+
+[node name="VBox" type="VBoxContainer" parent="UI/PanelPemain"]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="HpTextPemain" type="Label" parent="UI/PanelPemain/VBox"]
+layout_mode = 2
+text = "HP KAMU: 140 / 140"
+label_settings = SubResource("LabelSettings_mon_name")
+horizontal_alignment = 1
+
+[node name="HpBarPemain" type="ProgressBar" parent="UI/PanelPemain/VBox"]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_mon_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ply_hp_fill")
+max_value = 140.0
+value = 140.0
+show_percentage = false
+
+[node name="CooldownBar" type="ProgressBar" parent="UI"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -105.0
+offset_right = 140.0
+offset_bottom = -97.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_mon_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_cd_fill")
+value = 100.0
+show_percentage = false
+
+[node name="KontrolSentuh" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BtnDodgeLeft" type="Button" parent="UI/KontrolSentuh"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -110.0
+offset_right = 120.0
+offset_bottom = -30.0
+grow_vertical = 0
+text = "◀ ELAK KIRI
+[A / ◀]"
+
+[node name="BtnDodgeRight" type="Button" parent="UI/KontrolSentuh"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 130.0
+offset_top = -110.0
+offset_right = 235.0
+offset_bottom = -30.0
+grow_vertical = 0
+text = "ELAK KANAN ▶
+[D / ▶]"
+
+[node name="BtnBlock" type="Button" parent="UI/KontrolSentuh"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 245.0
+offset_top = -110.0
+offset_right = 350.0
+offset_bottom = -30.0
+grow_vertical = 0
+text = "🛡️ BLOCK
+[SPASI / B]"
+
+[node name="BtnJab" type="Button" parent="UI/KontrolSentuh"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -110.0
+offset_right = -275.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "🥊 JAB\n[J / 1]"
+
+[node name="BtnHook" type="Button" parent="UI/KontrolSentuh"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -110.0
+offset_right = -145.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "💥 HOOK\n[K / 2]"
+
+[node name="BtnUppercut" type="Button" parent="UI/KontrolSentuh"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -130.0
+offset_top = -110.0
+offset_right = -15.0
+offset_bottom = -30.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "⚡ UPPERCUT\n[L / 3]"

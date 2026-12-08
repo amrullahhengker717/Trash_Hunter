@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 70 60" width="70" height="60">
+  <defs>
+    <linearGradient id="flapGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e67e22"/>
+      <stop offset="100%" stop-color="#ba4c00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Cardboard Shoulder Flap (Armor Pad) -->
+  <polygon points="10,14 55,8 60,48 18,52" fill="url(#flapGradL)" stroke="#1a202c" stroke-width="3.5"/>
+  <rect x="25" y="10" width="16" height="38" transform="rotate(-5 25 10)" fill="#f39c12" opacity="0.8" stroke="#1a202c" stroke-width="2"/>
+  <circle cx="34" cy="28" r="4" fill="#a04000"/>
+</svg>

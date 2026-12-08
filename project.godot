@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Trash Hunter"
+run/main_scene="res://adegan/antarmuka/menu_utama.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*res://skrip/sistem_inti/game_manager.gd"
 
 [display]
 

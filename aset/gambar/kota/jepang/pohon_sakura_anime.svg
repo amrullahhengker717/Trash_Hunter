@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240">
+  <defs>
+    <!-- Soft Diffuse Ground Shadow -->
+    <radialGradient id="tree_ground_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#1e272e" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Natural Bark Texture Gradient -->
+    <linearGradient id="trunk_bark_grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3d2516"/>
+      <stop offset="35%" stop-color="#59361f"/>
+      <stop offset="75%" stop-color="#73472b"/>
+      <stop offset="100%" stop-color="#452a19"/>
+    </linearGradient>
+
+    <!-- Foliage Tier Gradients (Directional Soft Anime Lighting) -->
+    <!-- Deep Ambient Underbelly Foliage (Soft Dusty Mauve-Rose) -->
+    <linearGradient id="foliage_shadow" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#a3667c"/>
+      <stop offset="55%" stop-color="#844d62"/>
+      <stop offset="100%" stop-color="#593043"/>
+    </linearGradient>
+
+    <!-- Mid-tone Pastel Cherry Blossom (Delicate Blush Pink) -->
+    <linearGradient id="foliage_mid" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fff1f5"/>
+      <stop offset="35%" stop-color="#fbcfe8"/>
+      <stop offset="70%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </linearGradient>
+
+    <!-- Sunlit Crown Highlights (Luminous Petal White with Soft Pink Glow) -->
+    <linearGradient id="foliage_highlight" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#fff5f8"/>
+      <stop offset="85%" stop-color="#fce7f3"/>
+      <stop offset="100%" stop-color="#f9a8d4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. SOFT DIRECTIONAL GROUND DROP SHADOW -->
+  <ellipse cx="98" cy="226" rx="72" ry="10" fill="url(#tree_ground_shadow)"/>
+
+  <!-- 2. JAPANESE CAST-IRON SIDEWALK TREE PIT GRATE -->
+  <rect x="62" y="217" width="76" height="15" rx="3" fill="#2d3436" stroke="#1f242d" stroke-width="1.2"/>
+  <rect x="78" y="219" width="44" height="11" rx="2" fill="#181c22"/>
+  <!-- Iron Drainage Ribs -->
+  <line x1="68" y1="218" x2="68" y2="231" stroke="#4a5568" stroke-width="1.2"/>
+  <line x1="73" y1="218" x2="73" y2="231" stroke="#4a5568" stroke-width="1.2"/>
+  <line x1="127" y1="218" x2="127" y2="231" stroke="#4a5568" stroke-width="1.2"/>
+  <line x1="132" y1="218" x2="132" y2="231" stroke="#4a5568" stroke-width="1.2"/>
+
+  <!-- Fallen Petals Scattered on Grate & Ground -->
+  <ellipse cx="56" cy="225" rx="3" ry="1.5" fill="#f472b6" transform="rotate(22 56 225)"/>
+  <ellipse cx="71" cy="228" rx="2.5" ry="1.3" fill="#fbcfe8" transform="rotate(-18 71 228)"/>
+  <ellipse cx="137" cy="226" rx="2.8" ry="1.4" fill="#f472b6" transform="rotate(38 137 226)"/>
+  <ellipse cx="147" cy="224" rx="2.2" ry="1.2" fill="#fbcfe8" transform="rotate(-25 147 224)"/>
+  <ellipse cx="90" cy="229" rx="2.6" ry="1.4" fill="#db2777" transform="rotate(12 90 229)"/>
+  <ellipse cx="106" cy="230" rx="2.4" ry="1.3" fill="#f472b6" transform="rotate(-35 106 230)"/>
+
+  <!-- 3. SCULPTED GNARLED TRUNK & NATURAL BRANCHING SYSTEM -->
+  <path d="M 85 224 
+           C 87 212, 91 192, 90 172 
+           C 82 152, 74 145, 68 138 
+           C 72 135, 78 137, 85 144 
+           C 88 134, 93 124, 96 112 
+           C 100 114, 102 120, 101 128 
+           C 106 138, 115 152, 120 162 
+           C 126 156, 134 150, 142 145 
+           C 144 148, 142 152, 135 158 
+           C 128 165, 122 174, 118 190 
+           C 114 205, 115 218, 118 224 
+           L 109 224 
+           C 105 218, 103 210, 101 202 
+           C 99 210, 96 218, 92 224 Z" 
+        fill="url(#trunk_bark_grad)" stroke="#301b10" stroke-width="1.2" stroke-linejoin="round"/>
+
+  <!-- Left Secondary Branch (Extending toward left canopy) -->
+  <path d="M 78 140 C 65 130, 52 124, 38 116 C 42 113, 46 114, 56 120 C 68 126, 78 133, 84 138 Z" 
+        fill="#452a19" stroke="#301b10" stroke-width="1"/>
+  <!-- Right Secondary Branch (Extending toward right canopy) -->
+  <path d="M 103 130 C 116 122, 132 114, 148 106 C 150 109, 147 112, 135 118 C 122 125, 112 132, 105 136 Z" 
+        fill="#452a19" stroke="#301b10" stroke-width="1"/>
+  <!-- Upper Fork Tendril (Visible through foliage gaps) -->
+  <path d="M 96 114 C 95 98, 99 84, 102 72" stroke="#452a19" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M 98 94 C 110 88, 120 86, 128 82" stroke="#452a19" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+
+  <!-- 4. ORGANIC ANIME CHERRY BLOSSOM CANOPY (FEATHERY SCALLOPED MASSES) -->
+
+  <!-- LAYER 1: DEEP AMBIENT UNDERBELLY & LOWER BLOSSOM WEIGHT -->
+  <path d="M 32 144
+           C 22 140, 14 126, 18 112
+           C 20 102, 28 98, 36 96
+           C 34 88, 42 78, 54 80
+           C 60 72, 72 70, 80 76
+           C 86 68, 98 66, 106 72
+           C 114 66, 128 68, 134 76
+           C 144 72, 158 76, 164 88
+           C 172 88, 182 98, 180 110
+           C 184 124, 174 138, 162 144
+           C 152 152, 138 152, 128 146
+           C 120 156, 104 158, 94 150
+           C 82 158, 66 158, 56 148
+           C 46 154, 36 152, 32 144 Z"
+        fill="url(#foliage_shadow)" stroke="#593043" stroke-width="0.8" stroke-linejoin="round"/>
+
+  <!-- LAYER 2: MID-TIER VOLUMETRIC BLOSSOM FLORETS -->
+  <!-- Left Side Lower Cluster -->
+  <path d="M 22 116
+           C 12 108, 12 88, 24 78
+           C 32 70, 46 72, 52 80
+           C 58 72, 70 72, 76 80
+           C 80 90, 74 102, 64 110
+           C 52 118, 34 124, 22 116 Z"
+        fill="url(#foliage_mid)" stroke="#9d174d" stroke-width="0.7" stroke-linejoin="round"/>
+
+  <!-- Right Side Lower Cluster -->
+  <path d="M 120 122
+           C 118 106, 126 92, 140 86
+           C 154 80, 172 90, 174 106
+           C 178 118, 170 132, 156 138
+           C 144 142, 130 136, 120 122 Z"
+        fill="url(#foliage_mid)" stroke="#9d174d" stroke-width="0.7" stroke-linejoin="round"/>
+
+  <!-- Center-Mid Mass with Organic Lobes -->
+  <path d="M 46 104
+           C 40 88, 50 74, 66 70
+           C 76 66, 88 72, 94 80
+           C 102 70, 118 72, 126 82
+           C 134 94, 130 110, 120 120
+           C 110 128, 96 128, 88 120
+           C 78 128, 62 126, 54 116
+           C 48 112, 46 108, 46 104 Z"
+        fill="url(#foliage_mid)" stroke="#9d174d" stroke-width="0.7" stroke-linejoin="round"/>
+
+  <!-- Branch Tendril Peeking in Canopy Gap (Komorebi Depth) -->
+  <path d="M 74 118 C 76 108, 82 102, 88 98" stroke="#452a19" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+
+  <!-- LAYER 3: CROWN APEX & SOFT SUNLIT BLOSSOM CRESTS -->
+  <!-- Upper Left Flank Billow -->
+  <path d="M 48 72
+           C 42 56, 54 42, 70 38
+           C 82 34, 94 42, 96 54
+           C 90 64, 80 72, 66 74
+           C 58 76, 52 74, 48 72 Z"
+        fill="url(#foliage_highlight)" stroke="#cf7e97" stroke-width="0.7" stroke-linejoin="round"/>
+
+  <!-- Upper Right Flank Billow -->
+  <path d="M 98 56
+           C 100 40, 116 28, 132 34
+           C 146 40, 152 56, 144 70
+           C 136 76, 124 78, 114 72
+           C 106 68, 100 64, 98 56 Z"
+        fill="url(#foliage_highlight)" stroke="#cf7e97" stroke-width="0.7" stroke-linejoin="round"/>
+
+  <!-- Topmost Apex Sunlit Billow (Organic Scalloped Crest) -->
+  <path d="M 68 46
+           C 66 28, 82 16, 98 18
+           C 106 14, 118 16, 124 24
+           C 130 32, 128 44, 120 50
+           C 112 56, 98 54, 90 48
+           C 82 48, 76 46, 68 46 Z"
+        fill="url(#foliage_highlight)" stroke="#cf7e97" stroke-width="0.7" stroke-linejoin="round"/>
+
+  <!-- 5. DELICATE ANIME BLOSSOM PETAL ACCENTS (MICRO-TEXTURE SCALLOPS) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M 82 28 C 88 22, 98 22, 104 26" stroke="#ffffff" stroke-width="1.3"/>
+    <path d="M 108 26 C 114 22, 120 24, 124 30" stroke="#ffffff" stroke-width="1.1"/>
+    <path d="M 58 50 C 64 44, 72 44, 78 48" stroke="#feeaf2" stroke-width="1.1"/>
+    <path d="M 124 46 C 130 42, 138 44, 142 50" stroke="#feeaf2" stroke-width="1.1"/>
+    <path d="M 74 88 C 82 82, 90 84, 96 90" stroke="#db2777" stroke-width="0.8"/>
+    <path d="M 104 100 C 112 94, 120 96, 126 102" stroke="#db2777" stroke-width="0.8"/>
+    <path d="M 54 106 C 62 100, 70 102, 74 108" stroke="#db2777" stroke-width="0.8"/>
+  </g>
+
+  <!-- 6. DELICATE DRIFTING PETALS IN THE TOKYO BREEZE -->
+  <ellipse cx="174" cy="140" rx="3.5" ry="1.8" fill="#fbcfe8" stroke="#db2777" stroke-width="0.5" transform="rotate(-30 174 140)"/>
+  <ellipse cx="156" cy="166" rx="3" ry="1.5" fill="#f472b6" stroke="#db2777" stroke-width="0.5" transform="rotate(40 156 166)"/>
+  <ellipse cx="184" cy="176" rx="2.5" ry="1.3" fill="#fbcfe8" stroke="#db2777" stroke-width="0.5" transform="rotate(-15 184 176)"/>
+  <ellipse cx="24" cy="146" rx="3" ry="1.5" fill="#fbcfe8" stroke="#db2777" stroke-width="0.5" transform="rotate(50 24 146)"/>
+  <ellipse cx="40" cy="174" rx="2.8" ry="1.4" fill="#f472b6" stroke="#db2777" stroke-width="0.5" transform="rotate(-20 40 174)"/>
+  <ellipse cx="94" cy="162" rx="2.2" ry="1.1" fill="#fbcfe8" stroke="#db2777" stroke-width="0.5" transform="rotate(15 94 162)"/>
+</svg>

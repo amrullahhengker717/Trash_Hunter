@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" width="300" height="320">
+  <defs>
+    <!-- Soft Ambient Ground Shadow -->
+    <radialGradient id="house_drop_shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e272e" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#1e272e" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#1e272e" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Coral Salmon Wall Gradient -->
+    <linearGradient id="salmon_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8988d"/>
+      <stop offset="100%" stop-color="#d47a6f"/>
+    </linearGradient>
+
+    <!-- Warm Lit Window Glass -->
+    <linearGradient id="warm_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfe6e9"/>
+      <stop offset="40%" stop-color="#b2bec3"/>
+      <stop offset="100%" stop-color="#74b9ff" stop-opacity="0.6"/>
+    </linearGradient>
+
+    <!-- Rooftop Depth / Terrace -->
+    <linearGradient id="roof_depth" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#636e72"/>
+      <stop offset="100%" stop-color="#4b5558"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. SOFT DIRECTIONAL GROUND DROP SHADOW (Anchors the house firmly to the sidewalk) -->
+  <ellipse cx="150" cy="310" rx="145" ry="10" fill="url(#house_drop_shadow)"/>
+  <!-- Front porch doorstep shadow -->
+  <path d="M 40 305 L 260 305 L 270 316 L 50 316 Z" fill="#1e272e" opacity="0.3"/>
+
+  <!-- 2. CONCRETE FOUNDATION SLAB & PORCH (Genkan Base) -->
+  <rect x="44" y="295" width="212" height="15" rx="2" fill="#b2bec3" stroke="#2c3e50" stroke-width="2"/>
+  <rect x="46" y="296" width="208" height="3" fill="#dfe6e9"/>
+
+  <!-- 3. MAIN BUILDING STRUCTURE (FIRST & SECOND FLOOR) -->
+  <!-- Floor 1 Body (Salmon Coral) -->
+  <rect x="50" y="160" width="200" height="135" fill="url(#salmon_wall)" stroke="#2c3e50" stroke-width="2.5"/>
+  <!-- Floor 1 Base Trim Line -->
+  <line x1="50" y1="285" x2="250" y2="285" stroke="#2c3e50" stroke-width="2"/>
+
+  <!-- Floor 2 Body -->
+  <rect x="56" y="85" width="188" height="75" fill="url(#salmon_wall)" stroke="#2c3e50" stroke-width="2.5"/>
+  <!-- Floor 2 Bottom Ledge / Beam Separator -->
+  <rect x="46" y="156" width="208" height="8" rx="2" fill="#f5f6fa" stroke="#2c3e50" stroke-width="2"/>
+
+  <!-- 4. ROOFTOP PARAPET & AC OUTDOOR COMPRESSORS (Matching User's Reference) -->
+  <!-- Roof Parapet Cap -->
+  <rect x="52" y="78" width="196" height="8" rx="2" fill="#dfe6e9" stroke="#2c3e50" stroke-width="2"/>
+  <!-- Recessed Rooftop Terrace Background -->
+  <rect x="62" y="22" width="176" height="56" fill="url(#roof_depth)" stroke="#2c3e50" stroke-width="2.5"/>
+  <!-- Top Roof Edge Slab -->
+  <rect x="58" y="16" width="184" height="7" rx="2" fill="#dfe6e9" stroke="#2c3e50" stroke-width="2"/>
+
+  <!-- Twin Rooftop Outdoor AC Units (Khas Rumah Jepang) -->
+  <!-- Left AC Unit -->
+  <g id="ac_unit_left" transform="translate(85, 30)">
+    <rect x="0" y="0" width="55" height="40" rx="3" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2"/>
+    <circle cx="24" cy="20" r="14" fill="#bdc3c7" stroke="#2c3e50" stroke-width="1.5"/>
+    <circle cx="24" cy="20" r="4" fill="#2c3e50"/>
+    <!-- Grill blades -->
+    <line x1="42" y1="12" x2="49" y2="12" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="42" y1="18" x2="49" y2="18" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="42" y1="24" x2="49" y2="24" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="42" y1="30" x2="49" y2="30" stroke="#2c3e50" stroke-width="2"/>
+  </g>
+  <!-- Right AC Unit -->
+  <g id="ac_unit_right" transform="translate(155, 30)">
+    <rect x="0" y="0" width="55" height="40" rx="3" fill="#ecf0f1" stroke="#2c3e50" stroke-width="2"/>
+    <circle cx="24" cy="20" r="14" fill="#bdc3c7" stroke="#2c3e50" stroke-width="1.5"/>
+    <circle cx="24" cy="20" r="4" fill="#2c3e50"/>
+    <line x1="42" y1="12" x2="49" y2="12" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="42" y1="18" x2="49" y2="18" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="42" y1="24" x2="49" y2="24" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="42" y1="30" x2="49" y2="30" stroke="#2c3e50" stroke-width="2"/>
+  </g>
+
+  <!-- 5. SECOND FLOOR DETAILS (WINDOWS & BALCONY) -->
+  <!-- 3 Vertical Panel Windows -->
+  <g id="floor2_windows" transform="translate(76, 96)">
+    <!-- Window 1 -->
+    <rect x="0" y="0" width="38" height="46" rx="2" fill="url(#warm_glass)" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="19" y1="0" x2="19" y2="46" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="0" y1="23" x2="38" y2="23" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Window 2 (Center) -->
+    <rect x="54" y="0" width="38" height="46" rx="2" fill="url(#warm_glass)" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="73" y1="0" x2="73" y2="46" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="54" y1="23" x2="92" y2="23" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Window 3 -->
+    <rect x="108" y="0" width="38" height="46" rx="2" fill="url(#warm_glass)" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="127" y1="0" x2="127" y2="46" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="108" y1="23" x2="146" y2="23" stroke="#2c3e50" stroke-width="1.5"/>
+  </g>
+  <!-- Window Sill Ledge -->
+  <rect x="70" y="142" width="160" height="4" fill="#dfe6e9" stroke="#2c3e50" stroke-width="1.5"/>
+
+  <!-- 6. FIRST FLOOR DETAILS (ENTRANCE DOOR & LIVING ROOM WINDOW) -->
+  <!-- Left Side: Japanese Sliding Genkan Entrance -->
+  <g id="genkan_entrance" transform="translate(68, 175)">
+    <!-- Entrance Awning Canopy -->
+    <rect x="-4" y="-8" width="58" height="6" rx="1.5" fill="#2d3436" stroke="#2c3e50" stroke-width="1.5"/>
+    <path d="M 0 -2 L 50 -2 L 54 4 L -4 4 Z" fill="#636e72"/>
+    <!-- Door Frame -->
+    <rect x="0" y="4" width="50" height="116" rx="2" fill="#dfe6e9" stroke="#2c3e50" stroke-width="2"/>
+    <!-- Frosted Glass Upper Panel -->
+    <rect x="6" y="10" width="38" height="44" fill="url(#warm_glass)" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Door Lower Wood Panel -->
+    <rect x="6" y="58" width="38" height="56" fill="#b2bec3" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Vertical Japanese Handle -->
+    <rect x="40" y="55" width="3" height="24" rx="1" fill="#2d3436"/>
+    <!-- Japanese Hyosatsu Nameplate (表札) beside door -->
+    <rect x="54" y="24" width="12" height="20" rx="1" fill="#f5f6fa" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="60" y1="27" x2="60" y2="41" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Genkan Porch Light (Warm Japanese Lantern) -->
+    <rect x="54" y="8" width="10" height="10" rx="2" fill="#f6b93b" stroke="#2c3e50" stroke-width="1.5"/>
+    <circle cx="59" cy="13" r="2.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Right Side: Wide Living Room Window with Planter Box Shelf -->
+  <g id="living_window" transform="translate(136, 175)">
+    <!-- Window Frame -->
+    <rect x="0" y="10" width="102" height="75" rx="2" fill="url(#warm_glass)" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="51" y1="10" x2="51" y2="85" stroke="#2c3e50" stroke-width="2"/>
+    <line x1="0" y1="46" x2="102" y2="46" stroke="#2c3e50" stroke-width="1.5"/>
+    <!-- Lower Wall Accent Panel -->
+    <rect x="-2" y="87" width="106" height="28" fill="#c0392b" opacity="0.15"/>
+    <!-- Balcony / Planter Box Shelf (Matching Reference) -->
+    <rect x="-4" y="84" width="110" height="8" rx="2" fill="#78e08f" stroke="#2c3e50" stroke-width="2"/>
+    <rect x="-2" y="92" width="106" height="22" rx="2" fill="#dfe6e9" stroke="#2c3e50" stroke-width="1.5"/>
+    <line x1="0" y1="103" x2="102" y2="103" stroke="#2c3e50" stroke-width="1"/>
+  </g>
+
+  <!-- 7. PORCH STEPS (Transitions seamlessly onto sidewalk paving) -->
+  <rect x="60" y="295" width="66" height="8" rx="1.5" fill="#dcdde1" stroke="#2c3e50" stroke-width="1.5"/>
+  <rect x="64" y="303" width="58" height="6" rx="1.5" fill="#b2bec3" stroke="#2c3e50" stroke-width="1.5"/>
+</svg>

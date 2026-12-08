@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- Soft Curb Contact Shadows -->
+    <linearGradient id="curb_shadow_h_jh" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111827" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#111827" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Japanese Green Safety Shoulder Paint -->
+    <linearGradient id="green_band_h" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. BASE ROADWAY ASPHALT -->
+  <rect x="0" y="0" width="800" height="800" fill="#333d47"/>
+  
+  <!-- Subtle Weathered Asphalt Patches -->
+  <rect x="180" y="310" width="160" height="90" rx="3" fill="#2a323b" opacity="0.55"/>
+  <rect x="490" y="415" width="210" height="75" rx="3" fill="#283038" opacity="0.45"/>
+
+  <!-- 2. TOP SIDEWALK (Y = 0 to 280, matching 280px standard) -->
+  <rect x="0" y="0" width="800" height="276" fill="#dcdde1" stroke="#8395a7" stroke-width="1.2"/>
+  <!-- Top Paver Grid Lines (70px module) -->
+  <g stroke="#c8d6e5" stroke-width="1.2">
+    <line x1="70" y1="0" x2="70" y2="276"/>
+    <line x1="140" y1="0" x2="140" y2="276"/>
+    <line x1="210" y1="0" x2="210" y2="276"/>
+    <line x1="280" y1="0" x2="280" y2="276"/>
+    <line x1="350" y1="0" x2="350" y2="276"/>
+    <line x1="420" y1="0" x2="420" y2="276"/>
+    <line x1="490" y1="0" x2="490" y2="276"/>
+    <line x1="560" y1="0" x2="560" y2="276"/>
+    <line x1="630" y1="0" x2="630" y2="276"/>
+    <line x1="700" y1="0" x2="700" y2="276"/>
+    <line x1="770" y1="0" x2="770" y2="276"/>
+    <line x1="0" y1="70" x2="800" y2="70"/>
+    <line x1="0" y1="140" x2="800" y2="140"/>
+    <line x1="0" y1="210" x2="800" y2="210"/>
+  </g>
+
+  <!-- Top Yellow Braille Tactile Guide Bar Line -->
+  <rect x="0" y="248" width="800" height="12" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+
+  <!-- Top Curb Edge & Green Safety Strip -->
+  <rect x="0" y="274" width="800" height="4" fill="#718093"/>
+  <rect x="0" y="278" width="800" height="8" fill="url(#green_band_h)"/>
+  <rect x="0" y="286" width="800" height="6" fill="url(#curb_shadow_h_jh)"/>
+
+  <!-- Top Steel Drainage Grates along Curb -->
+  <g stroke="#1e293b" stroke-width="1.2" fill="#64748b">
+    <rect x="80" y="268" width="48" height="7" rx="1"/>
+    <rect x="360" y="268" width="48" height="7" rx="1"/>
+    <rect x="640" y="268" width="48" height="7" rx="1"/>
+  </g>
+
+  <!-- 3. BOTTOM SIDEWALK (Y = 524 to 800) -->
+  <rect x="0" y="524" width="800" height="276" fill="#dcdde1" stroke="#8395a7" stroke-width="1.2"/>
+  <g stroke="#c8d6e5" stroke-width="1.2">
+    <line x1="70" y1="524" x2="70" y2="800"/>
+    <line x1="140" y1="524" x2="140" y2="800"/>
+    <line x1="210" y1="524" x2="210" y2="800"/>
+    <line x1="280" y1="524" x2="280" y2="800"/>
+    <line x1="350" y1="524" x2="350" y2="800"/>
+    <line x1="420" y1="524" x2="420" y2="800"/>
+    <line x1="490" y1="524" x2="490" y2="800"/>
+    <line x1="560" y1="524" x2="560" y2="800"/>
+    <line x1="630" y1="524" x2="630" y2="800"/>
+    <line x1="700" y1="524" x2="700" y2="800"/>
+    <line x1="770" y1="524" x2="770" y2="800"/>
+    <line x1="0" y1="590" x2="800" y2="590"/>
+    <line x1="0" y1="660" x2="800" y2="660"/>
+    <line x1="0" y1="730" x2="800" y2="730"/>
+  </g>
+
+  <!-- Bottom Yellow Tactile Line -->
+  <rect x="0" y="538" width="800" height="12" fill="#facc15" stroke="#ca8a04" stroke-width="0.8"/>
+
+  <!-- Bottom Curb Edge & Green Safety Strip -->
+  <rect x="0" y="514" width="800" height="8" fill="url(#green_band_h)"/>
+  <rect x="0" y="522" width="800" height="4" fill="#718093"/>
+
+  <!-- Bottom Drainage Grates -->
+  <g stroke="#1e293b" stroke-width="1.2" fill="#64748b">
+    <rect x="140" y="525" width="48" height="7" rx="1"/>
+    <rect x="420" y="525" width="48" height="7" rx="1"/>
+    <rect x="700" y="525" width="48" height="7" rx="1"/>
+  </g>
+
+  <!-- 4. ROADWAY MARKINGS & JAPANESE STREET ICONS (Y = 280 to 520) -->
+
+  <!-- Dashed White Center Lane Divider -->
+  <line x1="0" y1="400" x2="800" y2="400" stroke="#f8fafc" stroke-width="3" stroke-dasharray="24, 16"/>
+
+  <!-- Blue Bicycle Lane Arrow Stencils (Yabane markings) -->
+  <!-- Westbound Lane (Upper, facing West) -->
+  <g fill="#0284c7" opacity="0.85">
+    <polygon points="260,330 280,318 280,326 300,326 300,334 280,334 280,342"/>
+    <polygon points="620,330 640,318 640,326 660,326 660,334 640,334 640,342"/>
+  </g>
+  <!-- Eastbound Lane (Lower, facing East) -->
+  <g fill="#0284c7" opacity="0.85">
+    <polygon points="200,470 180,458 180,466 160,466 160,474 180,474 180,482"/>
+    <polygon points="560,470 540,458 540,466 520,466 520,474 540,474 540,482"/>
+  </g>
+
+  <!-- Japanese Cast-Iron Manhole Cover -->
+  <g id="street_manhole_h" transform="translate(420, 395)">
+    <circle cx="0" cy="0" r="22" fill="#475569" stroke="#1e293b" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="18" fill="#64748b" stroke="#1e293b" stroke-width="1"/>
+    <circle cx="0" cy="0" r="5" fill="#f59e0b" stroke="#1e293b" stroke-width="0.8"/>
+    <path d="M 0 -13 Q -4 -6 0 0 Q 4 -6 0 -13 Z" fill="#f43f5e"/>
+    <path d="M 0 13 Q -4 6 0 0 Q 4 6 0 13 Z" fill="#f43f5e"/>
+    <path d="M -13 0 Q -6 -4 0 0 Q -6 4 -13 0 Z" fill="#f43f5e"/>
+    <path d="M 13 0 Q 6 -4 0 0 Q 6 4 13 0 Z" fill="#f43f5e"/>
+  </g>
+</svg>

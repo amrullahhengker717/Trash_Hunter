@@ -1,0 +1,270 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://skrip/antarmuka/gym_upgrade_popup.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_modal_bg"]
+bg_color = Color(0.08, 0.1, 0.14, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.95, 0.7, 0.2, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_size = 16
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 20
+font_color = Color(1, 0.9, 0.3, 1)
+outline_size = 5
+outline_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font_size = 15
+font_color = Color(0.3, 0.9, 0.45, 1)
+outline_size = 3
+outline_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.14, 0.17, 0.23, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.4, 0.55, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_title"]
+font_size = 14
+font_color = Color(0.95, 0.95, 1, 1)
+outline_size = 3
+outline_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_lvl"]
+font_size = 13
+font_color = Color(1, 0.8, 0.2, 1)
+outline_size = 2
+outline_color = Color(0.05, 0.05, 0.08, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_stat"]
+font_size = 11
+font_color = Color(0.8, 0.88, 0.95, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_card_cost"]
+font_size = 11
+font_color = Color(0.4, 0.85, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_feedback"]
+font_size = 13
+font_color = Color(1, 0.85, 0.3, 1)
+outline_size = 3
+outline_color = Color(0.05, 0.05, 0.08, 1)
+
+[node name="GymUpgradePopup" type="CanvasLayer" groups=["gym_popup"]]
+layer = 15
+script = ExtResource("1_script")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -240.0
+offset_right = 380.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_modal_bg")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "🥊 GYM TINJU SUPERHERO — UPGRADE KEMAMPUAN"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "⭐ Poin Superhero: 0 Poin"
+label_settings = SubResource("LabelSettings_score")
+horizontal_alignment = 1
+
+[node name="HBoxTracks" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="CardJab" type="PanelContainer" parent="Panel/VBox/HBoxTracks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Panel/VBox/HBoxTracks/CardJab"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox/HBoxTracks/CardJab/VBox"]
+layout_mode = 2
+text = "⚡ JAB KILAT"
+label_settings = SubResource("LabelSettings_card_title")
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardJab/VBox"]
+layout_mode = 2
+text = "Level 1"
+label_settings = SubResource("LabelSettings_card_lvl")
+horizontal_alignment = 1
+
+[node name="StatLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardJab/VBox"]
+layout_mode = 2
+text = "Dmg: 15 | Jeda: 0.25s"
+label_settings = SubResource("LabelSettings_card_stat")
+horizontal_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardJab/VBox"]
+layout_mode = 2
+text = "Biaya: 100 Poin"
+label_settings = SubResource("LabelSettings_card_cost")
+horizontal_alignment = 1
+
+[node name="BtnUpgrade" type="Button" parent="Panel/VBox/HBoxTracks/CardJab/VBox"]
+layout_mode = 2
+text = "🏋️ LATIH JAB"
+
+[node name="CardHook" type="PanelContainer" parent="Panel/VBox/HBoxTracks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Panel/VBox/HBoxTracks/CardHook"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox/HBoxTracks/CardHook/VBox"]
+layout_mode = 2
+text = "💥 HOOK BADAI"
+label_settings = SubResource("LabelSettings_card_title")
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardHook/VBox"]
+layout_mode = 2
+text = "Level 1"
+label_settings = SubResource("LabelSettings_card_lvl")
+horizontal_alignment = 1
+
+[node name="StatLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardHook/VBox"]
+layout_mode = 2
+text = "Dmg: 30 | Putaran"
+label_settings = SubResource("LabelSettings_card_stat")
+horizontal_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardHook/VBox"]
+layout_mode = 2
+text = "Biaya: 100 Poin"
+label_settings = SubResource("LabelSettings_card_cost")
+horizontal_alignment = 1
+
+[node name="BtnUpgrade" type="Button" parent="Panel/VBox/HBoxTracks/CardHook/VBox"]
+layout_mode = 2
+text = "🏋️ LATIH HOOK"
+
+[node name="CardUppercut" type="PanelContainer" parent="Panel/VBox/HBoxTracks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Panel/VBox/HBoxTracks/CardUppercut"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox/HBoxTracks/CardUppercut/VBox"]
+layout_mode = 2
+text = "⚡ UPPERCUT NAGA"
+label_settings = SubResource("LabelSettings_card_title")
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardUppercut/VBox"]
+layout_mode = 2
+text = "Level 1"
+label_settings = SubResource("LabelSettings_card_lvl")
+horizontal_alignment = 1
+
+[node name="StatLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardUppercut/VBox"]
+layout_mode = 2
+text = "Dmg: 50 | Knockdown"
+label_settings = SubResource("LabelSettings_card_stat")
+horizontal_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardUppercut/VBox"]
+layout_mode = 2
+text = "Biaya: 100 Poin"
+label_settings = SubResource("LabelSettings_card_cost")
+horizontal_alignment = 1
+
+[node name="BtnUpgrade" type="Button" parent="Panel/VBox/HBoxTracks/CardUppercut/VBox"]
+layout_mode = 2
+text = "🏋️ LATIH UPPER"
+
+[node name="CardStamina" type="PanelContainer" parent="Panel/VBox/HBoxTracks"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="VBox" type="VBoxContainer" parent="Panel/VBox/HBoxTracks/CardStamina"]
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Title" type="Label" parent="Panel/VBox/HBoxTracks/CardStamina/VBox"]
+layout_mode = 2
+text = "🛡️ STAMINA"
+label_settings = SubResource("LabelSettings_card_title")
+horizontal_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardStamina/VBox"]
+layout_mode = 2
+text = "Level 1"
+label_settings = SubResource("LabelSettings_card_lvl")
+horizontal_alignment = 1
+
+[node name="StatLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardStamina/VBox"]
+layout_mode = 2
+text = "Maks HP: 100"
+label_settings = SubResource("LabelSettings_card_stat")
+horizontal_alignment = 1
+
+[node name="CostLabel" type="Label" parent="Panel/VBox/HBoxTracks/CardStamina/VBox"]
+layout_mode = 2
+text = "Biaya: 100 Poin"
+label_settings = SubResource("LabelSettings_card_cost")
+horizontal_alignment = 1
+
+[node name="BtnUpgrade" type="Button" parent="Panel/VBox/HBoxTracks/CardStamina/VBox"]
+layout_mode = 2
+text = "🏋️ LATIH HP"
+
+[node name="FeedbackLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Kumpulkan poin sampah di kota untuk melatih kemampuanmu!"
+label_settings = SubResource("LabelSettings_feedback")
+horizontal_alignment = 1
+
+[node name="BtnTutup" type="Button" parent="Panel/VBox"]
+custom_minimum_size = Vector2(260, 42)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "🛡️ KEMBALI KE PATROLI KOTA"

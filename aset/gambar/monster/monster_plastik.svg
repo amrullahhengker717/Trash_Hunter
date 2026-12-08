@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 170" width="160" height="170">
+  <defs>
+    <radialGradient id="monSkin" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#af7ac5"/>
+      <stop offset="55%" stop-color="#8e44ad"/>
+      <stop offset="100%" stop-color="#512e5f"/>
+    </radialGradient>
+    <radialGradient id="eyeGlowPlastik" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3838"/>
+      <stop offset="100%" stop-color="#962d22"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground Drop Shadow -->
+  <ellipse cx="80" cy="162" rx="55" ry="8" fill="#1a202c" opacity="0.4"/>
+
+  <!-- Stomping Feet -->
+  <rect x="42" y="142" width="30" height="18" rx="5" fill="#512e5f" stroke="#1a202c" stroke-width="3"/>
+  <rect x="38" y="154" width="36" height="6" rx="2" fill="#1a202c"/>
+  <rect x="88" y="142" width="30" height="18" rx="5" fill="#512e5f" stroke="#1a202c" stroke-width="3"/>
+  <rect x="86" y="154" width="36" height="6" rx="2" fill="#1a202c"/>
+
+  <!-- Massive Muscular Torso -->
+  <path d="M38 58 C25 80 28 125 44 142 C64 148 96 148 116 142 C132 125 135 80 122 58 C100 50 60 50 38 58 Z" 
+        fill="url(#monSkin)" stroke="#1a202c" stroke-width="4"/>
+
+  <!-- Entangled Crushed Plastic Bottles in Torso -->
+  <rect x="52" y="70" width="22" height="38" rx="5" transform="rotate(-15 52 70)" fill="#3498db" opacity="0.85" stroke="#1a202c" stroke-width="2.5"/>
+  <rect x="88" y="66" width="20" height="42" rx="5" transform="rotate(18 88 66)" fill="#2ecc71" opacity="0.85" stroke="#1a202c" stroke-width="2.5"/>
+
+  <!-- Yellow Hazard Tape Belt -->
+  <path d="M34 100 L126 112 L124 124 L32 112 Z" fill="#f1c40f" stroke="#1a202c" stroke-width="2.5"/>
+  <path d="M46 102 L54 103 L44 114 L36 113 Z M72 105 L80 106 L70 117 L62 116 Z M98 108 L106 109 L96 120 L88 119 Z" fill="#1a202c"/>
+
+  <!-- Gallon Jug Helmet / Head -->
+  <rect x="70" y="4" width="20" height="12" rx="3" fill="#2980b9" stroke="#1a202c" stroke-width="2.5"/>
+  <path d="M50 30 C45 16 58 14 80 14 C102 14 115 16 110 30 C120 46 118 70 106 78 C94 84 66 84 54 78 C42 70 40 46 50 30 Z" 
+        fill="url(#monSkin)" stroke="#1a202c" stroke-width="3.5"/>
+
+  <!-- Warning Trash Element on Forehead -->
+  <polygon points="80,18 89,32 71,32" fill="#f1c40f" stroke="#1a202c" stroke-width="2"/>
+  <text x="80" y="30" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#1a202c" text-anchor="middle">!</text>
+
+  <!-- Fierce Glowing Eyes -->
+  <ellipse cx="68" cy="46" rx="10" ry="8.5" fill="#ffffff" stroke="#1a202c" stroke-width="2.5"/>
+  <ellipse cx="92" cy="46" rx="10" ry="8.5" fill="#ffffff" stroke="#1a202c" stroke-width="2.5"/>
+  <polygon points="56,38 78,42 76,46 56,40" fill="#1a202c"/>
+  <polygon points="104,38 82,42 84,46 104,40" fill="#1a202c"/>
+  <circle cx="70" cy="47" r="4.5" fill="url(#eyeGlowPlastik)"/>
+  <circle cx="90" cy="47" r="4.5" fill="url(#eyeGlowPlastik)"/>
+  <circle cx="68" cy="45" r="1.5" fill="#ffffff"/>
+  <circle cx="88" cy="45" r="1.5" fill="#ffffff"/>
+
+  <!-- Jagged Sharp Teeth Mouth -->
+  <path d="M64 62 Q80 72 96 62 Z" fill="#1a202c" stroke="#1a202c" stroke-width="2"/>
+  <polygon points="68,63 71,67 74,63" fill="#ffffff"/>
+  <polygon points="76,64 79,68 82,64" fill="#ffffff"/>
+  <polygon points="84,64 87,68 90,64" fill="#ffffff"/>
+
+  <!-- Massive Shoulders & Crusher Fists (Guard Pose) -->
+  <!-- Left Shoulder & Arm -->
+  <circle cx="28" cy="68" r="18" fill="url(#monSkin)" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="22" cy="64" r="9" fill="#3498db" stroke="#1a202c" stroke-width="2"/>
+  <!-- Left Fist (Raised in Guard) -->
+  <rect x="14" y="92" width="28" height="34" rx="8" fill="url(#monSkin)" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="22" cy="100" r="6" fill="#e74c3c" stroke="#1a202c" stroke-width="2"/>
+  <circle cx="34" cy="102" r="5.5" fill="#f1c40f" stroke="#1a202c" stroke-width="2"/>
+  <rect x="14" y="116" width="28" height="8" fill="#f1c40f" stroke="#1a202c" stroke-width="1.5"/>
+
+  <!-- Right Shoulder & Arm -->
+  <circle cx="132" cy="68" r="18" fill="url(#monSkin)" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="138" cy="64" r="9" fill="#3498db" stroke="#1a202c" stroke-width="2"/>
+  <!-- Right Fist (Raised in Guard) -->
+  <rect x="118" y="92" width="28" height="34" rx="8" fill="url(#monSkin)" stroke="#1a202c" stroke-width="3"/>
+  <circle cx="138" cy="100" r="6" fill="#e74c3c" stroke="#1a202c" stroke-width="2"/>
+  <circle cx="126" cy="102" r="5.5" fill="#f1c40f" stroke="#1a202c" stroke-width="2"/>
+  <rect x="118" y="116" width="28" height="8" fill="#f1c40f" stroke="#1a202c" stroke-width="1.5"/>
+</svg>
