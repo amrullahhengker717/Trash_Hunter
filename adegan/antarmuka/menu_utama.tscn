@@ -1,196 +1,316 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://skrip/antarmuka/menu_utama.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://aset/gambar/kota/permukaan_frontal/jalan_zebra_cross_frontal.png" id="2_bg_road"]
-[ext_resource type="Texture2D" path="res://aset/gambar/karakter/asset_jalan_karakter/Idle/tampak_depan.png" id="3_char"]
-[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/asset_jalan_monsterbotol/Idle/tampak_depan.png" id="4_mon"]
+[ext_resource type="Script" path="res://skrip/antarmuka/menu_utama.gd" id="menu"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_overlay"]
-bg_color = Color(0.08, 0.1, 0.14, 0.75)
+[ext_resource type="Texture2D" path="res://aset/gambar/antarmuka/duel_senja.jpg" id="art"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_title"]
-font_size = 46
-font_color = Color(0.2, 0.95, 0.5, 1)
-outline_size = 8
-outline_color = Color(0.05, 0.08, 0.12, 1)
+[ext_resource type="FontFile" path="res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf" id="display"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_sub"]
-font_size = 18
-font_color = Color(0.9, 0.95, 1, 1)
-outline_size = 4
-outline_color = Color(0.05, 0.08, 0.12, 1)
+[sub_resource type="SystemFont" id="UI"]
+font_names = PackedStringArray("Roboto", "Helvetica Neue", "Arial")
+font_weight = 650
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_help"]
-bg_color = Color(0.12, 0.15, 0.2, 0.96)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
+[sub_resource type="StyleBoxFlat" id="Action"]
+bg_color = Color(1.0000, 0.7961, 0.3176, 1.0000)
+border_color = Color(0.6510, 0.3961, 0.1608, 1.0000)
+border_width_bottom = 5
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="ActionHover"]
+bg_color = Color(1.0000, 0.8549, 0.4824, 1.0000)
+border_color = Color(0.6510, 0.3961, 0.1608, 1.0000)
+border_width_bottom = 5
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="ActionDown"]
+bg_color = Color(0.9373, 0.6784, 0.2353, 1.0000)
+border_color = Color(0.6000, 0.3412, 0.1412, 1.0000)
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="Secondary"]
+bg_color = Color(0.1255, 0.2314, 0.2588, 1.0000)
+border_color = Color(0.2510, 0.3804, 0.4157, 1.0000)
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.1882, 0.3176, 0.3529, 1.0000)
+border_color = Color(0.4118, 0.5882, 0.6078, 1.0000)
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+bg_color = Color(0.0784, 0.1804, 0.2078, 1.0000)
+border_color = Color(0.2745, 0.4510, 0.4588, 1.0000)
+border_width_bottom = 2
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0.0000, 0.0000, 0.0000, 1.0000)
+border_color = Color(1.0000, 0.9451, 0.7765, 1.0000)
 border_width_bottom = 3
-border_color = Color(0.3, 0.7, 0.5, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
+draw_center = false
+border_width_top = 3
+border_width_left = 3
+border_width_right = 3
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_left = 7
+corner_radius_bottom_right = 7
+content_margin_left = 15.0
+content_margin_right = 15.0
+
+[sub_resource type="StyleBoxFlat" id="Card"]
+bg_color = Color(0.0627, 0.1529, 0.1804, 1.0000)
+border_color = Color(1.0000, 0.7686, 0.3216, 1.0000)
+border_width_top = 5
 corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+content_margin_left = 34.0
+content_margin_right = 34.0
+content_margin_top = 22.0
+content_margin_bottom = 25.0
+
+[sub_resource type="LabelSettings" id="Trash"]
+font = ExtResource("display")
+font_size = 106
+font_color = Color(1.0000, 0.9412, 0.8000, 1.0000)
+outline_size = 9
+outline_color = Color(0.0745, 0.1569, 0.1725, 1.0000)
+shadow_size = 5
+shadow_color = Color(0.0627, 0.1176, 0.1333, 1.0000)
+shadow_offset = Vector2(4, 7)
+
+[sub_resource type="LabelSettings" id="Hunter"]
+font = ExtResource("display")
+font_size = 106
+font_color = Color(1.0000, 0.7490, 0.2667, 1.0000)
+outline_size = 9
+outline_color = Color(0.0745, 0.1569, 0.1725, 1.0000)
+shadow_size = 5
+shadow_color = Color(0.0627, 0.1176, 0.1333, 1.0000)
+shadow_offset = Vector2(4, 7)
+
+[sub_resource type="Theme" id="MenuTheme"]
+default_font = SubResource("UI")
+default_font_size = 21
+Button/styles/normal = SubResource("Secondary")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Pressed")
+Button/styles/hover_pressed = SubResource("Pressed")
+Button/styles/focus = SubResource("Focus")
+Button/colors/font_color = Color(1.0000, 0.9569, 0.8392, 1.0000)
 
 [node name="MenuUtama" type="Control"]
-layout_mode = 3
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_menu")
+theme = SubResource("MenuTheme")
+script = ExtResource("menu")
 
-[node name="BackgroundRoad" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
+[node name="Latar" type="ColorRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("2_bg_road")
-expand_mode = 1
-stretch_mode = 6
+mouse_filter = 2
+color = Color(0.0353, 0.1137, 0.1686, 1.0000)
 
-[node name="Overlay" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 15
+[node name="Ilustrasi" type="TextureRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_overlay")
-
-[node name="CharHero" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 120.0
-offset_top = -120.0
-offset_right = 280.0
-offset_bottom = 80.0
-grow_vertical = 2
-texture = ExtResource("3_char")
+mouse_filter = 2
+texture = ExtResource("art")
 expand_mode = 1
-stretch_mode = 5
 
-[node name="MonsterPreview" type="TextureRect" parent="."]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
+[node name="Tepi" type="TextureRect" parent="Ilustrasi"]
+anchor_left = -1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("art")
+expand_mode = 1
+flip_h = true
+
+[node name="SafeArea" type="Control" parent="."]
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -280.0
-offset_top = -120.0
-offset_right = -120.0
-offset_bottom = 60.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = ExtResource("4_mon")
-expand_mode = 1
-stretch_mode = 5
+anchor_bottom = 1.0
+mouse_filter = 2
+unique_name_in_owner = true
 
-[node name="HeaderBox" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -350.0
-offset_top = 60.0
-offset_right = 350.0
-offset_bottom = 160.0
-grow_horizontal = 2
-theme_override_constants/separation = 8
-
-[node name="Title" type="Label" parent="HeaderBox"]
-layout_mode = 2
-text = "🥊 TRASH HUNTER"
-label_settings = SubResource("LabelSettings_title")
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="HeaderBox"]
-layout_mode = 2
-text = "Petualangan 2D Edukasi Lingkungan & Bersih Kota"
-label_settings = SubResource("LabelSettings_sub")
-horizontal_alignment = 1
-
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
+[node name="Menu" type="Control" parent="SafeArea"]
+anchor_left = 0.06
+anchor_right = 0.06
 anchor_top = 0.5
-anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -20.0
-offset_right = 160.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 16
+offset_left = 0
+offset_top = -235
+offset_right = 355
+offset_bottom = 235
+unique_name_in_owner = true
+mouse_filter = 2
 
-[node name="BtnMulai" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 52)
-layout_mode = 2
-text = "▶️ MULAI BERMAIN"
+[node name="Trash" type="Label" parent="SafeArea/Menu"]
+text = "TRASH"
+offset_left = 0
+offset_top = 0
+offset_right = 355
+offset_bottom = 120
+label_settings = SubResource("Trash")
+rotation = -0.045
 
-[node name="BtnIntro" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-text = "🎬 INTRO CERITA SUPERHERO"
+[node name="Hunter" type="Label" parent="SafeArea/Menu"]
+text = "HUNTER"
+offset_left = 0
+offset_top = 82
+offset_right = 355
+offset_bottom = 202
+label_settings = SubResource("Hunter")
+rotation = -0.045
 
-[node name="BtnBantuan" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-text = "📖 CARA BERMAIN"
+[node name="Mulai" type="Button" parent="SafeArea/Menu"]
+text = "Mulai Game"
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 242
+offset_right = 354
+offset_bottom = 318
+theme_override_styles/normal = SubResource("Action")
+theme_override_styles/hover = SubResource("ActionHover")
+theme_override_styles/pressed = SubResource("ActionDown")
+theme_override_colors/font_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_focus_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_hover_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_hover_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_font_sizes/font_size = 30
 
-[node name="BtnKeluar" type="Button" parent="VBoxContainer"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-text = "❌ KELUAR"
+[node name="Opsi" type="Button" parent="SafeArea/Menu"]
+text = "Opsi"
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 336
+offset_right = 130
+offset_bottom = 400
 
-[node name="PopupBantuan" type="PanelContainer" parent="."]
+[node name="Bantuan" type="Button" parent="SafeArea/Menu"]
+text = "Cara Bermain"
+unique_name_in_owner = true
+offset_left = 142
+offset_top = 336
+offset_right = 354
+offset_bottom = 400
+
+[node name="Kredit" type="Button" parent="SafeArea/Menu"]
+text = "Kredit"
+unique_name_in_owner = true
+offset_left = 0
+offset_top = 411
+offset_right = 130
+offset_bottom = 470
+flat = true
+
+[node name="Modal" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+unique_name_in_owner = true
 visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -190.0
-offset_right = 300.0
-offset_bottom = 190.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_help")
+color = Color(0.0314, 0.0941, 0.1098, 0.9020)
 
-[node name="VBox" type="VBoxContainer" parent="PopupBantuan"]
-layout_mode = 2
-theme_override_constants/separation = 14
+[node name="Pusat" type="CenterContainer" parent="Modal"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+unique_name_in_owner = true
 
-[node name="HelpTitle" type="Label" parent="PopupBantuan/VBox"]
-layout_mode = 2
-text = "📖 PANDUAN TRASH HUNTER"
-label_settings = SubResource("LabelSettings_sub")
-horizontal_alignment = 1
+[node name="Kartu" type="PanelContainer" parent="Modal/Pusat"]
+custom_minimum_size = Vector2(504, 0)
+theme_override_styles/panel = SubResource("Card")
 
-[node name="HelpContent" type="Label" parent="PopupBantuan/VBox"]
-layout_mode = 2
-text = "1. Gerak: Tombol WASD / Panah / D-Pad di Layar.
-2. Serang: Spasi / J / Tombol Pukul (kalahkan monster sampah).
-3. Ambil Sampah: Dekati item yang jatuh & tekan E / sentuh.
-4. Pilah Sampah: Bawa ke Stasiun Pemilahan / klik tombol Pilah.
-   - Organik (Hijau): Sisa makanan, daun, buah.
-   - Anorganik (Kuning): Botol plastik, kaleng, kardus.
-   - Residu (Merah): Baterai bekas, limbah berbahaya.
-5. Menang: Kalahkan semua monster & pilah semua sampah!"
-autowrap_mode = 2
+[node name="Isi" type="VBoxContainer" parent="Modal/Pusat/Kartu"]
+theme_override_constants/separation = 18
 
-[node name="BtnTutupBantuan" type="Button" parent="PopupBantuan/VBox"]
-custom_minimum_size = Vector2(160, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-text = "MENGERTI"
+[node name="Judul" type="Label" parent="Modal/Pusat/Kartu/Isi"]
+text = ""
+unique_name_in_owner = true
+theme_override_fonts/font = ExtResource("display")
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1.0000, 0.7961, 0.3176, 1.0000)
+
+[node name="IsiPanel" type="Label" parent="Modal/Pusat/Kartu/Isi"]
+text = ""
+unique_name_in_owner = true
+custom_minimum_size = Vector2(430, 0)
+autowrap_mode = 3
+theme_override_constants/line_spacing = 4
+theme_override_colors/font_color = Color(0.9686, 0.9176, 0.8157, 1.0000)
+
+[node name="Bahasa" type="HBoxContainer" parent="Modal/Pusat/Kartu/Isi"]
+unique_name_in_owner = true
+theme_override_constants/separation = 10
+
+[node name="Indonesia" type="Button" parent="Modal/Pusat/Kartu/Isi/Bahasa"]
+text = "Indonesia"
+unique_name_in_owner = true
+toggle_mode = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 62)
+theme_override_styles/pressed = SubResource("Action")
+theme_override_styles/hover_pressed = SubResource("ActionHover")
+theme_override_colors/font_pressed_color = Color(0.0902, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_hover_pressed_color = Color(0.0902, 0.1765, 0.2000, 1.0000)
+
+[node name="English" type="Button" parent="Modal/Pusat/Kartu/Isi/Bahasa"]
+text = "English"
+unique_name_in_owner = true
+toggle_mode = true
+size_flags_horizontal = 3
+custom_minimum_size = Vector2(0, 62)
+theme_override_styles/pressed = SubResource("Action")
+theme_override_styles/hover_pressed = SubResource("ActionHover")
+theme_override_colors/font_pressed_color = Color(0.0902, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_hover_pressed_color = Color(0.0902, 0.1765, 0.2000, 1.0000)
+
+[node name="Keluar" type="Button" parent="Modal/Pusat/Kartu/Isi"]
+text = "Keluar"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
+theme_override_styles/normal = SubResource("Action")
+theme_override_styles/hover = SubResource("ActionHover")
+theme_override_styles/pressed = SubResource("ActionDown")
+theme_override_colors/font_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_focus_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_hover_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_hover_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+
+[node name="Tutup" type="Button" parent="Modal/Pusat/Kartu/Isi"]
+text = "Kembali"
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 58)
