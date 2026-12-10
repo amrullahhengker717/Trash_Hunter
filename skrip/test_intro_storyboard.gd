@@ -10,7 +10,7 @@ func uji() -> void:
 	var tree := get_tree()
 	# Biarkan penguji mengamati pergantian scene dari luar scene aktif.
 	tree.current_scene = null
-	tree.create_timer(80.0).timeout.connect(func():
+	tree.create_timer(110.0).timeout.connect(func():
 		push_error("Intro gagal menuju distrik.")
 		tree.quit(1)
 	)
@@ -19,15 +19,19 @@ func uji() -> void:
 	var intro := tree.current_scene
 	var film: VideoStreamPlayer = intro.get_node("Bingkai/Film")
 	var label: Label = intro.get_node("Takarir/Ucapan")
+	var pembicara: Label = intro.get_node("Takarir/Pembicara")
 	var teks_terlihat: Array[String] = []
+	var urutan_pembicara: Array[String] = []
 	while is_instance_valid(intro) and intro.is_inside_tree():
 		if label.is_visible_in_tree() and not teks_terlihat.has(label.text):
 			teks_terlihat.append(label.text)
+			urutan_pembicara.append(pembicara.text)
 		await tree.process_frame
 	if not tree.current_scene:
 		await tree.scene_changed
-	if teks_terlihat.size() != 4 or tree.current_scene.scene_file_path != DISTRIK:
-		push_error("Periksa empat takarir dan transisi otomatis.")
+	var urutan_diharapkan: Array[String] = ["Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Warga", "Master Bottle", "Tokoh utama"]
+	if urutan_pembicara != urutan_diharapkan or tree.current_scene.scene_file_path != DISTRIK:
+		push_error("Periksa urutan delapan takarir dan transisi otomatis.")
 		tree.quit(1)
 		return
 	tree.change_scene_to_file(INTRO)
@@ -43,5 +47,5 @@ func uji() -> void:
 		push_error("Tombol Lewati gagal menuju distrik.")
 		tree.quit(1)
 		return
-	print("Lulus: empat takarir, intro selesai otomatis, dan Lewati menuju distrik.")
+	print("Lulus: delapan takarir dan urutan pembicara, intro selesai otomatis, dan Lewati menuju distrik.")
 	tree.quit()
