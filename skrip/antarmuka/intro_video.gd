@@ -3,11 +3,11 @@ extends Control
 const TARGET_SCENE := "res://adegan/kota/distrik_tahap_awal.tscn"
 # Waktu takarir mengikuti trek suara di intro_cerita.ogv.
 const TAKARIR := [
-	[0.28, "Anak-anak, kulit pisang ini kita taruh di tong organik, ya."],
-	[4.28, "Kalau botol plastik kosong? Masuk tong anorganik, biar bisa didaur ulang."],
-	[9.71, "Sampah yang dipilah bikin sekolah kita lebih bersih."],
-	[13.13, "Yuk, mulai dari kelas kita. Kita jaga bumi bareng!"],
-	[16.70, ""],
+	[2.35, "Selamat pagi, anak-anak. Coba lihat, hari ini Ibu bawa dua benda."],
+	[8.03, "Ini kulit pisang. Kalau buahnya sudah habis, kulitnya masuk tong organik, ya."],
+	[13.15, "Nah, kalau botol plastik kosong, taruh di tong anorganik. Nanti botolnya bisa didaur ulang."],
+	[19.27, "Kita mulai dari kelas kita, yuk. Pelan-pelan, lingkungan kita jadi lebih bersih."],
+	[25.22, ""],
 ]
 
 @onready var film: VideoStreamPlayer = $Bingkai/Film

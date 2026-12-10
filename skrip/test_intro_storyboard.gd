@@ -10,7 +10,7 @@ func uji() -> void:
 	var tree := get_tree()
 	# Biarkan penguji mengamati pergantian scene dari luar scene aktif.
 	tree.current_scene = null
-	tree.create_timer(35.0).timeout.connect(func():
+	tree.create_timer(80.0).timeout.connect(func():
 		push_error("Intro gagal menuju distrik.")
 		tree.quit(1)
 	)
