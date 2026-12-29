@@ -89,9 +89,11 @@ func on_tong_dipilih(kategori: String) -> void:
 		feedback_label.modulate = Color(1.0, 0.5, 0.2, 1.0)
 		return
 		
-	GameManager.sort_trash(selected_index, kategori)
+	var benar := GameManager.sort_trash(selected_index, kategori)
 	selected_index = -1
 	perbarui_daftar_sampah()
+	if benar:
+		feedback_label.text = "Tepat! +30 XP   •   Buka Bank Sampah untuk menukar hasil pilahan."
 
 func _on_trash_sorted(success: bool, message: String, _score_delta: int) -> void:
 	feedback_label.text = message

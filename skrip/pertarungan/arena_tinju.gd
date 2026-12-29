@@ -113,6 +113,7 @@ func _ready() -> void:
 		efek_stun.hentikan_stun()
 		
 	setup_touch_buttons()
+	GameManager.gaya(pemain_tinju)
 
 func setup_touch_buttons() -> void:
 	btn_jab.pressed.connect(func(): eksekusi_pukulan("jab"))
@@ -159,7 +160,9 @@ func mulai_pertarungan(data: Dictionary) -> void:
 		
 	var mon_name = data.get("name", "").to_lower()
 	var mon_type = "plastik"
-	if "kardus" in tex_path.to_lower() or "kardus" in mon_name:
+	if "apel" in mon_name:
+		mon_type = "apel"
+	elif "kardus" in tex_path.to_lower() or "kardus" in mon_name:
 		mon_type = "kardus"
 	elif "kaleng" in tex_path.to_lower() or "kaleng" in mon_name or "baterai" in mon_name:
 		mon_type = "kaleng"
@@ -192,7 +195,7 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	jeda_elak_monster = 0.0
 	reset_visual_pemain()
 		
-	tampilkan_feedback("PERTANDINGAN DIMULAI! [J: Jab, K: Hook, L: Uppercut, Space: Block, A/D: Dodge]", Color.YELLOW)
+	tampilkan_feedback("Siap?  Ayo bertarung!", Color.YELLOW)
 
 func reset_visual_monster() -> void:
 	if area_pertarungan:
@@ -220,6 +223,8 @@ func reset_visual_monster() -> void:
 		monster_rig.scale = Vector2(1.65, 1.65)
 		monster_rig.modulate = Color.WHITE
 		monster_rig.reset_rig()
+		monster_rig.position.y = 49
+		monster_rig.scale = Vector2(1.45,1.45)
 		monster_rig.visible = not animasi_botol.visible
 			
 	if monster_sprite:
@@ -238,7 +243,12 @@ func reset_visual_monster() -> void:
 	else:
 		visual_monster = monster_sprite
 
+var ayunan: Tween
+
 func reset_visual_pemain() -> void:
+	if ayunan and ayunan.is_valid():
+		ayunan.kill()
+	pemain_tinju.position = Vector2(576,506)
 	if reaksi_pemain and reaksi_pemain.is_valid():
 		reaksi_pemain.kill()
 	pemain_tinju.modulate = Color.WHITE
@@ -356,13 +366,22 @@ func eksekusi_pukulan(tipe: String) -> void:
 		_:
 			return
 
-	# Tiga frame pertama berakhir saat frame impact mulai.
-	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, 3) / kecepatan
-	var pemulihan = durasi_frame(frames, animasi_pukul, 3, frames.get_frame_count(animasi_pukul)) / kecepatan
+	# Tiga pose awal dengan dua frame sela per pose berakhir saat frame impact mulai.
+	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, 9) / kecepatan
+	var pemulihan = durasi_frame(frames, animasi_pukul, 9, frames.get_frame_count(animasi_pukul)) / kecepatan
 	durasi_cooldown = waktu_impact + pemulihan + jeda_tambahan
 	attack_cooldown = durasi_cooldown
 	player_state = PlayerState.ATTACKING
 	pemain_tinju.play(animasi_pukul, kecepatan)
+	var sisi := 1.0 if arah_pukul == "kanan" else -1.0
+	var tenaga := 1.0 if tipe == "jab" else (1.45 if tipe == "hook" else 2.0)
+	var asal := Vector2(576,506)
+	ayunan = create_tween().set_trans(Tween.TRANS_SINE)
+	ayunan.tween_property(pemain_tinju,"position",asal+Vector2(-6*sisi,6)*tenaga,waktu_impact*0.64)
+	ayunan.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	ayunan.tween_property(pemain_tinju,"position",asal+Vector2(9*sisi,-17)*tenaga,waktu_impact*0.36)
+	ayunan.set_ease(Tween.EASE_OUT)
+	ayunan.tween_property(pemain_tinju,"position",asal,pemulihan*0.86).set_delay(pemulihan*0.14)
 	pukulan_pemain_kanan = not pukulan_pemain_kanan
 
 	var serangan_berulang = (tipe == pukulan_pemain_sebelumnya)
@@ -590,12 +609,12 @@ func lepaskan_serangan_monster() -> void:
 	sembunyikan_telegraph()
 	var animasi = StringName("punch_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir])
 	var frames = animasi_botol.sprite_frames
-	var ayun = durasi_frame(frames, animasi, 0, 1)
-	var pemulihan = durasi_frame(frames, animasi, 1, frames.get_frame_count(animasi))
+	var ayun = durasi_frame(frames, animasi, 0, 3)
+	var pemulihan = durasi_frame(frames, animasi, 3, frames.get_frame_count(animasi))
 	if animasi_botol.visible:
 		animasi_botol.play(animasi)
 	elif monster_rig:
-		monster_rig.play_action("punch_" + incoming_attack_dir)
+		monster_rig.serang(incoming_attack_dir, jenis_pukulan_botol, ayun, pemulihan)
 
 	var target_x = POSISI_MONSTER.x + (-60.0 if incoming_attack_dir == "kiri" else 60.0)
 	gerak_serangan_monster = create_tween()
@@ -784,7 +803,7 @@ func tampilkan_critical_hit(damage: int, tipe_pukul: String) -> void:
 		return
 	var text_bonus = critical_splash.get_node_or_null("VBox/TextBonus") as Label
 	if text_bonus:
-		text_bonus.text = "+150%% CRITICAL: %d DMG (%s)!" % [damage, tipe_pukul.to_upper()]
+		text_bonus.text = "150%% CRITICAL: %d DMG (%s)!" % [damage, tipe_pukul.to_upper()]
 		
 	critical_splash.visible = true
 	critical_splash.scale = Vector2(0.2, 0.2)

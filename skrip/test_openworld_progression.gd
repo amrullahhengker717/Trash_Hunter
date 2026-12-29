@@ -79,7 +79,7 @@ func _process(delta: float) -> void:
 				var monsters = get_tree().get_nodes_in_group("monster")
 				for m in monsters:
 					if m != null and is_instance_valid(m) and not m.get("is_dead"):
-						if m.name != "MonsterKardus" and m.name != "MonsterBaterai" and m.name != "MonsterPlastik":
+						if m.name != "MonsterApel" and m.name != "MonsterKardus" and m.name != "MonsterBaterai" and m.name != "MonsterPlastik":
 							respawned_monster = m
 							break
 							

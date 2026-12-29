@@ -33,7 +33,43 @@ var touch_dir: Vector2 = Vector2.ZERO
 var active_monster_target: Node2D = null
 var current_interact_target: Node2D = null
 
+var pusat := preload("res://skrip/antarmuka/pusat.gd").new()
+
 func _ready() -> void:
+	add_child(pusat)
+	var peta := pusat.tombol($Margin/TopBar,"Peta",func():
+		if not is_dialog_open() and get_parent().has_method("toggle_map_overview"):
+			get_parent().toggle_map_overview()
+	)
+	peta.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	var latar := Panel.new()
+	latar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	latar.show_behind_parent = true
+	latar.add_theme_stylebox_override("panel",pusat.kotak(Color("101f35e8")))
+	add_child(latar)
+	latar.z_index = -1
+	latar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	latar.position = Vector2(10,8)
+	latar.size = Vector2(408,149)
+	for b in [btn_interact,btn_attack,btn_up,btn_down,btn_left,btn_right,btn_pilah_cepat]:
+		var gaya := pusat.kotak(Color("102039d9"),12)
+		gaya.content_margin_left = 4
+		gaya.content_margin_right = 4
+		b.add_theme_stylebox_override("normal", gaya)
+		b.add_theme_stylebox_override("pressed", pusat.kotak(Color("237976")))
+	var nav := pusat.tombol($Margin/TopBar, "Menu Kota", func():
+		if not is_dialog_open():
+			touch_dir = Vector2.ZERO
+			pusat.buka(2 if GameManager.siap_setor > 0 else 0)
+	,true)
+	nav.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	btn_pilah_cepat.text = "Pilah"
+	btn_pilah_cepat.custom_minimum_size = Vector2(120,52)
+	btn_pilah_cepat.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	btn_attack.text = "Pukul"
+	btn_interact.text = "Pilah"
+	_on_hp_changed(GameManager.player_hp,GameManager.max_hp)
+	_on_score_changed(GameManager.score)
 	add_to_group("hud")
 	GameManager.hp_changed.connect(_on_hp_changed)
 	GameManager.score_changed.connect(_on_score_changed)
@@ -52,12 +88,30 @@ func _ready() -> void:
 	setup_touch_controls()
 	update_badges()
 
+var kios := -1
+
 func _process(_delta: float) -> void:
+	for panel in ["ArenaTinju", "ArenaPemilahan", "GymUpgradePopup", "GameOverPopup"]:
+		var layar := get_parent().get_node_or_null(panel)
+		if layar and layar.visible:
+			hide()
+			touch_dir = Vector2.ZERO
+			return
+	show()
 	if not player_ref or not is_instance_valid(player_ref):
 		player_ref = get_tree().get_first_node_in_group("pemain") as CharacterBody2D
 		
 	if player_ref and is_instance_valid(player_ref):
-		# Jika dialog konfirmasi terbuka, nonaktifkan pergerakan virtual
+		var dekat := -1
+		for id in [2,3]:
+			var toko := get_parent().get_node_or_null("Bank" if id == 2 else "Toko")
+			if toko and player_ref.global_position.distance_to(toko.global_position) < 115:
+				dekat = id
+		if kios != dekat:
+			kios = dekat
+			set_interact_target(current_interact_target)
+		if kios != -1 and not is_instance_valid(current_interact_target):
+			btn_interact.text = "Setor" if kios == 2 else "Toko"
 		if is_dialog_open():
 			player_ref.virtual_input_vector = Vector2.ZERO
 		else:
@@ -88,15 +142,18 @@ func set_interact_target(target: Node2D) -> void:
 	current_interact_target = target
 	if current_interact_target and is_instance_valid(current_interact_target):
 		if current_interact_target.is_in_group("monster"):
-			btn_interact.text = "⚔️ TANTANG"
+			btn_interact.text = "Tantang"
 		elif current_interact_target.is_in_group("gym"):
-			btn_interact.text = "🏋️ GYM"
+			btn_interact.text = "GYM"
 		else:
-			btn_interact.text = "🖐️ PILAH"
+			btn_interact.text = "Pilah"
 	else:
-		btn_interact.text = "🖐️ PILAH"
+		btn_interact.text = "Pilah"
 
 func on_btn_interact_pressed() -> void:
+	if kios != -1 and not is_instance_valid(current_interact_target):
+		pusat.buka(kios)
+		return
 	if current_interact_target and is_instance_valid(current_interact_target):
 		if current_interact_target.is_in_group("monster"):
 			buka_konfirmasi_tantangan(current_interact_target)
@@ -145,7 +202,12 @@ func _on_btn_batal_pressed() -> void:
 		m.konfirmasi_tantangan_dibatalkan()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_dialog_open():
+	if kios != -1 and not is_dialog_open() and event is InputEventKey and event.pressed and event.keycode == KEY_E:
+		if not get_parent().get_node("ArenaTinju").visible and not get_parent().get_node("ArenaPemilahan").visible:
+			on_btn_interact_pressed()
+			get_viewport().set_input_as_handled()
+			return
+	if dialog_konfirmasi.visible:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.keycode == KEY_ENTER or event.keycode == KEY_SPACE:
 				_on_btn_tantang_pressed()
@@ -163,21 +225,20 @@ func _on_hp_changed(current: int, max_val: int) -> void:
 
 func _on_score_changed(new_score: int) -> void:
 	if score_label:
-		score_label.text = "⭐ Skor: %d" % new_score
+		score_label.text = "Poin   %d" % new_score
 
 func update_badges() -> void:
 	if trash_label:
-		trash_label.text = "🎒 Sampah: %d" % GameManager.trash_inventory.size()
+		trash_label.text = "Lv. %d    •    %d koin    •    Tas %d" % [GameManager.level(),GameManager.koin,GameManager.trash_inventory.size()]
 	if monster_label:
-		var spawner = get_tree().get_first_node_in_group("spawner_monster")
-		var active_m = spawner.get_active_count() if (spawner and spawner.has_method("get_active_count")) else get_tree().get_nodes_in_group("monster").size()
-		monster_label.text = "👾 Monster: %d Aktif | %d K.O." % [active_m, GameManager.total_lifetime_monsters]
+		monster_label.text = "Misi    %d/3 KO    •    %d/3 pilahan" % [mini(GameManager.monsters_defeated,3),mini(GameManager.total_trash_sorted,3)]
 	if mission_label:
-		var tas = GameManager.trash_inventory.size()
-		if tas > 0:
-			mission_label.text = "♻️ Bawa %d Sampah ke Stasiun Pemilahan!" % tas
+		if not GameManager.trash_inventory.is_empty():
+			mission_label.text = "Buka Pilah dan pilih tong yang cocok."
+		elif GameManager.siap_setor > 0:
+			mission_label.text = "Menu Kota  /  Bank Sampah   •   Setor %d" % GameManager.siap_setor
 		else:
-			mission_label.text = "🛡️ Patroli Kota: Tantang Monster & Bersihkan Lingkungan!"
+			mission_label.text = "Dekati monster, tantang dan ambil sampahnya."
 
 func _on_milestone_reached(title: String, desc: String, _bonus: int) -> void:
 	update_badges()

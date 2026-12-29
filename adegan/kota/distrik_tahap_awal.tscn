@@ -38,6 +38,8 @@
 [ext_resource type="Script" path="res://skrip/sistem_inti/achievement_manager.gd" id="36_ach_mgr"]
 [ext_resource type="PackedScene" path="res://adegan/antarmuka/achievement_toast.tscn" id="37_ach_toast"]
 
+[ext_resource type="PackedScene" path="res://adegan/kota/item_sampah.tscn" id="38_sampah"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_machiya_body"]
 size = Vector2(250, 160)
 
@@ -128,6 +130,9 @@ size = Vector2(20, 240)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tembok_hub"]
 size = Vector2(260, 20)
 
+[sub_resource type="RectangleShape2D" id="Kios"]
+size = Vector2(214, 132)
+
 [node name="DistrikTahapAwal" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("24_distrik_script")
@@ -157,7 +162,7 @@ texture = ExtResource("2_jalan_4way")
 
 [node name="Modul_2_1_GangRoji" type="Sprite2D" parent="PermukaanJalan"]
 position = Vector2(2000, 1200)
-rotation = 1.5708
+flip_v = true
 texture = ExtResource("3_jalan_tselatan")
 
 ; ========================================================
@@ -199,25 +204,9 @@ texture = ExtResource("23_tembok_belakang")
 region_enabled = true
 region_rect = Rect2(0, 0, 280, 40)
 
-; Barikade pembatas barat Blok (1,1) agar tidak memperlihatkan latar kosong
-[node name="BarikadeBarat_1_1" type="StaticBody2D" parent="."]
-position = Vector2(810, 1200)
-collision_layer = 4
-collision_mask = 3
-
-[node name="Visual" type="Sprite2D" parent="BarikadeBarat_1_1"]
-position = Vector2(0, 0)
-rotation = 1.5708
-texture = ExtResource("23_tembok_belakang")
-region_enabled = true
-region_rect = Rect2(0, 0, 240, 30)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BarikadeBarat_1_1"]
-shape = SubResource("RectangleShape2D_tembok_barat")
-
-; ========================================================
-; BANGUNAN & KAVLING BLOK (0,0) AVENUE RESIDENSIAL
-; ========================================================
+[node name="Modul_0_1_Plaza" type="Sprite2D" parent="PermukaanJalan"]
+position = Vector2(400, 1200)
+texture = ExtResource("1_jalan_h")
 
 [node name="KawasanNW_Tradisional" type="StaticBody2D" parent="."]
 position = Vector2(140, 270)
@@ -924,6 +913,74 @@ default_color = Color(0.18, 0.22, 0.28, 0.75)
 ; PEMAIN & KAMERA
 ; ========================================================
 
+[node name="Toko" type="StaticBody2D" parent="."]
+position = Vector2(235, 1060)
+collision_layer = 4
+
+[node name="Bangunan" type="Sprite2D" parent="Toko"]
+position = Vector2(0, -95)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("10_kafe_bakery")
+
+[node name="Pintu" type="CollisionShape2D" parent="Toko"]
+position = Vector2(0, -66)
+shape = SubResource("Kios")
+
+[node name="Bank" type="StaticBody2D" parent="."]
+position = Vector2(625, 1060)
+collision_layer = 4
+
+[node name="Bangunan" type="Sprite2D" parent="Bank"]
+position = Vector2(0, -95)
+scale = Vector2(0.72, 0.72)
+texture = ExtResource("11_pasar_segar")
+
+[node name="Pintu" type="CollisionShape2D" parent="Bank"]
+position = Vector2(0, -66)
+shape = SubResource("Kios")
+
+[node name="Sakura0" type="Sprite2D" parent="."]
+position = Vector2(86, 1065)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
+[node name="Sakura1" type="Sprite2D" parent="."]
+position = Vector2(436, 1065)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
+[node name="Sakura2" type="Sprite2D" parent="."]
+position = Vector2(119, 1545)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
+[node name="Sakura3" type="Sprite2D" parent="."]
+position = Vector2(662, 1530)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
+[node name="Sakura4" type="Sprite2D" parent="."]
+position = Vector2(2220, 1540)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
+[node name="Sakura5" type="Sprite2D" parent="."]
+position = Vector2(2300, 1070)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
+[node name="Sakura6" type="Sprite2D" parent="."]
+position = Vector2(1630, 769)
+offset = Vector2(0,-110)
+scale = Vector2(0.82, 0.82)
+texture = ExtResource("13_sakura")
+
 [node name="Pemain" parent="." instance=ExtResource("19_pemain")]
 position = Vector2(700, 450)
 min_x = 60.0
@@ -948,9 +1005,24 @@ limit_bottom = 1600
 [node name="StasiunPemilahan" parent="." instance=ExtResource("25_stasiun")]
 position = Vector2(1200, 1380)
 
+[node name="Tisu" parent="." instance=ExtResource("38_sampah")]
+position = Vector2(930, 495)
+item_name = "Tisu Kotor"
+item_category = "residu"
+item_texture_path = "res://aset/gambar/sampah/sampah_tisu.svg"
+
+[node name="Buah" parent="." instance=ExtResource("38_sampah")]
+position = Vector2(545, 575)
+item_name = "Sisa Apel"
+item_category = "organik"
+item_texture_path = "res://aset/gambar/sampah/sampah_apel.svg"
+
+[node name="Botol" parent="." instance=ExtResource("38_sampah")]
+position = Vector2(1610, 1250)
+
 [node name="MonsterPlastik" parent="." instance=ExtResource("26_monster")]
 position = Vector2(1200, 450)
-monster_name = "Monster Plastik"
+monster_name = "Monster Botol"
 drop_item_name = "Botol Plastik Bekas"
 drop_item_category = "anorganik"
 drop_item_texture = "res://aset/gambar/sampah/sampah_botol.svg"
@@ -962,20 +1034,30 @@ max_hp = 130
 speed = 80.0
 attack_damage = 10
 custom_texture = ExtResource("27_tex_kardus")
-drop_item_name = "Sisa Apel Busuk"
-drop_item_category = "organik"
-drop_item_texture = "res://aset/gambar/sampah/sampah_apel.svg"
+drop_item_name = "Kardus Bersih"
+drop_item_category = "anorganik"
+drop_item_texture = "res://aset/gambar/sampah/sampah_kardus.svg"
 
 [node name="MonsterBaterai" parent="." instance=ExtResource("26_monster")]
 position = Vector2(1950, 1200)
-monster_name = "Monster Kaleng Residu"
+monster_name = "Monster Kaleng"
 max_hp = 150
 speed = 85.0
 attack_damage = 15
 custom_texture = ExtResource("28_tex_kaleng")
-drop_item_name = "Baterai Bekas Berbahaya"
-drop_item_category = "residu"
-drop_item_texture = "res://aset/gambar/sampah/sampah_baterai.svg"
+drop_item_name = "Kaleng Bersih"
+drop_item_category = "anorganik"
+drop_item_texture = "res://aset/gambar/sampah/sampah_kaleng.svg"
+
+[node name="MonsterApel" parent="." instance=ExtResource("26_monster")]
+position = Vector2(460, 1200)
+monster_name = "Monster Apel"
+max_hp = 95
+speed = 108.0
+attack_damage = 9
+drop_item_name = "Sisa Apel"
+drop_item_category = "organik"
+drop_item_texture = "res://aset/gambar/sampah/sampah_apel.svg"
 
 [node name="HUD" parent="." instance=ExtResource("29_hud")]
 

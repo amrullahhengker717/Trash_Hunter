@@ -27,6 +27,10 @@ var virtual_input_vector: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	add_to_group("pemain")
+	GameManager.gaya(visual_sprite)
+	var langkah := preload("res://skrip/karakter/langkah.gd").new()
+	add_child(langkah)
+	langkah.pasang(visual_sprite)
 	if efek_tinju:
 		efek_tinju.visible = false
 

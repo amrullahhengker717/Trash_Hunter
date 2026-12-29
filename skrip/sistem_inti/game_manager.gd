@@ -38,16 +38,115 @@ var total_trash_sorted: int = 0
 var is_game_active: bool = true
 var victory_milestone_awarded: bool = false
 
+const TOKO := {
+	"Merah": ["sarung", 1, 0, "ffffff"],
+	"Samudra": ["sarung", 1, 20, "28bcff"],
+	"Emas": ["sarung", 3, 60, "ffb328"],
+	"Putih": ["baju", 1, 0, "ffffff"],
+	"Mint": ["baju", 2, 30, "55efbf"],
+	"Senja": ["baju", 4, 80, "c199ff"]
+}
+const STAT := ["score", "total_lifetime_monsters", "total_lifetime_trash_sorted",
+	"total_lifetime_perfect_sorts", "jab_level", "hook_level", "uppercut_level",
+	"stamina_level", "koin", "siap_setor", "setoran", "rekor", "beruntun",
+	"koleksi", "sarung", "baju", "prestasi", "trash_inventory"]
+var koin := 0
+var siap_setor := 0
+var setoran := 0
+var beruntun := 0
+var rekor := 0
+var koleksi := ["Merah", "Putih"]
+var sarung := "Merah"
+var baju := "Putih"
+var prestasi := {}
+var profil := "Pahlawan"
+var arsip := ConfigFile.new()
+var dasar := {}
+var jalur := "user://patroli.cfg"
+var otomatis := false
+
 func _ready() -> void:
+	for key in STAT:
+		dasar[key] = var_to_bytes(get(key))
+	# Adegan QA tidak boleh mengubah akun pemain.
+	otomatis = not Array(OS.get_cmdline_args()).any(func(arg): return "test_" in arg)
+	if otomatis:
+		arsip.load(jalur)
+		pilih_profil(arsip.get_value("aktif", "nama", profil))
+	else:
+		reset_game()
+
+func pilih_profil(nama: String) -> void:
+	nama = nama.strip_edges().left(16)
+	if nama.is_empty() or not nama.is_valid_filename() or "[" in nama or "]" in nama:
+		return
+	profil = nama
+	for key in STAT:
+		var nilai = arsip.get_value("p_" + profil, key, bytes_to_var(dasar[key]))
+		if key == "trash_inventory":
+			trash_inventory = []
+			trash_inventory.assign(nilai)
+		else:
+			set(key, nilai)
 	reset_game()
+	simpan()
+
+func simpan() -> void:
+	if not otomatis:
+		return
+	arsip.set_value("aktif", "nama", profil)
+	for key in STAT:
+		arsip.set_value("p_" + profil, key, get(key))
+	if arsip.save(jalur) != OK:
+		push_warning("Profil gagal disimpan")
+
+func xp() -> int:
+	return total_lifetime_monsters * 20 + total_lifetime_perfect_sorts * 30
+
+func level() -> int:
+	return 1 + floori(xp() / 100.0)
+
+func setor() -> void:
+	if siap_setor <= 0:
+		return
+	koin += siap_setor * 20
+	setoran += siap_setor
+	siap_setor = 0
+	stats_updated.emit()
+	simpan()
+
+func pakai(id: String) -> void:
+	if not TOKO.has(id):
+		return
+	var item = TOKO[id]
+	if id not in koleksi:
+		if level() < item[1] or koin < item[2]:
+			return
+		koin -= item[2]
+		koleksi.append(id)
+	set(item[0], id)
+	stats_updated.emit()
+	simpan()
+
+func gaya(sprite: AnimatedSprite2D) -> void:
+	var bahan := ShaderMaterial.new()
+	bahan.shader = preload("res://skrip/karakter/seragam.gdshader")
+	sprite.material = bahan
+	var pasang := func():
+		bahan.set_shader_parameter("baju", Color(TOKO[baju][3]))
+		bahan.set_shader_parameter("sarung", Color(TOKO[sarung][3]))
+		bahan.set_shader_parameter("warna", sarung != "Merah")
+	stats_updated.connect(pasang)
+	sprite.tree_exiting.connect(func(): stats_updated.disconnect(pasang), CONNECT_ONE_SHOT)
+	pasang.call()
+
 
 func reset_game() -> void:
 	max_hp = get_max_hp()
 	player_hp = max_hp
-	score = 0
 	monsters_defeated = 0
 	total_monsters = 3
-	trash_inventory.clear()
+	# Tas dan saldo mengikuti profil.
 	total_trash_dropped = 0
 	total_trash_sorted = 0
 	is_game_active = true
@@ -84,6 +183,7 @@ func collect_trash(item_data: Dictionary) -> void:
 	total_trash_dropped += 1
 	add_score(25) # Bonus ambil sampah
 	trash_collected.emit(item_data)
+	simpan()
 
 func sort_trash(item_index: int, target_category: String) -> bool:
 	if item_index < 0 or item_index >= trash_inventory.size():
@@ -101,18 +201,23 @@ func sort_trash(item_index: int, target_category: String) -> bool:
 		score_delta = 100
 		add_score(score_delta)
 		total_lifetime_perfect_sorts += 1
+		beruntun += 1
+		rekor = maxi(rekor, beruntun)
+		siap_setor += 1
+		trash_inventory.remove_at(item_index)
+		total_trash_sorted += 1
 		message = "Tepat Sekali! %s masuk tong %s (+100 Poin)" % [item_name, target_category.capitalize()]
 	else:
+		beruntun = 0
 		score_delta = -20
 		add_score(score_delta)
 		message = "Kurang Tepat! %s seharusnya ke tong %s (-20 Poin)" % [item_name, correct_category.capitalize()]
 	
-	trash_inventory.remove_at(item_index)
-	total_trash_sorted += 1
 	total_lifetime_trash_sorted += 1
 	trash_sorted.emit(is_correct, message, score_delta)
 	
 	check_win_condition()
+	simpan()
 	return is_correct
 
 func on_monster_defeated() -> void:
@@ -121,6 +226,7 @@ func on_monster_defeated() -> void:
 	add_score(150) # Bonus kalahkan monster
 	stats_updated.emit()
 	check_win_condition()
+	simpan()
 
 func check_win_condition() -> void:
 	# Di open-world superhero game, game TIDAK pernah dimatikan permanen!
@@ -186,5 +292,6 @@ func upgrade_stat(stat_name: String) -> bool:
 	score -= cost
 	score_changed.emit(score)
 	stats_updated.emit()
+	simpan()
 	return true
 

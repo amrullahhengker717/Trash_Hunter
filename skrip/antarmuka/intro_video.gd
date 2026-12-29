@@ -27,9 +27,22 @@ func _ready() -> void:
 	$Takarir.hide()
 	$TopBar/BtnLewati.pressed.connect(selesaikan_intro)
 	film.finished.connect(selesaikan_intro)
+	suasana()
 	film.play()
 
 func _process(_delta: float) -> void:
+	var t := film.stream_position
+	if t > 25.3 and film.bus == "Kelas":
+		film.bus = "Master"
+	if t < 26:
+		var gelap := smoothstep(19.6,22.0,t)*(1.0-smoothstep(23.0,25.5,t))
+		kilat.color = Color(0.04,0.09,0.24,gelap*0.23)
+	else:
+		var getar := smoothstep(32.84,33.0,t)*(1.0-smoothstep(33.0,33.73,t))
+		film.pivot_offset = film.size/2
+		film.scale = Vector2.ONE * (1.0+0.04*getar)
+		film.rotation = sin(t*48.0)*0.014*getar
+		kilat.color = Color(1.0,0.81,0.53,getar*getar*0.19)
 	while takarir_berikut < TAKARIR.size() and film.stream_position >= TAKARIR[takarir_berikut][0]:
 		pembicara.text = TAKARIR[takarir_berikut][1]
 		ucapan.text = TAKARIR[takarir_berikut][2]
@@ -48,3 +61,35 @@ func selesaikan_intro() -> void:
 	film.stop()
 	GameManager.reset_game()
 	get_tree().change_scene_to_file(TARGET_SCENE)
+
+# Dialog dan musik berada di satu trek. Batasi pemrosesan pada bagian kelas.
+var bus_kelas := -1
+var kilat: ColorRect
+
+func suasana() -> void:
+	AudioServer.add_bus()
+	bus_kelas = AudioServer.bus_count - 1
+	AudioServer.set_bus_name(bus_kelas, "Kelas")
+	var eq := AudioEffectEQ6.new()
+	eq.set_band_gain_db(1,1.6)
+	eq.set_band_gain_db(2,0.8)
+	eq.set_band_gain_db(4,-1.8)
+	eq.set_band_gain_db(5,-1.0)
+	AudioServer.add_bus_effect(bus_kelas,eq)
+	var ruang := AudioEffectReverb.new()
+	ruang.room_size = 0.26
+	ruang.damping = 0.78
+	ruang.wet = 0.055
+	ruang.dry = 0.98
+	AudioServer.add_bus_effect(bus_kelas,ruang)
+	film.bus = "Kelas"
+	kilat = ColorRect.new()
+	add_child(kilat)
+	move_child(kilat,$Takarir.get_index())
+	kilat.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	kilat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	kilat.color = Color.TRANSPARENT
+
+func _exit_tree() -> void:
+	if bus_kelas > 0 and AudioServer.get_bus_index("Kelas") == bus_kelas:
+		AudioServer.remove_bus(bus_kelas)

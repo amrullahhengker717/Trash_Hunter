@@ -6,7 +6,7 @@ class_name SpawnerMonster
 # Mengatur populasi monster di kota, mencegah penumpukan, dan memastikan
 # monster muncul pada koordinat jalan yang aman dengan jeda waktu terkontrol.
 
-@export var max_active_monsters: int = 3
+@export var max_active_monsters: int = 4
 @export var min_respawn_time: float = 12.0
 @export var max_respawn_time: float = 20.0
 @export var min_distance_from_player: float = 300.0
@@ -30,7 +30,7 @@ var spawn_points: Array[Vector2] = [
 # Variasi jenis monster dengan atribut & drop sampah masing-masing
 var archetypes: Array[Dictionary] = [
 	{
-		"name": "Monster Plastik",
+		"name": "Monster Botol",
 		"max_hp": MonsterSampah.HP_MONSTER_DASAR,
 		"speed": 90.0,
 		"attack_damage": 12,
@@ -45,19 +45,24 @@ var archetypes: Array[Dictionary] = [
 		"speed": 80.0,
 		"attack_damage": 10,
 		"texture": TEX_KARDUS,
-		"drop_name": "Sisa Apel Busuk",
-		"drop_cat": "organik",
-		"drop_tex": "res://aset/gambar/sampah/sampah_apel.svg"
+		"drop_name": "Kardus Bersih",
+		"drop_cat": "anorganik",
+		"drop_tex": "res://aset/gambar/sampah/sampah_kardus.svg"
 	},
 	{
-		"name": "Monster Kaleng Residu",
+		"name": "Monster Kaleng",
 		"max_hp": 150,
 		"speed": 85.0,
 		"attack_damage": 15,
 		"texture": TEX_KALENG,
-		"drop_name": "Baterai Bekas Berbahaya",
-		"drop_cat": "residu",
-		"drop_tex": "res://aset/gambar/sampah/sampah_baterai.svg"
+		"drop_name": "Kaleng Bersih",
+		"drop_cat": "anorganik",
+		"drop_tex": "res://aset/gambar/sampah/sampah_kaleng.svg"
+	},
+	{
+		"name":"Monster Apel", "max_hp":95, "speed":108.0, "attack_damage":9,
+		"texture":TEX_PLASTIK, "drop_name":"Sisa Apel", "drop_cat":"organik",
+		"drop_tex":"res://aset/gambar/sampah/sampah_apel.svg"
 	}
 ]
 

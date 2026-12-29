@@ -26,7 +26,9 @@ var is_in_combat: bool = false
 var is_player_in_challenge_range: bool = false
 
 # Ubah ke false untuk menampilkan setiap jenis monster sesuai aset aslinya.
-const SEMUA_MONSTER_BOTOL = true
+const SEMUA_MONSTER_BOTOL = false
+var rig_kota
+var jenis := "plastik"
 const NAMA_MONSTER_BOTOL = "Monster Botol"
 
 const TEKSTUR_PLASTIK = preload("res://aset/gambar/monster/monster_plastik.svg")
@@ -39,12 +41,26 @@ const ITEM_SAMPAH_SCENE = preload("res://adegan/kota/item_sampah.tscn")
 func _ready() -> void:
 	add_to_group("monster")
 	hp = max_hp
-	if SEMUA_MONSTER_BOTOL:
+	if "Apel" in monster_name:
+		jenis = "apel"
+	elif "Kaleng" in monster_name:
+		jenis = "kaleng"
+	elif "Kardus" in monster_name:
+		jenis = "kardus"
+	else:
 		monster_name = NAMA_MONSTER_BOTOL
-	animasi_botol.visible = SEMUA_MONSTER_BOTOL or custom_texture == null or custom_texture == TEKSTUR_PLASTIK
-	visual_sprite.visible = not animasi_botol.visible
-	if visual_sprite.visible:
-		visual_sprite.texture = custom_texture
+	visual_sprite.hide()
+	animasi_botol.visible = jenis == "plastik"
+	if animasi_botol.visible:
+		var langkah := preload("res://skrip/karakter/langkah.gd").new()
+		add_child(langkah)
+		langkah.pasang(animasi_botol,true)
+	else:
+		rig_kota = preload("res://adegan/monster/monster_artikulat_rig.tscn").instantiate()
+		add_child(rig_kota)
+		rig_kota.set_monster_type(jenis)
+		rig_kota.scale = Vector2(0.54,0.54)
+		rig_kota.siapkan_jalan()
 	if hp_bar:
 		hp_bar.max_value = max_hp
 		hp_bar.value = hp
@@ -79,6 +95,8 @@ func _physics_process(delta: float) -> void:
 	# Monster patroli tenang di area teritorial jalannya (tidak agresif menyerang otomatis)
 	handle_patrol(delta)
 	move_and_slide()
+	if is_on_wall() or global_position.x < 70 or global_position.x > 2330:
+		patrol_dir = 1 if global_position.x < 70 else (-1 if global_position.x > 2330 else -patrol_dir)
 	global_position.y = clamp(global_position.y, 230.0, 1380.0)
 
 	# Deteksi jarak ke pemain untuk prompt interaksi tantangan
@@ -99,11 +117,11 @@ func handle_patrol(delta: float) -> void:
 		patrol_timer = randf_range(2.0, 4.0)
 
 	velocity = Vector2(patrol_dir * (speed * 0.45), 0.0)
-	if animasi_botol.visible:
+	if jenis == "plastik":
 		animasi_botol.play(&"jalan_kiri" if patrol_dir < 0.0 else &"jalan_kanan")
 	else:
-		visual_sprite.flip_h = (patrol_dir < 0)
-		visual_sprite.rotation = sin(Time.get_ticks_msec() * 0.008) * 0.05
+		rig_kota.scale.x = patrol_dir * 0.54
+		rig_kota.langkah(get_position_delta().length())
 
 func perbarui_status_prompt(active: bool) -> void:
 	if is_dead or is_in_combat:
@@ -217,7 +235,7 @@ func die() -> void:
 	# Animasi hancur / lenyap
 	var tween = create_tween()
 	tween.set_parallel(true)
-	var visual: Node2D = animasi_botol if animasi_botol.visible else visual_sprite
+	var visual: Node2D = animasi_botol if jenis == "plastik" else rig_kota
 	tween.tween_property(visual, "scale", Vector2.ZERO, 0.35)
 	tween.tween_property(visual, "rotation", 1.5, 0.35)
 	tween.tween_property(self, "modulate:a", 0.0, 0.35)

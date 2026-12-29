@@ -5,13 +5,13 @@ const TEKS := {
 	"id": {
 		"mulai": "Mulai Game", "opsi": "Opsi", "bantuan": "Cara Bermain", "kredit": "Kredit",
 		"bahasa": "Bahasa menu", "kembali": "Kembali", "keluar": "Keluar", "konfirmasi": "Keluar dari game?",
-		"panduan": "Gerakkan karakter dengan tombol arah. Dekati Monster Botol dan tekan Tantang.\n\nDi ring, pilih jab, hook, atau uppercut. Hindari pukulan saat lawan bersiap.\n\nKumpulkan sampah dan tekan Pilah untuk menyortirnya.",
+		"panduan": "Gerakkan karakter dengan tombol arah. Dekati monster dan tekan Tantang.\n\nDi ring, pilih jab, hook, atau uppercut. Hindari pukulan saat lawan bersiap.\n\nKumpulkan sampah dan tekan Pilah untuk menyortirnya. Buka Menu Kota untuk menyetor, membeli skin, dan berlatih.",
 		"pembuat": "Ilustrasi menu dibuat dengan bantuan AI.\nHuruf judul oleh Jeremy Tribby (Barlow Condensed).\nDibuat dengan Godot Engine."
 	},
 	"en": {
 		"mulai": "Play Game", "opsi": "Options", "bantuan": "How to Play", "kredit": "Credits",
 		"bahasa": "Menu language", "kembali": "Back", "keluar": "Quit", "konfirmasi": "Quit the game?",
-		"panduan": "Move with the directional buttons. Approach the Bottle Monster and tap Tantang to challenge it.\n\nIn the ring, choose a jab, hook, or uppercut. Dodge when your opponent winds up.\n\nCollect the litter and tap Pilah to sort it.",
+		"panduan": "Move with the directional buttons. Approach a monster and tap Tantang to challenge it.\n\nIn the ring, choose a jab, hook, or uppercut. Dodge when your opponent winds up.\n\nCollect the litter and tap Pilah to sort it. Open Menu Kota to deposit waste, buy skins and train.",
 		"pembuat": "Menu illustration created with AI assistance.\nTitle lettering uses Barlow Condensed by Jeremy Tribby.\nMade with Godot Engine."
 	}
 }

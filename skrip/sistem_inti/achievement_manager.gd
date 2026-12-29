@@ -8,6 +8,8 @@ signal achievement_unlocked(id: String, title: String, desc: String, bonus: int)
 var unlocked_achievements: Dictionary = {}
 
 const ACHIEVEMENTS: Dictionary = {
+	"bank": {"title":"Nasabah Hijau", "desc":"Setor 3 sampah terpilah di bank.", "bonus":150},
+	"level": {"title":"Bintang Distrik", "desc":"Capai level 3 dengan bertarung dan memilah.", "bonus":200},
 	"first_ko": {
 		"title": "Pukulan Pertama Superhero",
 		"desc": "Kalahkan monster sampah pertamamu di kota!",
@@ -25,7 +27,7 @@ const ACHIEVEMENTS: Dictionary = {
 	},
 	"stamina_boost": {
 		"title": "Fisik Tangguh",
-		"desc": "Tingkatkan Stamina sehingga Max HP mencapai 125+!",
+		"desc": "Tingkatkan Stamina sehingga Max HP mencapai 165!",
 		"bonus": 150
 	},
 	"veteran_patrol": {
@@ -42,6 +44,7 @@ const ACHIEVEMENTS: Dictionary = {
 
 func _ready() -> void:
 	if GameManager:
+		unlocked_achievements = GameManager.prestasi
 		GameManager.stats_updated.connect(periksa_pencapaian)
 		GameManager.trash_sorted.connect(_on_trash_sorted)
 
@@ -53,12 +56,13 @@ func periksa_pencapaian() -> void:
 	if not GameManager:
 		return
 		
+	unlocked_achievements = GameManager.prestasi
 	# 1. Pukulan pertama
 	if GameManager.total_lifetime_monsters >= 1:
 		buka_pencapaian("first_ko")
 		
 	# 2. Pilah sampah pertama
-	if GameManager.total_lifetime_trash_sorted >= 1:
+	if GameManager.total_lifetime_perfect_sorts >= 1:
 		buka_pencapaian("first_sort")
 		
 	# 3. Upgrade gym
@@ -67,7 +71,7 @@ func periksa_pencapaian() -> void:
 		buka_pencapaian("gym_member")
 		
 	# 4. Stamina boost
-	if GameManager.max_hp >= 125:
+	if GameManager.max_hp >= 165:
 		buka_pencapaian("stamina_boost")
 		
 	# 5. Veteran patrol
@@ -75,8 +79,13 @@ func periksa_pencapaian() -> void:
 		buka_pencapaian("veteran_patrol")
 		
 	# 6. Eco champion
-	if GameManager.total_lifetime_trash_sorted >= 5:
+	if GameManager.rekor >= 5:
 		buka_pencapaian("eco_champion")
+
+	if GameManager.setoran >= 3:
+		buka_pencapaian("bank")
+	if GameManager.level() >= 3:
+		buka_pencapaian("level")
 
 func buka_pencapaian(id: String) -> void:
 	if unlocked_achievements.has(id):

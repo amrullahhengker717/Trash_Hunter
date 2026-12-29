@@ -58,7 +58,7 @@ theme_override_constants/separation = 12
 
 [node name="JudulLabel" type="Label" parent="PanelContainer/VBox"]
 layout_mode = 2
-text = "♻️ ARENA PEMILAHAN SAMPAH KOTA"
+text = "PILAH SAMPAH"
 label_settings = SubResource("LabelSettings_judul")
 horizontal_alignment = 1
 
@@ -127,13 +127,13 @@ expand_icon = true
 
 [node name="DescRes" type="Label" parent="PanelContainer/VBox/AreaTong/VBoxResidu"]
 layout_mode = 2
-text = "RESIDU\n(Baterai, Benda Rusak)"
+text = "RESIDU\n(Tisu Kotor, Popok)"
 label_settings = SubResource("LabelSettings_sub")
 horizontal_alignment = 1
 
 [node name="SubJudulTas" type="Label" parent="PanelContainer/VBox"]
 layout_mode = 2
-text = "🎒 Sampah di Tas Karakter:"
+text = "Isi tas"
 label_settings = SubResource("LabelSettings_sub")
 horizontal_alignment = 1
 
@@ -165,4 +165,4 @@ alignment = 1
 [node name="BtnTutup" type="Button" parent="PanelContainer/VBox/TombolBawah"]
 custom_minimum_size = Vector2(220, 42)
 layout_mode = 2
-text = "🚪 KEMBALI KE KOTA"
+text = "KEMBALI KE KOTA"
