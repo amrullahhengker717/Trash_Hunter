@@ -37,6 +37,11 @@ const JEDA_ELAK_MONSTER = 2.6
 const POSISI_MONSTER = Vector2(612, 290)
 const POSISI_PEMAIN = Vector2(502,466)
 var irama := 0.0
+var balas_cepat := false
+var asal_siaga := Vector2.ZERO
+var isyarat := Label.new()
+var waktu_kontak := 0.0
+const WARNA_JURUS := {"jab": Color("63f4ff"), "hook": Color("ffd057"), "uppercut": Color("ff8666")}
 var fokus := Vector2.ZERO
 var hentak := Vector2.ZERO
 var dorong := 0.0
@@ -111,6 +116,26 @@ var is_player_busy: bool:
 			player_state = PlayerState.IDLE
 
 func _ready() -> void:
+	animasi_botol.self_modulate.a = 0.0
+	animasi_botol.sprite_frames = preload("res://skrip/monster/gerak_ring.gd").irama(pemain_tinju.sprite_frames, ANCAMAN_MONSTER)
+	animasi_botol.play(&"idle")
+	$UI.add_child(isyarat)
+	isyarat.position = Vector2(29, 96)
+	isyarat.size = Vector2(174, 38)
+	isyarat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	isyarat.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	isyarat.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	isyarat.add_theme_font_override("font", preload("res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf"))
+	isyarat.add_theme_font_size_override("font_size", 23)
+	var dasar := StyleBoxFlat.new()
+	dasar.bg_color = Color("101b32eb")
+	dasar.set_corner_radius_all(7)
+	isyarat.add_theme_stylebox_override("normal", dasar)
+	telegraph_label.add_theme_stylebox_override("normal", dasar)
+	telegraph_label.offset_left = -164
+	telegraph_label.offset_right = 164
+	telegraph_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	isyarat.hide()
 	add_child(efek_suara)
 	efek_suara.stream = bunyi_sarung()
 	for bayang in [bayang_lawan,bayang_pemain]:
@@ -208,6 +233,7 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	gaya = mon_type
 	pola = 0
 	rentetan = 0
+	balas_cepat = false
 	reset_visual_monster()
 	preload("res://skrip/monster/petinju.gd").ring(animasi_botol,gaya)
 	player_state = PlayerState.IDLE
@@ -270,6 +296,7 @@ func reset_visual_monster() -> void:
 var ayunan: Tween
 
 func reset_visual_pemain() -> void:
+	isyarat.hide()
 	if ayunan and ayunan.is_valid():
 		ayunan.kill()
 	pemain_tinju.position = POSISI_PEMAIN
@@ -296,10 +323,14 @@ func _process(delta: float) -> void:
 		return
 		
 	irama += delta*8
+	if isyarat.visible:
+		waktu_kontak -= delta
+		if waktu_kontak <= 0.0:
+			isyarat.hide()
 	if player_state == PlayerState.IDLE:
 		pemain_tinju.position = POSISI_PEMAIN + Vector2(sin(irama*0.5)*6,cos(irama)*3)
 	if monster_state == MonsterState.IDLE:
-		animasi_botol.position = Vector2(sin(irama*0.45)*8,119+sin(irama)*3)
+		animasi_botol.position = animasi_botol.position.lerp(Vector2(sin(irama*0.45)*6,119+sin(irama)*2),1-exp(-delta*16))
 	bayang_lawan.position.x = monster_node.position.x
 	bayang_pemain.position.x = pemain_tinju.position.x
 	update_shake(delta)
@@ -406,27 +437,33 @@ func eksekusi_pukulan(tipe: String) -> void:
 	attack_cooldown = durasi_cooldown
 	player_state = PlayerState.ATTACKING
 	pemain_tinju.play(animasi_pukul, kecepatan)
+	waktu_kontak = waktu_impact
+	isyarat.text = tipe.to_upper() + "   /   " + arah_pukul.to_upper()
+	isyarat.add_theme_color_override("font_color", WARNA_JURUS[tipe])
+	isyarat.show()
 	var sisi := 1.0 if arah_pukul == "kanan" else -1.0
 	sisi_pukulan = sisi
-	var tenaga := 1.0 if tipe == "jab" else (1.45 if tipe == "hook" else 2.0)
 	var asal := POSISI_PEMAIN
 	# Pindahkan berat ke kaki belakang, putar bahu, baru dorong ke sasaran.
-	var tarik := Vector2(-9*sisi,7)*tenaga
+	var tarik := Vector2(6,-3)
 	var sasaran := Vector2(89-17*sisi,-35)
 	var putar := -sisi*0.065
 	if tipe == "hook":
-		tarik.x *= 1.6
+		tarik = Vector2(-33*sisi,7)
 		sasaran = Vector2(95-29*sisi,-32)
 		putar = -sisi*0.145
 	elif tipe == "uppercut":
-		tarik.y = 22
+		tarik = Vector2(-9*sisi,39)
 		sasaran = Vector2(92-18*sisi,-48)
 		putar = -sisi*0.09
-	var siap: float = waktu_impact - minf(waktu_impact*0.50, 0.17)
+	var kunci := 0.016 if tipe == "jab" else (0.08 if tipe == "hook" else 0.14)
+	var siap: float = waktu_impact - minf(waktu_impact*0.50, 0.19)
+	var bahu := sisi * (0.016 if tipe == "jab" else (0.195 if tipe == "hook" else 0.065))
 	var lepas: float = waktu_impact-siap
 	ayunan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	ayunan.tween_property(pemain_tinju,"position",asal+tarik,siap)
-	ayunan.parallel().tween_property(pemain_tinju,"rotation",-putar*0.6,siap)
+	ayunan.tween_property(pemain_tinju,"position",asal+tarik,siap-kunci)
+	ayunan.parallel().tween_property(pemain_tinju,"rotation",bahu,siap-kunci)
+	ayunan.tween_interval(kunci)
 	ayunan.tween_property(pemain_tinju,"position",asal+sasaran,lepas).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar,lepas)
 	ayunan.tween_interval(pemulihan*0.16)
@@ -499,6 +536,7 @@ func eksekusi_dodge(arah: String) -> void:
 func monster_mengelak(arah_pukul: String) -> void:
 	monster_state = MonsterState.DODGING
 	monster_timer = DURASI_ELAK
+	balas_cepat = true
 	jeda_elak_monster = JEDA_ELAK_MONSTER
 	var arah_elak = "kiri" if arah_pukul == "kanan" else "kanan"
 	animasi_botol.play(StringName("dodge_" + arah_elak))
@@ -546,14 +584,21 @@ func reaksi_monster_kena_pukul(tipe_pukul: String) -> void:
 	sembunyikan_telegraph()
 	if gerak_serangan_monster and gerak_serangan_monster.is_running():
 		gerak_serangan_monster.kill()
-		monster_node.position = POSISI_MONSTER
-	monster_node.rotation = 0.0
 
 	monster_state = MonsterState.HURT
 	animasi_botol.play(&"idle")
 		
 	var orig_pos = POSISI_MONSTER
 	var tween = create_tween()
+	gerak_serangan_monster = tween
+	if tipe_pukul == "uppercut":
+		tween.tween_property(monster_node,"position:x",orig_pos.x,.14)
+	else:
+		tween.tween_property(monster_node,"position:y",orig_pos.y,.12)
+	if tipe_pukul != "hook":
+		tween.parallel().tween_property(monster_node,"rotation",0.0,.12)
+	tween.parallel().tween_property(animasi_botol,"position",Vector2(0,119),.14)
+	tween.parallel()
 	visual_monster.modulate = Color(1.5, 0.84, 0.78, 1.0)
 	
 	if tipe_pukul == "uppercut":
@@ -597,12 +642,12 @@ func update_monster_ai(delta: float) -> void:
 				tampilkan_telegraph()
 			var siaga := 1.0-clampf(monster_timer/float(ANCAMAN_MONSTER[jenis_pukulan_botol]),0,1)
 			var arah := -1.0 if incoming_attack_dir == "kiri" else 1.0
-			var tekuk := 15.0 if jenis_pukulan_botol == &"uppercut" else 5.0
-			animasi_botol.position = Vector2(0,119) + Vector2(arah*12,tekuk)*smoothstep(0.0,1.0,siaga)
+			var tekuk := 6.0 if jenis_pukulan_botol == &"uppercut" else 2.0
+			animasi_botol.position = asal_siaga.lerp(Vector2(arah*9,119+tekuk),smoothstep(0.0,1.0,siaga))
 			if monster_timer <= 0.0:
 				lepaskan_serangan_monster()
 		MonsterState.VULNERABLE:
-			monster_node.rotation = sin(Time.get_ticks_msec() * 0.015) * 0.12
+			monster_node.rotation = sin((1.5-monster_timer)*12.0) * 0.095 * smoothstep(0.0,0.24,monster_timer)
 			if monster_timer <= 0.0:
 				monster_node.rotation = 0.0
 				if efek_stun:
@@ -611,7 +656,7 @@ func update_monster_ai(delta: float) -> void:
 		MonsterState.DODGING:
 			if monster_timer <= 0.0:
 				monster_kembali_siap()
-				monster_timer = 0.24
+				monster_timer = 0.05
 
 func monster_kembali_siap(jadwalkan_serangan_baru: bool = true) -> void:
 	monster_state = MonsterState.IDLE
@@ -627,6 +672,10 @@ func mulai_telegraph_serangan() -> void:
 	var jurus := ANCAMAN_MONSTER.keys()
 	var khas := {"plastik": &"jab", "kardus": &"hook", "kaleng": &"uppercut", "apel": &"jab"}
 	jenis_pukulan_botol = khas[gaya] if pola % 3 == 0 else jurus.pick_random()
+	if balas_cepat:
+		jenis_pukulan_botol = &"jab"
+		balas_cepat = false
+	asal_siaga = animasi_botol.position
 	pola += 1
 	monster_timer = ANCAMAN_MONSTER[jenis_pukulan_botol]
 	incoming_attack_dir = "kiri" if randf() < 0.5 else "kanan"
@@ -644,16 +693,16 @@ func tampilkan_telegraph() -> void:
 		telegraph_label.visible = true
 		if aba_aba_elak:
 			var arah_elak = "KANAN" if incoming_attack_dir == "kiri" else "KIRI"
-			telegraph_label.text = "ELAK KE %s SEKARANG!" % arah_elak
+			telegraph_label.text = "%s   /   ELAK %s!" % [jenis_pukulan_botol.to_upper(), arah_elak]
 			telegraph_label.modulate = Color.YELLOW
 		else:
-			telegraph_label.text = "AWAS: %s %s!" % [jenis_pukulan_botol.to_upper(), incoming_attack_dir.to_upper()]
-			telegraph_label.modulate = Color("ffde8a")
+			telegraph_label.text = "%s   /   %s" % [jenis_pukulan_botol.to_upper(), incoming_attack_dir.to_upper()]
+			telegraph_label.modulate = WARNA_JURUS[jenis_pukulan_botol]
 	if telegraph_icon:
 		telegraph_icon.visible = true
 		telegraph_icon.position.x = -123 if incoming_attack_dir == "kiri" else 100
 		telegraph_icon.modulate = telegraph_label.modulate if telegraph_label else Color.WHITE
-	visual_monster.modulate = Color(1.55, 0.7, 0.55) if aba_aba_elak else Color.WHITE
+	visual_monster.modulate = Color(1.15, 0.9, 0.79) if aba_aba_elak else Color.WHITE
 
 func sembunyikan_telegraph() -> void:
 	aba_aba_elak = false

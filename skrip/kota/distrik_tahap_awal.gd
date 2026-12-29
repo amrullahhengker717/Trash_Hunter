@@ -17,26 +17,30 @@ func _ready() -> void:
 	bingkai.color = Color("102336")
 	bingkai.z_index = -6
 	add_child(bingkai)
-	for tujuan in [["TOKO",Vector2(436,809)], ["BANK SAMPAH",Vector2(876,809)], ["GYM",Vector2(1574,641)], ["PILAH",Vector2(1200,1190)]]:
+	# Papan nama mengikuti fasad, tanpa menutupi jalur pejalan kaki.
+	for tujuan in [
+		["SD NEGERI BAHARI", 552, 118, 254, "fff1cd", "623431"],
+		["TOKO OLAHRAGA", 438, 808, 196, "803c31", "fff2c6"],
+		["BANK SAMPAH", 872, 808, 202, "14574f", "fff2c6"],
+		["SASANA TINJU", 1574, 622, 175, "263f49", "ffdb97"],
+		["PILAH", 1200, 1206, 116, "214e52", "fff3d2"]
+	]:
 		var label := Label.new()
 		label.text = tujuan[0]
 		label.add_theme_font_override("font",preload("res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf"))
-		label.z_index = 8
+		label.z_index = -2
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.position = tujuan[1] - Vector2(98,0)
-		label.size.x = 196
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		label.position = Vector2(tujuan[1]-tujuan[3]*0.5,tujuan[2])
+		label.size = Vector2(tujuan[3],40)
 		var gaya := StyleBoxFlat.new()
-		gaya.bg_color = Color("192a39")
-		gaya.set_corner_radius_all(9)
-		gaya.border_width_bottom = 4
-		gaya.border_color = Color("ffb454")
-		gaya.content_margin_top = 4
-		gaya.content_margin_bottom = 4
+		gaya.bg_color = Color(tujuan[4])
+		gaya.set_corner_radius_all(3)
+		gaya.border_width_bottom = 3
+		gaya.border_color = gaya.bg_color.darkened(.28)
 		label.add_theme_stylebox_override("normal",gaya)
-		label.add_theme_font_size_override("font_size",23)
-		label.add_theme_color_override("font_color",Color("fff2cb"))
-		label.add_theme_color_override("font_outline_color",Color("112439"))
-		label.add_theme_constant_override("outline_size",10)
+		label.add_theme_font_size_override("font_size",26)
+		label.add_theme_color_override("font_color",Color(tujuan[5]))
 		add_child(label)
 		lokasi.append(label)
 
@@ -66,7 +70,7 @@ func toggle_map_overview() -> void:
 		var tween = create_tween().set_parallel(true)
 		gerak_peta = tween
 		for label in lokasi:
-			label.add_theme_font_size_override("font_size",30 if is_overview_mode else 23)
+			label.add_theme_font_size_override("font_size",28 if is_overview_mode else 26)
 		if is_overview_mode:
 			tween.tween_property(kamera, "zoom", OVERVIEW_ZOOM, 0.35)
 			tween.tween_property(kamera, "global_position", Vector2(1200, 800), 0.35)

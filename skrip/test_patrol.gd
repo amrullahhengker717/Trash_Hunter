@@ -66,6 +66,7 @@ func uji_petinju(arena: ArenaTinju) -> void:
 					sprite.frame = i
 					var pusat := wajah.position / 3.0
 					assert(absf(pusat.x) < 100 and pusat.y > -255 and pusat.y < -80)
+		uji_rangka(sprite)
 		arena.tutup_arena()
 	print("Lulus: identitas dan posisi wajah empat petinju.")
 
@@ -90,3 +91,27 @@ func uji_tempo(arena: ArenaTinju) -> void:
 			assert(kontak > sebelumnya)
 			sebelumnya = kontak
 	print("Lulus: tempo, pose dan kontak enam pukulan untuk kedua petinju.")
+
+
+func uji_rangka(sprite: AnimatedSprite2D) -> void:
+	var rig = sprite.get_node("Rangka")
+	for sisi in ["kiri","kanan"]:
+		var i := 0 if sisi == "kiri" else 1
+		for aksi in ["jab","hook","uppercut"]:
+			sprite.play(StringName("telegraph_" + aksi + "_" + sisi))
+			var n := sprite.sprite_frames.get_frame_count(sprite.animation)
+			sprite.set_frame_and_progress(n >> 1, 0.1)
+			rig.perbarui_pose(0.0)
+			var titik: Vector2 = rig.sarung[i].position
+			sprite.set_frame_and_progress(n >> 1, 0.9)
+			rig.perbarui_pose(0.0)
+			assert(titik.distance_to(rig.sarung[i].position) > 0.5)
+			sprite.set_frame_and_progress(n-1, 1.0)
+			rig.perbarui_pose(0.0)
+			var awal: Vector2 = rig.sarung[i].position
+			sprite.play(StringName("punch_" + aksi + "_" + sisi))
+			rig.perbarui_pose(0.0)
+			assert(awal.distance_to(rig.sarung[i].position) < 0.1)
+			sprite.set_frame_and_progress(rig.kontak, 0)
+			rig.perbarui_pose(0.0)
+			assert(rig.sarung[i].scale.x > 0.7)

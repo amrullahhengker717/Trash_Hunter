@@ -35,26 +35,27 @@ static func kota(sprite: AnimatedSprite2D, langkah: Node2D, jenis: String) -> vo
 	langkah.kepala = kepala(langkah,jenis,78,true)
 
 static func ring(sprite: AnimatedSprite2D, jenis: String) -> void:
-	var lama := sprite.get_node_or_null("Wajah")
-	if lama:
-		lama.free()
-	sprite.material = null
-	if not GAYA.has(jenis):
-		return
-	var wajah := kepala(sprite,jenis,261)
-	wajah.name = "Wajah"
-	sprite.material = pakaian(jenis,-420)
-	var ikuti := func():
-		var frames := sprite.sprite_frames
-		var aksi := sprite.animation
-		# Setiap potongan atlas menyimpan jangkar kepala dalam piksel HD.
-		var pose := frames.get_frame_texture(aksi,sprite.frame)
-		wajah.position = pose.get_meta(&"kepala")
-		sprite.material.set_shader_parameter("batas",wajah.position.y+96)
-	sprite.frame_changed.connect(ikuti)
-	sprite.animation_changed.connect(ikuti)
-	wajah.tree_exiting.connect(func():
-		sprite.frame_changed.disconnect(ikuti)
-		sprite.animation_changed.disconnect(ikuti)
-	,CONNECT_ONE_SHOT)
-	ikuti.call()
+	for nama in ["Rangka","Wajah","KepalaBotol"]:
+		var lama := sprite.get_node_or_null(nama)
+		if lama:
+			lama.free()
+	# SpriteFrames tetap menjadi jam kontak. Bagian tubuh digambar pada setiap refresh.
+	sprite.self_modulate.a = 0.0
+	var rangka := preload("res://skrip/monster/gerak_ring.gd").new()
+	rangka.name = "Rangka"
+	sprite.add_child(rangka)
+	var wajah: Sprite2D
+	if GAYA.has(jenis):
+		wajah = kepala(sprite,jenis,261)
+		wajah.name = "Wajah"
+		rangka.pasang(sprite,wajah,GAYA[jenis][1],GAYA[jenis][2])
+	else:
+		wajah = Sprite2D.new()
+		wajah.name = "KepalaBotol"
+		var kepala_botol := AtlasTexture.new()
+		kepala_botol.atlas = preload("res://aset/gambar/monster/plastik/ring_hd_0.webp")
+		kepala_botol.region = Rect2(2746,2212,276,242)
+		kepala_botol.filter_clip = true
+		wajah.texture = kepala_botol
+		sprite.add_child(wajah)
+		rangka.pasang(sprite,wajah,Color("ae7844"),Color("463c42"))

@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://skrip/pertarungan/efek_bintang_stun.gd" id="7_stun"]
 [ext_resource type="Texture2D" path="res://aset/gambar/karakter/splash_critical.svg" id="8_splash"]
 
-[ext_resource type="SpriteFrames" path="res://aset/gambar/monster/plastik/animasi_tinju.tres" id="9_tinju_botol"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_crit_title"]
 font_size = 28
@@ -54,7 +53,7 @@ outline_color = Color(0.1, 0.1, 0.12, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_telegraph"]
 font_size = 22
-font_color = Color(1, 0.3, 0.2, 1)
+font_color = Color(1, 1, 1, 1)
 outline_size = 5
 outline_color = Color(0.05, 0.05, 0.05, 1)
 
@@ -111,8 +110,7 @@ position = Vector2(612, 290)
 position = Vector2(0, 119)
 scale = Vector2(0.44, 0.44)
 offset = Vector2(28.074, -394.47)
-sprite_frames = ExtResource("9_tinju_botol")
-animation = &"idle"
+
 
 [node name="TelegraphIcon" type="Label" parent="AreaPertarungan/Monster"]
 visible = false
