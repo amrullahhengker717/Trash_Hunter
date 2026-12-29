@@ -48,11 +48,8 @@ func _ready() -> void:
 		monster_name = NAMA_MONSTER_BOTOL
 	visual_sprite.hide()
 	animasi_botol.show()
-	var langkah := preload("res://skrip/karakter/langkah.gd").new()
-	add_child(langkah)
-	langkah.pasang(animasi_botol,true)
-	var tampilan := preload("res://skrip/monster/petinju.gd")
-	tampilan.kota(animasi_botol,langkah,jenis)
+	animasi_botol.scale = Vector2.ONE * 0.186
+	preload("res://skrip/monster/petinju.gd").ring(animasi_botol,jenis,true)
 	if hp_bar:
 		hp_bar.max_value = max_hp
 		hp_bar.value = hp

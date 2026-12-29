@@ -34,9 +34,9 @@ func _proses_antrian_toast() -> void:
 	var data = toast_queue.pop_front()
 	
 	if label_title:
-		label_title.text = "🏆 PENCAPAIAN TERBUKA: %s" % data["title"]
+		label_title.text = "Prestasi baru   •   %s" % data["title"]
 	if label_desc:
-		label_desc.text = "%s  (+%d Poin Superhero)" % [data["desc"], data["bonus"]]
+		label_desc.text = "%s    +%d poin" % [data["desc"], data["bonus"]]
 		
 	if not panel_toast:
 		is_showing = false
@@ -48,12 +48,12 @@ func _proses_antrian_toast() -> void:
 	
 	var tween = create_tween()
 	# Slide turun dengan efek pegas
-	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tween.tween_property(panel_toast, "position:y", 20.0, 0.4)
 	tween.parallel().tween_property(panel_toast, "scale", Vector2(1.0, 1.0), 0.4)
 	
-	# Diam selama 2.8 detik untuk dibaca pemain
-	tween.tween_interval(2.8)
+	# Jeda baca
+	tween.tween_interval(1.9)
 	
 	# Slide naik kembali ke atas
 	tween.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)

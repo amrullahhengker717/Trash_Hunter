@@ -49,13 +49,14 @@ const TOKO := {
 const STAT := ["score", "total_lifetime_monsters", "total_lifetime_trash_sorted",
 	"total_lifetime_perfect_sorts", "jab_level", "hook_level", "uppercut_level",
 	"stamina_level", "koin", "siap_setor", "setoran", "rekor", "beruntun",
-	"koleksi", "sarung", "baju", "prestasi", "trash_inventory"]
+	"koleksi", "emblem", "sarung", "baju", "prestasi", "trash_inventory"]
 var koin := 0
 var siap_setor := 0
 var setoran := 0
 var beruntun := 0
 var rekor := 0
 var koleksi := ["Merah", "Putih"]
+var emblem := 0
 var sarung := "Merah"
 var baju := "Putih"
 var prestasi := {}
@@ -88,6 +89,7 @@ func pilih_profil(nama: String) -> void:
 			trash_inventory.assign(nilai)
 		else:
 			set(key, nilai)
+	emblem = clampi(emblem,0,4)
 	reset_game()
 	simpan()
 

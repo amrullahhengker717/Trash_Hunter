@@ -11,7 +11,7 @@ const ACHIEVEMENTS: Dictionary = {
 	"bank": {"title":"Nasabah Hijau", "desc":"Setor 3 sampah terpilah di bank.", "bonus":150},
 	"level": {"title":"Bintang Distrik", "desc":"Capai level 3 dengan bertarung dan memilah.", "bonus":200},
 	"first_ko": {
-		"title": "Pukulan Pertama Superhero",
+		"title": "Kemenangan pertama",
 		"desc": "Kalahkan monster sampah pertamamu di kota!",
 		"bonus": 100
 	},
@@ -21,23 +21,23 @@ const ACHIEVEMENTS: Dictionary = {
 		"bonus": 100
 	},
 	"gym_member": {
-		"title": "Murid Dojo Superhero",
-		"desc": "Lakukan upgrade kemampuan tinju pertamamu di Gym!",
+		"title": "Latihan pertama",
+		"desc": "Tingkatkan satu kemampuan di gym.",
 		"bonus": 150
 	},
 	"stamina_boost": {
 		"title": "Fisik Tangguh",
-		"desc": "Tingkatkan Stamina sehingga Max HP mencapai 165!",
+		"desc": "Naikkan batas HP menjadi 165.",
 		"bonus": 150
 	},
 	"veteran_patrol": {
 		"title": "Penjaga Kota Setia",
-		"desc": "Kalahkan 3 monster sampah dalam patroli kota!",
+		"desc": "Kalahkan 3 monster secara total.",
 		"bonus": 250
 	},
 	"eco_champion": {
 		"title": "Pahlawan Lingkungan",
-		"desc": "Pilah 5 sampah dengan tepat tanpa kesalahan!",
+		"desc": "Pilah 5 sampah berturut-turut dengan benar.",
 		"bonus": 300
 	}
 }

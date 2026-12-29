@@ -1,7 +1,6 @@
 extends RefCounted
 
 const WAJAH := preload("res://aset/gambar/monster/wajah.png")
-const BUSANA := preload("res://skrip/monster/busana.gdshader")
 const GAYA := {
 	"kardus": [0, Color("e17a35"), Color("584163")],
 	"kaleng": [1, Color("408bc9"), Color("243958")],
@@ -18,23 +17,7 @@ static func kepala(induk: Node2D, jenis: String, ukuran: float, samping := false
 	induk.add_child(gambar)
 	return gambar
 
-static func pakaian(jenis: String, batas: float) -> ShaderMaterial:
-	var bahan := ShaderMaterial.new()
-	bahan.shader = BUSANA
-	bahan.set_shader_parameter("kaus",GAYA[jenis][1])
-	bahan.set_shader_parameter("celana",GAYA[jenis][2])
-	bahan.set_shader_parameter("batas",batas)
-	return bahan
-
-static func kota(sprite: AnimatedSprite2D, langkah: Node2D, jenis: String) -> void:
-	if not GAYA.has(jenis):
-		return
-	sprite.material = pakaian(jenis,-320)
-	kepala(sprite,jenis,222).position = Vector2(0,-412)
-	langkah.material = pakaian(jenis,-1000)
-	langkah.kepala = kepala(langkah,jenis,78,true)
-
-static func ring(sprite: AnimatedSprite2D, jenis: String) -> void:
+static func ring(sprite: AnimatedSprite2D, jenis: String, kota := false) -> void:
 	for nama in ["Rangka","Wajah","KepalaBotol"]:
 		var lama := sprite.get_node_or_null(nama)
 		if lama:
@@ -43,6 +26,7 @@ static func ring(sprite: AnimatedSprite2D, jenis: String) -> void:
 	sprite.self_modulate.a = 0.0
 	var rangka := preload("res://skrip/monster/gerak_ring.gd").new()
 	rangka.name = "Rangka"
+	rangka.di_kota = kota
 	sprite.add_child(rangka)
 	var wajah: Sprite2D
 	if GAYA.has(jenis):

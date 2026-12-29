@@ -1,11 +1,11 @@
 extends CanvasLayer
 
-const JUDUL := ["Profil", "Prestasi", "Bank Sampah", "Toko", "Gym"]
+const JUDUL := ["Profil", "Prestasi", "Bank Sampah", "Toko", "Gym", "Emblem"]
 const EMAS := Color("d4ff45")
 const HIJAU := Color("55d6bb")
 const GELAP := Color("101b2a")
 const JUDUL_FONT := preload("res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf")
-const MEDALI := preload("res://aset/gambar/antarmuka/medali.svg")
+const Emblem := preload("res://skrip/pertarungan/emblem.gd")
 const KAUS := preload("res://aset/gambar/antarmuka/kaus.svg")
 const SARUNG := preload("res://aset/gambar/antarmuka/sarung.svg")
 const BIN := [preload("res://aset/gambar/tong_sampah/tong_organik.svg"),preload("res://aset/gambar/tong_sampah/tong_anorganik.svg"),preload("res://aset/gambar/tong_sampah/tong_residu.svg")]
@@ -167,7 +167,8 @@ func buka(idx := 0) -> void:
 	konten.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	konten.add_theme_constant_override("separation",24)
 	badan.add_child(konten)
-	atlet(konten)
+	if tab not in [1,5]:
+		atlet(konten)
 	daftar = ScrollContainer.new()
 	daftar.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	daftar.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -182,6 +183,7 @@ func buka(idx := 0) -> void:
 		1: prestasi()
 		2: bank()
 		3: toko()
+		5: emblem()
 	isi.modulate.a = 0
 	create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(isi,"modulate:a",1.0,0.14)
 
@@ -202,24 +204,46 @@ func prestasi() -> void:
 		"veteran_patrol":[g.total_lifetime_monsters,3],"eco_champion":[g.rekor,5],
 		"gym_member":[g.jab_level+g.hook_level+g.uppercut_level+g.stamina_level-4,1]
 	}
-	var grid := kisi(2)
 	for id in manajer.ACHIEVEMENTS:
 		var a = manajer.ACHIEVEMENTS[id]
 		var punya: bool = g.prestasi.has(id)
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation",12)
-		kartu(grid,Color("19463f") if punya else Color("203247")).add_child(row)
-		ikon(row,MEDALI,Vector2(50,60)).modulate = Color.WHITE if punya else Color("a99b86")
+		row.add_theme_constant_override("separation",18)
+		isi.add_child(row)
+		var n := mini(capaian[id][0],capaian[id][1])
 		var info := VBoxContainer.new()
 		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(info)
-		judul(info,a.title,21,EMAS if punya else Color.WHITE)
-		var desc := teks(info,a.desc,14,PUDAR)
-		desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		desc.custom_minimum_size.x = 226
-		var n := mini(capaian[id][0],capaian[id][1])
-		meter(info,n,capaian[id][1])
-		teks(info,"Diraih" if punya else "%d / %d    •    +%d poin" % [n,capaian[id][1],a.bonus],14,HIJAU)
+		teks(info,a.title,19)
+		teks(info,a.desc,15,PUDAR)
+		var status := teks(row,"Selesai" if punya else "%d / %d" % [n,capaian[id][1]],17,HIJAU if punya else PUDAR)
+		status.size_flags_horizontal = Control.SIZE_SHRINK_END
+		var poin := teks(row,"+%d poin" % a.bonus,16,Color("ffce72"))
+		poin.size_flags_horizontal = Control.SIZE_SHRINK_END
+		poin.custom_minimum_size.x = 110
+		isi.add_child(HSeparator.new())
+
+func emblem() -> void:
+	teks(isi,"Tahan Blok untuk mengisi energi, lalu tekan Jurus saat penuh.",18,PUDAR)
+	for i in Emblem.NAMA.size():
+		var row := HBoxContainer.new()
+		isi.add_child(row)
+		row.add_theme_constant_override("separation",18)
+		ikon(row,Emblem.IKON[i],Vector2(60,60))
+		var info := VBoxContainer.new()
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(info)
+		judul(info, Emblem.JURUS[i],24,Emblem.WARNA[i])
+		teks(info,Emblem.INFO[i],16,PUDAR)
+		var b := tombol(row, "Dipakai" if g.emblem == i else "Pakai",pakai_emblem.bind(i),g.emblem == i)
+		b.disabled = g.emblem == i
+		b.custom_minimum_size.x = 142
+		isi.add_child(HSeparator.new())
+
+func pakai_emblem(i: int) -> void:
+	g.emblem = i
+	g.simpan()
+	buka(5)
 
 func bank() -> void:
 	judul(isi,"Bank sampah    /    %d disetor" % g.setoran)

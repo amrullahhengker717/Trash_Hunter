@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 100 100">
+<path d="M50 2L94 26V74L50 98 6 74V26Z" fill="#132239" stroke="#66e1ff" stroke-width="3"/>
+<path d="M50 8L82 43 69 77 50 92 25 69 17 43Z" fill="#66e1ff" transform="translate(8 8) scale(.84)"/>
+<path d="M50 19L44 43 27 43Z M52 21L72 43H61Z M27 49H43L49 81Z M73 49H61L53 81Z" fill="#132239" transform="translate(8 8) scale(.84)"/>
+</svg>
