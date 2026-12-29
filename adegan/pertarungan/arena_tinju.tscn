@@ -27,7 +27,7 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.9, 0.3, 0.3, 1)
+border_color = Color(0.16, 0.22, 0.31, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
@@ -65,7 +65,7 @@ outline_size = 6
 outline_color = Color(0.05, 0.05, 0.05, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ply_hp_fill"]
-bg_color = Color(0.2, 0.85, 0.35, 1)
+bg_color = Color(0.81, 1, 0.26, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -130,7 +130,7 @@ script = ExtResource("7_stun")
 
 [node name="PemainRear" type="AnimatedSprite2D" parent="AreaPertarungan"]
 position = Vector2(536, 502)
-scale = Vector2(1.24, 1.24)
+scale = Vector2(1.32, 1.32)
 offset = Vector2(0.0, -140.455)
 sprite_frames = ExtResource("3_tinju_pemain")
 animation = &"idle"
@@ -152,13 +152,12 @@ mouse_filter = 2
 
 [node name="PanelMonster" type="PanelContainer" parent="UI"]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -170.0
-offset_top = 20.0
-offset_right = 170.0
-offset_bottom = 75.0
+anchor_left = 1
+anchor_right = 1
+offset_left = -391
+offset_right = -28
+offset_top = 20
+offset_bottom = 76
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel_top")
 
@@ -185,15 +184,12 @@ show_percentage = false
 [node name="TelegraphLabel" type="Label" parent="UI"]
 visible = false
 layout_mode = 1
-anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -245.0
-offset_right = 300.0
-offset_bottom = -205.0
+offset_left = -280
+offset_right = 280
+offset_top = 21
+offset_bottom = 64
 grow_horizontal = 2
 grow_vertical = 2
 text = "! AWAS: PUKULAN KANAN! ELAK KE KIRI!"
@@ -269,15 +265,12 @@ horizontal_alignment = 1
 
 [node name="PanelPemain" type="PanelContainer" parent="UI"]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -160.0
-offset_top = -160.0
-offset_right = 160.0
-offset_bottom = -110.0
+anchor_left = 0
+anchor_right = 0
+offset_left = 28
+offset_right = 391
+offset_top = 20
+offset_bottom = 76
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_panel_top")
@@ -304,15 +297,12 @@ show_percentage = false
 
 [node name="CooldownBar" type="ProgressBar" parent="UI"]
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -140.0
-offset_top = -105.0
-offset_right = 140.0
-offset_bottom = -97.0
+anchor_left = 0
+anchor_right = 0
+offset_left = 29
+offset_right = 390
+offset_top = 81
+offset_bottom = 88
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/background = SubResource("StyleBoxFlat_mon_hp_bg")

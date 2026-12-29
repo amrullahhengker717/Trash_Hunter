@@ -1,42 +1,57 @@
 [gd_scene format=3]
 
+[ext_resource type="FontFile" path="res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf" id="font"]
 [ext_resource type="Script" path="res://skrip/pemilahan/arena_pemilahan.gd" id="1_arena"]
 [ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_organik.svg" id="2_tong_org"]
 [ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_anorganik.svg" id="3_tong_anorg"]
 [ext_resource type="Texture2D" path="res://aset/gambar/tong_sampah/tong_residu.svg" id="4_tong_res"]
 
+[sub_resource type="StyleBoxFlat" id="cta"]
+bg_color = Color(0.83,1,0.27,1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="base"]
+bg_color = Color(0.12,0.19,0.27,1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_left = 9
+corner_radius_bottom_right = 9
+
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.12, 0.15, 0.2, 0.94)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.3, 0.7, 0.5, 1)
-corner_radius_top_left = 16
-corner_radius_top_right = 16
-corner_radius_bottom_right = 16
-corner_radius_bottom_left = 16
-shadow_size = 8
+bg_color = Color(0.06,0.1,0.16,1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_left = 10
+corner_radius_bottom_right = 10
+content_margin_left = 14
+content_margin_right = 14
+content_margin_top = 10
+content_margin_bottom = 10
 
 [sub_resource type="LabelSettings" id="LabelSettings_judul"]
-font_size = 22
-font_color = Color(0.2, 0.9, 0.5, 1)
-outline_size = 4
-outline_color = Color(0.05, 0.08, 0.1, 1)
+font = ExtResource("font")
+font_size = 36
+font_color = Color(0.83,1,0.27,1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_feed"]
-font_size = 15
-outline_size = 3
-outline_color = Color(0.05, 0.08, 0.1, 1)
+font_size = 16
 
 [sub_resource type="LabelSettings" id="LabelSettings_sub"]
-font_size = 13
-font_color = Color(0.85, 0.9, 0.95, 1)
+font_size = 16
 
 [node name="ArenaPemilahan" type="CanvasLayer"]
 process_mode = 3
 layer = 10
 script = ExtResource("1_arena")
+
+[node name="Redup" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.025,0.06,0.1,0.77)
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 anchors_preset = 8
@@ -44,9 +59,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -440.0
+offset_left = -488.0
 offset_top = -270.0
-offset_right = 440.0
+offset_right = 488.0
 offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -80,6 +95,7 @@ size_flags_horizontal = 3
 alignment = 1
 
 [node name="BtnTongOrganik" type="Button" parent="PanelContainer/VBox/AreaTong/VBoxOrganik"]
+theme_override_styles/normal = SubResource("base")
 custom_minimum_size = Vector2(140, 160)
 layout_mode = 2
 icon = ExtResource("2_tong_org")
@@ -99,6 +115,7 @@ size_flags_horizontal = 3
 alignment = 1
 
 [node name="BtnTongAnorganik" type="Button" parent="PanelContainer/VBox/AreaTong/VBoxAnorganik"]
+theme_override_styles/normal = SubResource("base")
 custom_minimum_size = Vector2(140, 160)
 layout_mode = 2
 icon = ExtResource("3_tong_anorg")
@@ -118,6 +135,7 @@ size_flags_horizontal = 3
 alignment = 1
 
 [node name="BtnTongResidu" type="Button" parent="PanelContainer/VBox/AreaTong/VBoxResidu"]
+theme_override_styles/normal = SubResource("base")
 custom_minimum_size = Vector2(140, 160)
 layout_mode = 2
 icon = ExtResource("4_tong_res")
@@ -163,6 +181,10 @@ layout_mode = 2
 alignment = 1
 
 [node name="BtnTutup" type="Button" parent="PanelContainer/VBox/TombolBawah"]
+theme_override_styles/normal = SubResource("cta")
+theme_override_colors/font_color = Color(0.06,0.1,0.16,1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 22
 custom_minimum_size = Vector2(220, 42)
 layout_mode = 2
 text = "KEMBALI KE KOTA"

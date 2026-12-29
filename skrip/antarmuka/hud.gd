@@ -45,14 +45,17 @@ func _ready() -> void:
 	var latar := Panel.new()
 	latar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	latar.show_behind_parent = true
-	latar.add_theme_stylebox_override("panel",pusat.kotak(Color("101f35e8")))
+	latar.add_theme_stylebox_override("panel",pusat.kotak(Color("101b2af0")))
 	add_child(latar)
 	latar.z_index = -1
 	latar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	latar.position = Vector2(10,8)
-	latar.size = Vector2(408,149)
+	latar.size = Vector2(372,149)
 	for b in [btn_interact,btn_attack,btn_up,btn_down,btn_left,btn_right,btn_pilah_cepat]:
-		var gaya := pusat.kotak(Color("102039d9"),12)
+		var gaya := pusat.kotak(Color("101b2af0"),8)
+		if b in [btn_interact,btn_attack,btn_pilah_cepat]:
+			b.add_theme_font_override("font",pusat.JUDUL_FONT)
+			b.add_theme_font_size_override("font_size",23)
 		gaya.content_margin_left = 4
 		gaya.content_margin_right = 4
 		b.add_theme_stylebox_override("normal", gaya)
@@ -63,11 +66,11 @@ func _ready() -> void:
 			pusat.buka(2 if GameManager.siap_setor > 0 else 0)
 	,true)
 	nav.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	btn_pilah_cepat.text = "Pilah"
+	btn_pilah_cepat.text = "Tas"
 	btn_pilah_cepat.custom_minimum_size = Vector2(120,52)
 	btn_pilah_cepat.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	btn_attack.text = "Pukul"
-	btn_interact.text = "Pilah"
+	btn_attack.text = "PUKUL"
+	btn_interact.text = "PILAH"
 	_on_hp_changed(GameManager.player_hp,GameManager.max_hp)
 	_on_score_changed(GameManager.score)
 	add_to_group("hud")
@@ -142,13 +145,13 @@ func set_interact_target(target: Node2D) -> void:
 	current_interact_target = target
 	if current_interact_target and is_instance_valid(current_interact_target):
 		if current_interact_target.is_in_group("monster"):
-			btn_interact.text = "Tantang"
+			btn_interact.text = "TANTANG"
 		elif current_interact_target.is_in_group("gym"):
 			btn_interact.text = "GYM"
 		else:
-			btn_interact.text = "Pilah"
+			btn_interact.text = "PILAH"
 	else:
-		btn_interact.text = "Pilah"
+		btn_interact.text = "PILAH"
 
 func on_btn_interact_pressed() -> void:
 	if kios != -1 and not is_instance_valid(current_interact_target):
@@ -238,7 +241,7 @@ func update_badges() -> void:
 		elif GameManager.siap_setor > 0:
 			mission_label.text = "Menu Kota  /  Bank Sampah   •   Setor %d" % GameManager.siap_setor
 		else:
-			mission_label.text = "Dekati monster, tantang dan ambil sampahnya."
+			mission_label.text = "Tantang monster dan ambil sampahnya."
 
 func _on_milestone_reached(title: String, desc: String, _bonus: int) -> void:
 	update_badges()

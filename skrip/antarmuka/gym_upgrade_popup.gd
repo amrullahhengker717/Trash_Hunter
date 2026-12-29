@@ -40,6 +40,20 @@ class_name GymUpgradePopup
 
 func _ready() -> void:
 	add_to_group("gym_popup")
+	const Gaya = preload("res://skrip/antarmuka/pusat.gd")
+	var ikon_latih := [Gaya.SARUNG,Gaya.SARUNG,Gaya.SARUNG,Gaya.KAUS]
+	var warna := [Color("50dcb9"),Color("ffb447"),Color("ff6359"),Color("629eff")]
+	for i in 4:
+		var baris := $Panel/VBox/HBoxTracks.get_child(i).get_node("VBox")
+		var gambar := TextureRect.new()
+		gambar.texture = ikon_latih[i]
+		gambar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		gambar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		gambar.custom_minimum_size = Vector2(90,88)
+		gambar.modulate = warna[i]
+		gambar.flip_h = i == 1
+		baris.add_child(gambar)
+		baris.move_child(gambar,0)
 	visible = false
 	
 	btn_upgrade_jab.pressed.connect(func(): _latih_kemampuan("jab"))
@@ -56,7 +70,7 @@ func buka_popup() -> void:
 	visible = true
 	perbarui_ui()
 	if feedback_label:
-		feedback_label.text = "Pilih latihan untuk meningkatkan performa bertarungmu!"
+		feedback_label.text = "Kumpulkan poin dari duel dan pemilahan untuk meningkatkan teknikmu."
 		feedback_label.modulate = Color(1, 0.85, 0.3, 1)
 
 func tutup_popup() -> void:
@@ -75,7 +89,7 @@ func perbarui_ui() -> void:
 		return
 		
 	if score_label:
-		score_label.text = "⭐ Poin Superhero Tersedia: %d Poin" % GameManager.score
+		score_label.text = "Saldo latihan    /    %d poin" % GameManager.score
 		
 	# Update Card Jab
 	var jab_lvl = GameManager.jab_level
@@ -113,9 +127,9 @@ func _latih_kemampuan(tipe: String) -> void:
 	var success = GameManager.upgrade_stat(tipe)
 	if success:
 		var nama_tipe = tipe.capitalize()
-		feedback_label.text = "✨ Sukses! %s berhasil ditingkatkan ke Level %d!" % [nama_tipe, GameManager.get_stat_level(tipe)]
+		feedback_label.text = "Sukses! %s berhasil ditingkatkan ke Level %d!" % [nama_tipe, GameManager.get_stat_level(tipe)]
 		feedback_label.modulate = Color(0.2, 0.95, 0.4, 1)
 		perbarui_ui()
 	else:
-		feedback_label.text = "⚠️ Poin tidak mencukupi! Kumpulkan & pilah lebih banyak sampah di kota."
+		feedback_label.text = "Poin tidak mencukupi! Kumpulkan & pilah lebih banyak sampah di kota."
 		feedback_label.modulate = Color(0.95, 0.3, 0.3, 1)
