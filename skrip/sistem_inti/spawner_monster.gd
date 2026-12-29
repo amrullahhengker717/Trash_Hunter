@@ -19,11 +19,11 @@ const TEX_KALENG = preload("res://aset/gambar/monster/monster_kaleng.svg")
 
 # Titik spawn koordinat terverifikasi (jalan & plaza aman)
 var spawn_points: Array[Vector2] = [
-	Vector2(1200, 450),  # Jalan Utama Utara (Barat)
-	Vector2(1950, 420),  # Jalan Utama Utara (Timur)
-	Vector2(1200, 880),  # Simpang Tengah Koridor Pertokoan
-	Vector2(1950, 1200), # Area Selatan Dekat Bank Sampah
-	Vector2(650, 450),   # Koridor Taman Sakura Barat
+	Vector2(1200, 395),  # Jalan Utama Utara (Barat)
+	Vector2(1950, 395),  # Jalan Utama Utara (Timur)
+	Vector2(1200, 815),  # Simpang Tengah Koridor Pertokoan
+	Vector2(1950, 1145), # Area Selatan Dekat Bank Sampah
+	Vector2(650, 395),   # Koridor Taman Sakura Barat
 	Vector2(650, 1150)   # Kawasan Permukiman Barat Daya
 ]
 

@@ -128,18 +128,9 @@ func _process(delta: float) -> void:
 		3: # [3] Collision Bangunan Kota
 			if step_frames >= 10:
 				print("\n[3/21] 🧱 Menguji Collision Blok Bangunan...")
-				var blok_barat = dunia.get_node_or_null("BlokBangunanTengah/BlokBarat") as StaticBody2D
-				if not blok_barat:
-					blok_barat = dunia.get_node_or_null("KawasanNW_Tradisional") as StaticBody2D
-				if not blok_barat:
-					blok_barat = dunia.get_node_or_null("BarikadeBarat_1_1") as StaticBody2D
-				if blok_barat:
-					pemain.global_position = blok_barat.global_position + Vector2(120, 0)
-					pemain.velocity = Vector2(-400, 0)
-					pemain.move_and_slide()
-					print("   - Collision terverifikasi solid di: ", pemain.global_position)
-					test_passed["building_collision"] = true
-				
+				var pintu := Transform2D(0,Vector2(450,1090))
+				test_passed["building_collision"] = pemain.test_move(pintu,Vector2(0,-160))
+
 				phase = 30
 				step_frames = 0
 				

@@ -10,8 +10,6 @@ signal pertarungan_selesai(menang: bool, monster_data: Dictionary)
 @onready var efek_pukul: Sprite2D = $AreaPertarungan/EfekPukul
 
 @onready var monster_node: Node2D = $AreaPertarungan/Monster
-@onready var monster_sprite: Sprite2D = $AreaPertarungan/Monster/Visual
-@onready var monster_rig: Node2D = $AreaPertarungan/Monster.get_node_or_null("MonsterRig")
 @onready var animasi_botol: AnimatedSprite2D = $AreaPertarungan/Monster/AnimasiBotol
 @onready var visual_monster: Node2D = animasi_botol
 @onready var telegraph_label: Label = $UI/TelegraphLabel
@@ -35,7 +33,16 @@ const DURASI_ELAK = 0.35
 const AWAL_ELAK_AKTIF = 0.06
 const AKHIR_ELAK_AKTIF = 0.28
 const JEDA_ELAK_MONSTER = 2.6
-const POSISI_MONSTER = Vector2(576, 290)
+const POSISI_MONSTER = Vector2(612, 290)
+const POSISI_PEMAIN = Vector2(536,502)
+var irama := 0.0
+var pola := 0
+var gaya := "plastik"
+var rentetan := 0
+var pesan: Tween
+var efek_suara := AudioStreamPlayer.new()
+var bayang_lawan := Polygon2D.new()
+var bayang_pemain := Polygon2D.new()
 
 var pukulan_pemain_kanan: bool = true
 var jenis_pukulan_botol: StringName = &"jab"
@@ -98,6 +105,29 @@ var is_player_busy: bool:
 			player_state = PlayerState.IDLE
 
 func _ready() -> void:
+	add_child(efek_suara)
+	efek_suara.stream = bunyi_sarung()
+	for bayang in [bayang_lawan,bayang_pemain]:
+		var titik := PackedVector2Array()
+		for i in 40:
+			titik.append(Vector2.from_angle(TAU*i/40.0)*Vector2(94,16))
+		bayang.polygon = titik
+		bayang.color = Color(0.02,0.05,0.14,0.47)
+		area_pertarungan.add_child(bayang)
+		area_pertarungan.move_child(bayang,0)
+	get_viewport().size_changed.connect(pusat_ring)
+	pusat_ring()
+	for b in [btn_jab,btn_hook,btn_uppercut,btn_block,btn_dodge_left,btn_dodge_right]:
+		var kotak := StyleBoxFlat.new()
+		kotak.bg_color = Color("13203cef")
+		kotak.border_color = Color("ffd462") if b in [btn_jab,btn_hook,btn_uppercut] else Color("68dafa")
+		kotak.border_width_bottom = 5
+		kotak.set_corner_radius_all(16)
+		b.add_theme_stylebox_override("normal",kotak)
+		var tekan := kotak.duplicate() as StyleBoxFlat
+		tekan.bg_color = Color("944436") if kotak.border_color == Color("ffd462") else Color("206688")
+		b.add_theme_stylebox_override("pressed",tekan)
+		b.focus_mode = Control.FOCUS_NONE
 	visible = false
 	if efek_pukul:
 		efek_pukul.visible = false
@@ -146,18 +176,14 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	player_hp = GameManager.player_hp
 	
 	if nama_monster_label:
-		nama_monster_label.text = MonsterSampah.NAMA_MONSTER_BOTOL if MonsterSampah.SEMUA_MONSTER_BOTOL else data.get("name", "Monster Sampah")
+		nama_monster_label.text = data.get("name", "Monster Sampah")
 	if hp_bar_monster:
 		hp_bar_monster.max_value = monster_max_hp
 		hp_bar_monster.value = monster_hp
 		
 	update_player_hp_ui()
 	
-	# Muat tekstur monster & setup rig
-	var tex_path = data.get("texture", "res://aset/gambar/monster/monster_plastik.svg")
-	if ResourceLoader.exists(tex_path) and monster_sprite:
-		monster_sprite.texture = load(tex_path)
-		
+	var tex_path = data.get("texture", "").to_lower()
 	var mon_name = data.get("name", "").to_lower()
 	var mon_type = "plastik"
 	if "apel" in mon_name:
@@ -167,11 +193,11 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	elif "kaleng" in tex_path.to_lower() or "kaleng" in mon_name or "baterai" in mon_name:
 		mon_type = "kaleng"
 		
-	animasi_botol.visible = MonsterSampah.SEMUA_MONSTER_BOTOL or mon_type == "plastik"
+	gaya = mon_type
+	pola = 0
+	rentetan = 0
 	reset_visual_monster()
-	if monster_rig and monster_rig.visible:
-		monster_rig.set_monster_type(mon_type)
-		
+	preload("res://skrip/monster/petinju.gd").ring(animasi_botol,gaya)
 	player_state = PlayerState.IDLE
 	monster_state = MonsterState.IDLE
 	monster_timer = 1.5
@@ -195,7 +221,7 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	jeda_elak_monster = 0.0
 	reset_visual_pemain()
 		
-	tampilkan_feedback("Siap?  Ayo bertarung!", Color.YELLOW)
+	tampilkan_feedback("Mulai!", Color.YELLOW)
 
 func reset_visual_monster() -> void:
 	if area_pertarungan:
@@ -217,38 +243,18 @@ func reset_visual_monster() -> void:
 	monster_node.modulate = Color.WHITE
 	monster_node.visible = true
 	
-	if monster_rig:
-		monster_rig.position = Vector2.ZERO
-		monster_rig.rotation = 0.0
-		monster_rig.scale = Vector2(1.65, 1.65)
-		monster_rig.modulate = Color.WHITE
-		monster_rig.reset_rig()
-		monster_rig.position.y = 49
-		monster_rig.scale = Vector2(1.45,1.45)
-		monster_rig.visible = not animasi_botol.visible
-			
-	if monster_sprite:
-		monster_sprite.position = Vector2.ZERO
-		monster_sprite.rotation = 0.0
-		monster_sprite.scale = Vector2(1.65, 1.65)
-		monster_sprite.modulate = Color.WHITE
-		monster_sprite.visible = not animasi_botol.visible and monster_rig == null
-
 	animasi_botol.modulate = Color.WHITE
 	animasi_botol.play(&"idle")
-	if animasi_botol.visible:
-		visual_monster = animasi_botol
-	elif monster_rig:
-		visual_monster = monster_rig
-	else:
-		visual_monster = monster_sprite
+	animasi_botol.position = Vector2(0,119)
+	bayang_lawan.position = POSISI_MONSTER + Vector2(0,117)
+	bayang_pemain.position = POSISI_PEMAIN
 
 var ayunan: Tween
 
 func reset_visual_pemain() -> void:
 	if ayunan and ayunan.is_valid():
 		ayunan.kill()
-	pemain_tinju.position = Vector2(576,506)
+	pemain_tinju.position = POSISI_PEMAIN
 	if reaksi_pemain and reaksi_pemain.is_valid():
 		reaksi_pemain.kill()
 	pemain_tinju.modulate = Color.WHITE
@@ -270,6 +276,13 @@ func _process(delta: float) -> void:
 	if not is_active or combat_resolved:
 		return
 		
+	irama += delta*8
+	if player_state == PlayerState.IDLE:
+		pemain_tinju.position = POSISI_PEMAIN + Vector2(sin(irama*0.5)*6,cos(irama)*3)
+	if monster_state == MonsterState.IDLE:
+		animasi_botol.position = Vector2(sin(irama*0.45)*8,119+sin(irama)*3)
+	bayang_lawan.position.x = monster_node.position.x
+	bayang_pemain.position.x = pemain_tinju.position.x
 	update_shake(delta)
 		
 	# Update Attack Cooldown
@@ -375,11 +388,11 @@ func eksekusi_pukulan(tipe: String) -> void:
 	pemain_tinju.play(animasi_pukul, kecepatan)
 	var sisi := 1.0 if arah_pukul == "kanan" else -1.0
 	var tenaga := 1.0 if tipe == "jab" else (1.45 if tipe == "hook" else 2.0)
-	var asal := Vector2(576,506)
+	var asal := POSISI_PEMAIN
 	ayunan = create_tween().set_trans(Tween.TRANS_SINE)
 	ayunan.tween_property(pemain_tinju,"position",asal+Vector2(-6*sisi,6)*tenaga,waktu_impact*0.64)
 	ayunan.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	ayunan.tween_property(pemain_tinju,"position",asal+Vector2(9*sisi,-17)*tenaga,waktu_impact*0.36)
+	ayunan.tween_property(pemain_tinju,"position",asal+Vector2(38+9*sisi,-34-10*tenaga),waktu_impact*0.36)
 	ayunan.set_ease(Tween.EASE_OUT)
 	ayunan.tween_property(pemain_tinju,"position",asal,pemulihan*0.86).set_delay(pemulihan*0.14)
 	pukulan_pemain_kanan = not pukulan_pemain_kanan
@@ -387,9 +400,10 @@ func eksekusi_pukulan(tipe: String) -> void:
 	var serangan_berulang = (tipe == pukulan_pemain_sebelumnya)
 	pukulan_pemain_sebelumnya = tipe
 	var duel_saat_ini = nomor_duel
-	if serangan_berulang and tipe != "jab" and jeda_elak_monster <= 0.0:
+	rentetan = rentetan+1 if serangan_berulang else 1
+	if rentetan >= (3 if tipe == "jab" else 2) and jeda_elak_monster <= 0.0:
 		# Monster hanya bereaksi mendekati impact jika masih siap menghindar.
-		var waktu_reaksi = 0.12
+		var waktu_reaksi = minf(waktu_impact*0.8,0.12)
 		await get_tree().create_timer(waktu_impact - waktu_reaksi).timeout
 		if not pukulan_pemain_aktif(duel_saat_ini):
 			return
@@ -402,7 +416,7 @@ func eksekusi_pukulan(tipe: String) -> void:
 		return
 
 	if monster_state == MonsterState.DODGING:
-		tampilkan_feedback("MONSTER MENGELAK!", Color.CYAN)
+		tampilkan_feedback("Dielak! Ganti pukulan", Color.CYAN)
 	else:
 		if monster_state == MonsterState.VULNERABLE:
 			damage = int(damage * 1.5)
@@ -443,33 +457,32 @@ func monster_mengelak(arah_pukul: String) -> void:
 	monster_timer = DURASI_ELAK
 	jeda_elak_monster = JEDA_ELAK_MONSTER
 	var arah_elak = "kiri" if arah_pukul == "kanan" else "kanan"
-	if animasi_botol.visible:
-		animasi_botol.play(StringName("dodge_" + arah_elak))
-	else:
-		var offset_x = -64.0 if arah_elak == "kiri" else 64.0
-		gerak_serangan_monster = create_tween()
-		gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x + offset_x, 0.10)
-		gerak_serangan_monster.tween_interval(0.10)
-		gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x, 0.15)
+	animasi_botol.play(StringName("dodge_" + arah_elak))
+	var offset_x = -38.0 if arah_elak == "kiri" else 38.0
+	gerak_serangan_monster = create_tween()
+	gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x + offset_x, 0.10)
+	gerak_serangan_monster.tween_interval(0.10)
+	gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x, 0.15)
 
 # ==================== DAMAGE & FEEDBACK MONSTER ====================
 func terapkan_damage_ke_monster(amount: int, tipe_pukul: String) -> void:
 	if not is_active or combat_resolved or monster_state == MonsterState.KNOCKED_OUT:
 		return
 		
+	dentum(tipe_pukul)
 	monster_hp = maxi(0, monster_hp - amount)
 	update_monster_hp_ui()
 		
 	# Efek tinju visual di monster
 	if efek_pukul:
-		efek_pukul.global_position = monster_node.global_position + Vector2(randf_range(-30, 30), randf_range(-40, 20))
+		efek_pukul.global_position = monster_node.global_position + Vector2(-18,-48 if tipe_pukul != "jab" else -22)
 		efek_pukul.visible = true
-		efek_pukul.scale = Vector2(1.8, 1.8) if (tipe_pukul != "jab") else Vector2(1.3, 1.3)
+		efek_pukul.scale = Vector2.ONE * (1.05 if tipe_pukul != "jab" else 0.76)
 		var t = create_tween()
 		t.tween_property(efek_pukul, "scale", Vector2(0.8, 0.8), 0.12)
 		t.tween_callback(func(): efek_pukul.visible = false)
 		
-	tampilkan_feedback("-%d (%s)!" % [amount, tipe_pukul.to_upper()], Color.GREEN)
+	tampilkan_feedback("%s   −%d" % [tipe_pukul.to_upper(),amount],Color("ffe293"))
 
 	# Jab tetap memberi damage, tetapi monster menyelesaikan serangan yang sedang disiapkan.
 	var monster_sedang_menyerang = monster_state == MonsterState.TELEGRAPH or monster_state == MonsterState.ATTACKING
@@ -490,20 +503,17 @@ func reaksi_monster_kena_pukul(tipe_pukul: String) -> void:
 	monster_node.rotation = 0.0
 
 	monster_state = MonsterState.HURT
-	if animasi_botol.visible:
-		animasi_botol.play(&"idle")
-	elif monster_rig:
-		monster_rig.play_action("hit")
+	animasi_botol.play(&"idle")
 		
 	var orig_pos = POSISI_MONSTER
 	var tween = create_tween()
-	visual_monster.modulate = Color(2.5, 0.4, 0.4, 1.0)
+	visual_monster.modulate = Color(1.5, 0.84, 0.78, 1.0)
 	
 	if tipe_pukul == "uppercut":
 		# Lift-off vertikal dramatis khas Punch Hero
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(monster_node, "position:y", orig_pos.y - 70.0, 0.12)
-		tween.set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		tween.tween_property(monster_node, "position:y", orig_pos.y - 34.0, 0.12)
+		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(monster_node, "position:y", orig_pos.y, 0.22)
 	elif tipe_pukul == "hook":
 		# Putaran lateral kuat khas Punch Hero
@@ -532,8 +542,6 @@ func update_monster_ai(delta: float) -> void:
 
 	match monster_state:
 		MonsterState.IDLE:
-			if monster_sprite.visible:
-				monster_sprite.position.y = sin(Time.get_ticks_msec() * 0.008) * 6.0
 			if monster_timer <= 0.0:
 				mulai_telegraph_serangan()
 		MonsterState.TELEGRAPH:
@@ -552,30 +560,28 @@ func update_monster_ai(delta: float) -> void:
 		MonsterState.DODGING:
 			if monster_timer <= 0.0:
 				monster_kembali_siap()
+				monster_timer = 0.24
 
 func monster_kembali_siap(jadwalkan_serangan_baru: bool = true) -> void:
 	monster_state = MonsterState.IDLE
 	if jadwalkan_serangan_baru:
-		monster_timer = randf_range(1.2, 1.8)
-	if animasi_botol.visible:
-		animasi_botol.play(&"idle")
-	elif monster_rig:
-		monster_rig.play_action("idle")
+		monster_timer = randf_range(0.85, 1.35)
+	animasi_botol.play(&"idle")
 
 func mulai_telegraph_serangan() -> void:
 	if not is_active or combat_resolved or monster_state != MonsterState.IDLE:
 		return
 
 	monster_state = MonsterState.TELEGRAPH
-	jenis_pukulan_botol = ANCAMAN_MONSTER.keys().pick_random()
+	var jurus := ANCAMAN_MONSTER.keys()
+	var khas := {"plastik": &"jab", "kardus": &"hook", "kaleng": &"uppercut", "apel": &"jab"}
+	jenis_pukulan_botol = khas[gaya] if pola % 3 == 0 else jurus.pick_random()
+	pola += 1
 	monster_timer = ANCAMAN_MONSTER[jenis_pukulan_botol]
 	incoming_attack_dir = "kiri" if randf() < 0.5 else "kanan"
 	aba_aba_elak = false
 
-	if animasi_botol.visible:
-		animasi_botol.play(StringName("telegraph_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir]))
-	elif monster_rig:
-		monster_rig.play_action("telegraph_" + incoming_attack_dir)
+	animasi_botol.play(StringName("telegraph_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir]))
 	tampilkan_telegraph()
 
 func tampilkan_telegraph() -> void:
@@ -587,10 +593,10 @@ func tampilkan_telegraph() -> void:
 			telegraph_label.modulate = Color.YELLOW
 		else:
 			telegraph_label.text = "AWAS: %s %s!" % [jenis_pukulan_botol.to_upper(), incoming_attack_dir.to_upper()]
-			telegraph_label.modulate = Color.ORANGE_RED
+			telegraph_label.modulate = Color("ffde8a")
 	if telegraph_icon:
 		telegraph_icon.visible = true
-		telegraph_icon.position.x = -60 if incoming_attack_dir == "kiri" else 60
+		telegraph_icon.position.x = -123 if incoming_attack_dir == "kiri" else 100
 		telegraph_icon.modulate = telegraph_label.modulate if telegraph_label else Color.WHITE
 	visual_monster.modulate = Color(1.55, 0.7, 0.55) if aba_aba_elak else Color.WHITE
 
@@ -611,14 +617,11 @@ func lepaskan_serangan_monster() -> void:
 	var frames = animasi_botol.sprite_frames
 	var ayun = durasi_frame(frames, animasi, 0, 3)
 	var pemulihan = durasi_frame(frames, animasi, 3, frames.get_frame_count(animasi))
-	if animasi_botol.visible:
-		animasi_botol.play(animasi)
-	elif monster_rig:
-		monster_rig.serang(incoming_attack_dir, jenis_pukulan_botol, ayun, pemulihan)
+	animasi_botol.play(animasi)
 
-	var target_x = POSISI_MONSTER.x + (-60.0 if incoming_attack_dir == "kiri" else 60.0)
+	var target_x = POSISI_PEMAIN.x + (-18.0 if incoming_attack_dir == "kiri" else 22.0)
 	gerak_serangan_monster = create_tween()
-	gerak_serangan_monster.tween_property(monster_node, "position", Vector2(target_x, POSISI_MONSTER.y + 60.0), ayun)
+	gerak_serangan_monster.tween_property(monster_node, "position", Vector2(target_x, POSISI_MONSTER.y + 37.0), ayun)
 	gerak_serangan_monster.tween_property(monster_node, "position", POSISI_MONSTER, pemulihan)
 
 	var duel_saat_ini = nomor_duel
@@ -632,11 +635,10 @@ func lepaskan_serangan_monster() -> void:
 		tampilkan_feedback("TERHINDAR! SERANG BALIK SEKARANG!", Color.CYAN)
 		if efek_stun:
 			efek_stun.mulai_stun()
-		if monster_rig and monster_rig.visible:
-			monster_rig.play_action("vulnerable")
 		return
 
 	if player_state == PlayerState.BLOCKING:
+		dentum("block")
 		player_hp = max(0, player_hp - 2)
 		GameManager.damage_player(2)
 		update_player_hp_ui()
@@ -658,12 +660,13 @@ func pemain_terkena_serangan(amount: int) -> void:
 		
 	player_hp = max(0, player_hp - amount)
 	GameManager.damage_player(amount)
+	dentum(jenis_pukulan_botol)
 	update_player_hp_ui()
 	
 	player_state = PlayerState.HURT
 	tampilkan_reaksi_pemain(false)
 		
-	tampilkan_feedback("💥 KENA PUKUL! -%d HP" % amount, Color.RED)
+	tampilkan_feedback("Kena! -%d HP" % amount, Color.RED)
 	shake_screen(6.0, 0.2)
 	
 	if player_hp <= 0:
@@ -701,8 +704,6 @@ func menangkan_pertarungan() -> void:
 	tampilkan_feedback("🏆 K.O.! MONSTER KALAH!", Color.GOLD)
 	shake_screen(10.0, 0.35)
 	
-	if monster_rig and monster_rig.visible:
-		monster_rig.play_action("knockdown")
 		
 	# Animasi tumbang monster
 	var tween = create_tween()
@@ -771,15 +772,20 @@ func tutup_arena() -> void:
 func tampilkan_feedback(text: String, color: Color) -> void:
 	if not feedback_floating:
 		return
+	if pesan:
+		pesan.kill()
+	feedback_floating.position.x = get_viewport().get_visible_rect().size.x/2.0-82
+	feedback_floating.position.y = 188
 	feedback_floating.text = text
 	feedback_floating.modulate = color
 	feedback_floating.visible = true
 	var tween = create_tween()
-	tween.tween_property(feedback_floating, "position:y", 180.0, 0.8)
+	pesan = tween
+	tween.tween_property(feedback_floating, "position:y", 143.0, 0.38)
 	tween.tween_property(feedback_floating, "modulate:a", 0.0, 0.4)
 	tween.tween_callback(func():
 		feedback_floating.visible = false
-		feedback_floating.position.y = 210.0
+		feedback_floating.position.y = 146.0
 		feedback_floating.modulate.a = 1.0
 	)
 
@@ -819,3 +825,34 @@ func tampilkan_critical_hit(damage: int, tipe_pukul: String) -> void:
 	tween.tween_callback(func():
 		critical_splash.visible = false
 	)
+
+func pusat_ring() -> void:
+	offset = (get_viewport().get_visible_rect().size-Vector2(1152,648))*0.5
+	# Kontrol GUI sudah memakai anchor viewport.
+	$Latar.position = -offset
+	$UI.position = -offset
+
+func dentum(jurus: String) -> void:
+	efek_suara.pitch_scale = {"jab":1.22,"hook":0.96,"uppercut":0.78,"block":0.65}.get(jurus,1.0)
+	efek_suara.volume_db = -12 if jurus == "block" else -5
+	efek_suara.play()
+
+# Pukulan kulit sarung tinju: desis pendek diikuti dentum yang cepat mereda.
+func bunyi_sarung() -> AudioStreamWAV:
+	var wav := AudioStreamWAV.new()
+	wav.format = AudioStreamWAV.FORMAT_16_BITS
+	wav.mix_rate = 22050
+	var data := PackedByteArray()
+	data.resize(8000)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 371
+	var rendah := 0.0
+	for i in 4000:
+		var t := float(i)/wav.mix_rate
+		var desis := rng.randf_range(-1,1)
+		rendah = lerpf(rendah,desis,0.16)
+		var nilai := desis*0.38*exp(-t*160)+rendah*exp(-t*31)
+		nilai += 0.58*sin(TAU*(69*t+1.8*(1-exp(-t*96))))*exp(-t*34)
+		data.encode_s16(i*2,int(30000*clampf(nilai,-1,1)))
+	wav.data = data
+	return wav

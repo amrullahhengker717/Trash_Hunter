@@ -25,9 +25,6 @@ var is_dead: bool = false
 var is_in_combat: bool = false
 var is_player_in_challenge_range: bool = false
 
-# Ubah ke false untuk menampilkan setiap jenis monster sesuai aset aslinya.
-const SEMUA_MONSTER_BOTOL = false
-var rig_kota
 var jenis := "plastik"
 const NAMA_MONSTER_BOTOL = "Monster Botol"
 
@@ -50,17 +47,12 @@ func _ready() -> void:
 	else:
 		monster_name = NAMA_MONSTER_BOTOL
 	visual_sprite.hide()
-	animasi_botol.visible = jenis == "plastik"
-	if animasi_botol.visible:
-		var langkah := preload("res://skrip/karakter/langkah.gd").new()
-		add_child(langkah)
-		langkah.pasang(animasi_botol,true)
-	else:
-		rig_kota = preload("res://adegan/monster/monster_artikulat_rig.tscn").instantiate()
-		add_child(rig_kota)
-		rig_kota.set_monster_type(jenis)
-		rig_kota.scale = Vector2(0.54,0.54)
-		rig_kota.siapkan_jalan()
+	animasi_botol.show()
+	var langkah := preload("res://skrip/karakter/langkah.gd").new()
+	add_child(langkah)
+	langkah.pasang(animasi_botol,true)
+	var tampilan := preload("res://skrip/monster/petinju.gd")
+	tampilan.kota(animasi_botol,langkah,jenis)
 	if hp_bar:
 		hp_bar.max_value = max_hp
 		hp_bar.value = hp
@@ -117,11 +109,7 @@ func handle_patrol(delta: float) -> void:
 		patrol_timer = randf_range(2.0, 4.0)
 
 	velocity = Vector2(patrol_dir * (speed * 0.45), 0.0)
-	if jenis == "plastik":
-		animasi_botol.play(&"jalan_kiri" if patrol_dir < 0.0 else &"jalan_kanan")
-	else:
-		rig_kota.scale.x = patrol_dir * 0.54
-		rig_kota.langkah(get_position_delta().length())
+	animasi_botol.play(&"jalan_kiri" if patrol_dir < 0.0 else &"jalan_kanan")
 
 func perbarui_status_prompt(active: bool) -> void:
 	if is_dead or is_in_combat:
@@ -226,6 +214,7 @@ func die() -> void:
 		hud.set_interact_target(null)
 
 	set_physics_process(false)
+	animasi_botol.play(&"diam")
 
 	# Munculkan jatuhan item sampah
 	call_deferred("spawn_trash_drop")
@@ -235,7 +224,7 @@ func die() -> void:
 	# Animasi hancur / lenyap
 	var tween = create_tween()
 	tween.set_parallel(true)
-	var visual: Node2D = animasi_botol if jenis == "plastik" else rig_kota
+	var visual: Node2D = animasi_botol
 	tween.tween_property(visual, "scale", Vector2.ZERO, 0.35)
 	tween.tween_property(visual, "rotation", 1.5, 0.35)
 	tween.tween_property(self, "modulate:a", 0.0, 0.35)

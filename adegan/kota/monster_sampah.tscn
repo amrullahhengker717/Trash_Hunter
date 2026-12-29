@@ -46,7 +46,7 @@ scale = Vector2(0.9, 0.9)
 texture = ExtResource("2_visual")
 
 [node name="AnimasiBotol" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.17, 0.17)
+scale = Vector2(0.264, 0.264)
 offset = Vector2(0, -253)
 sprite_frames = ExtResource("3_botol")
 animation = &"diam"
@@ -56,7 +56,7 @@ position = Vector2(0, -30)
 shape = SubResource("CapsuleShape2D_body")
 
 [node name="UI" type="Node2D" parent="."]
-position = Vector2(0, -95)
+position = Vector2(0, -150)
 
 [node name="HpBar" type="ProgressBar" parent="UI"]
 offset_left = -32.0

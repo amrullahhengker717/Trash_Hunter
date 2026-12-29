@@ -12,6 +12,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	assert(dunia.get_node("SpawnerMonster").get_active_count() == 4)
 	assert(g.prestasi.is_empty())
+	uji_petinju(dunia.get_node("ArenaTinju"))
 	g.collect_trash({"name":"Sisa Apel","kategori":"organik"})
 	var salah := g.sort_trash(0,"anorganik")
 	assert(not salah and g.siap_setor == 0 and g.trash_inventory.size() == 1)
@@ -48,3 +49,20 @@ func _ready() -> void:
 	assert(g.sarung == "Samudra" and g.baju == "Mint" and g.prestasi.has("bank"))
 	print("Lulus: 4 monster, pilah ulang, bank, koleksi, gym dan dua profil lokal.")
 	get_tree().quit()
+
+func uji_petinju(arena: ArenaTinju) -> void:
+	var sprite := arena.animasi_botol
+	for jenis in ["Kardus","Kaleng","Apel","Botol"]:
+		arena.mulai_pertarungan({"name":"Monster "+jenis})
+		var wajah := sprite.get_node_or_null("Wajah") as Sprite2D
+		if jenis == "Botol":
+			assert(wajah == null and sprite.material == null)
+		else:
+			assert(wajah.frame == ["Kardus","Kaleng","Apel"].find(jenis))
+			for aksi in sprite.sprite_frames.get_animation_names():
+				sprite.play(aksi)
+				for i in sprite.sprite_frames.get_frame_count(aksi):
+					sprite.frame = i
+					assert(absf(wajah.position.x) < 100 and wajah.position.y > -255 and wajah.position.y < -80)
+		arena.tutup_arena()
+	print("Lulus: identitas dan posisi wajah empat petinju.")

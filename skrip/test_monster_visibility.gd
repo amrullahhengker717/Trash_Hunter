@@ -113,7 +113,8 @@ func _process(delta: float) -> void:
 				var mon_node = arena_tinju.get_node_or_null("AreaPertarungan/Monster")
 				
 				var is_vis = mon_visual != null and mon_visual.visible and mon_visual.scale.x > 0.1
-				var visual_type = "botol" if mon_visual is AnimatedSprite2D else mon_visual.get("current_type")
+				var visual_type = arena_tinju.gaya
+				assert(visual_type == "kardus" and mon_visual.get_node("Wajah").frame == 0)
 				results["monster2_arena_visible"] = is_vis
 				results["monster2_arena_scale"] = mon_visual.scale if mon_visual else Vector2.ZERO
 				results["monster2_type"] = str(visual_type)
@@ -154,7 +155,8 @@ func _process(delta: float) -> void:
 				var mon_node = arena_tinju.get_node_or_null("AreaPertarungan/Monster")
 				
 				var is_vis = mon_visual != null and mon_visual.visible and mon_visual.scale.x > 0.1
-				var visual_type = "botol" if mon_visual is AnimatedSprite2D else mon_visual.get("current_type")
+				var visual_type = arena_tinju.gaya
+				assert(visual_type == "kaleng" and mon_visual.get_node("Wajah").frame == 1)
 				results["monster3_arena_visible"] = is_vis
 				results["monster3_arena_scale"] = mon_visual.scale if mon_visual else Vector2.ZERO
 				results["monster3_type"] = str(visual_type)

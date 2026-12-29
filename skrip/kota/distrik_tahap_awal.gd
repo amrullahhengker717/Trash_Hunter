@@ -5,20 +5,31 @@ extends Node2D
 @onready var arena_pemilahan: CanvasLayer = $ArenaPemilahan
 
 const NORMAL_ZOOM: Vector2 = Vector2(0.85, 0.85)
-const OVERVIEW_ZOOM: Vector2 = Vector2(0.38, 0.38)
+const OVERVIEW_ZOOM: Vector2 = Vector2(0.40, 0.40)
 var is_overview_mode: bool = false
 
 var lokasi: Array[Label] = []
 var gerak_peta: Tween
 
 func _ready() -> void:
-	for tujuan in [["TOKO",Vector2(235,880)], ["BANK SAMPAH",Vector2(625,880)], ["GYM",Vector2(1460,850)], ["PILAH",Vector2(1200,1280)]]:
+	var bingkai := Polygon2D.new()
+	bingkai.polygon = PackedVector2Array([Vector2(-3000,-3000),Vector2(6000,-3000),Vector2(6000,5000),Vector2(-3000,5000)])
+	bingkai.color = Color("102336")
+	bingkai.z_index = -6
+	add_child(bingkai)
+	for tujuan in [["TOKO",Vector2(450,844)], ["BANK SAMPAH",Vector2(940,844)], ["GYM",Vector2(1570,650)], ["PILAH",Vector2(1200,1190)]]:
 		var label := Label.new()
 		label.text = tujuan[0]
 		label.z_index = 8
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.position = tujuan[1] - Vector2(125,0)
 		label.size.x = 250
+		var gaya := StyleBoxFlat.new()
+		gaya.bg_color = Color("15243be6")
+		gaya.set_corner_radius_all(14)
+		gaya.content_margin_top = 4
+		gaya.content_margin_bottom = 4
+		label.add_theme_stylebox_override("normal",gaya)
 		label.add_theme_font_size_override("font_size",23)
 		label.add_theme_color_override("font_color",Color("ffdb72"))
 		label.add_theme_color_override("font_outline_color",Color("112439"))
