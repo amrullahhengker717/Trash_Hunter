@@ -26,12 +26,13 @@ signal pertarungan_selesai(menang: bool, monster_data: Dictionary)
 @onready var critical_splash: Control = $UI.get_node_or_null("CriticalSplash") as Control
 @onready var area_pertarungan: Node2D = $AreaPertarungan
 
-const ANCAMAN_MONSTER = {&"jab": 0.44, &"hook": 0.65, &"uppercut": 0.88}
+const ANCAMAN_MONSTER = {&"jab": 0.44, &"hook": 0.87, &"uppercut": 1.24}
 const PENGALI_DAMAGE_MONSTER = {&"jab": 0.65, &"hook": 1.0, &"uppercut": 1.4}
-const WAKTU_ABA_ABA_ELAK = 0.15
-const DURASI_ELAK = 0.35
+const JARAK_ABA_KE_KONTAK := 0.39
+var sisa_aba_elak := 0.0
+const DURASI_ELAK = 0.51
 const AWAL_ELAK_AKTIF = 0.06
-const AKHIR_ELAK_AKTIF = 0.28
+const AKHIR_ELAK_AKTIF = 0.45
 const JEDA_ELAK_MONSTER = 2.6
 const POSISI_MONSTER = Vector2(612, 290)
 const POSISI_PEMAIN = Vector2(502,466)
@@ -154,6 +155,7 @@ func _ready() -> void:
 		
 	setup_touch_buttons()
 	GameManager.gaya(pemain_tinju)
+	(pemain_tinju.material as ShaderMaterial).set_shader_parameter("ring_hd", true)
 
 func setup_touch_buttons() -> void:
 	btn_jab.pressed.connect(func(): eksekusi_pukulan("jab"))
@@ -213,6 +215,7 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	monster_timer = 1.5
 	attack_cooldown = 0.0
 	current_dodge_dir = ""
+	aba_aba_elak = false
 	dodge_timer = 0.0
 	
 	if telegraph_label:
@@ -395,9 +398,10 @@ func eksekusi_pukulan(tipe: String) -> void:
 		_:
 			return
 
-	# Tiga pose awal dengan dua frame sela per pose berakhir saat frame impact mulai.
-	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, 9) / kecepatan
-	var pemulihan = durasi_frame(frames, animasi_pukul, 9, frames.get_frame_count(animasi_pukul)) / kecepatan
+	# Durasi berasal dari urutan pose. Akselerasi gym tetap berlaku untuk jab.
+	var kontak := indeks_kontak(frames, animasi_pukul)
+	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, kontak) / kecepatan
+	var pemulihan = durasi_frame(frames, animasi_pukul, kontak, frames.get_frame_count(animasi_pukul)) / kecepatan
 	durasi_cooldown = waktu_impact + pemulihan + jeda_tambahan
 	attack_cooldown = durasi_cooldown
 	player_state = PlayerState.ATTACKING
@@ -418,7 +422,7 @@ func eksekusi_pukulan(tipe: String) -> void:
 		tarik.y = 22
 		sasaran = Vector2(92-18*sisi,-48)
 		putar = -sisi*0.09
-	var siap: float = waktu_impact*0.57
+	var siap: float = waktu_impact - minf(waktu_impact*0.50, 0.17)
 	var lepas: float = waktu_impact-siap
 	ayunan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	ayunan.tween_property(pemain_tinju,"position",asal+tarik,siap)
@@ -465,6 +469,13 @@ func eksekusi_pukulan(tipe: String) -> void:
 		player_state = PlayerState.IDLE
 		reset_visual_pemain()
 
+func indeks_kontak(frames: SpriteFrames, aksi: StringName) -> int:
+	for i in frames.get_frame_count(aksi):
+		if frames.get_frame_texture(aksi, i).has_meta(&"kontak"):
+			return i
+	assert(false, "Penanda kontak hilang pada " + str(aksi))
+	return frames.get_frame_count(aksi) - 1
+
 func durasi_frame(frames: SpriteFrames, animasi: StringName, awal: int, akhir: int) -> float:
 	var durasi = 0.0
 	for index in range(awal, akhir):
@@ -494,7 +505,7 @@ func monster_mengelak(arah_pukul: String) -> void:
 	var offset_x = -38.0 if arah_elak == "kiri" else 38.0
 	gerak_serangan_monster = create_tween()
 	gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x + offset_x, 0.10)
-	gerak_serangan_monster.tween_interval(0.10)
+	gerak_serangan_monster.tween_interval(DURASI_ELAK - 0.25)
 	gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x, 0.15)
 
 # ==================== DAMAGE & FEEDBACK MONSTER ====================
@@ -581,12 +592,13 @@ func update_monster_ai(delta: float) -> void:
 			if monster_timer <= 0.0:
 				mulai_telegraph_serangan()
 		MonsterState.TELEGRAPH:
-			if not aba_aba_elak and monster_timer <= WAKTU_ABA_ABA_ELAK:
+			if not aba_aba_elak and monster_timer <= sisa_aba_elak:
 				aba_aba_elak = true
 				tampilkan_telegraph()
 			var siaga := 1.0-clampf(monster_timer/float(ANCAMAN_MONSTER[jenis_pukulan_botol]),0,1)
 			var arah := -1.0 if incoming_attack_dir == "kiri" else 1.0
-			animasi_botol.position = Vector2(0,119)+Vector2(arah*12,sin(siaga*PI)*9)*smoothstep(0.0,0.8,siaga)
+			var tekuk := 15.0 if jenis_pukulan_botol == &"uppercut" else 5.0
+			animasi_botol.position = Vector2(0,119) + Vector2(arah*12,tekuk)*smoothstep(0.0,1.0,siaga)
 			if monster_timer <= 0.0:
 				lepaskan_serangan_monster()
 		MonsterState.VULNERABLE:
@@ -619,6 +631,10 @@ func mulai_telegraph_serangan() -> void:
 	monster_timer = ANCAMAN_MONSTER[jenis_pukulan_botol]
 	incoming_attack_dir = "kiri" if randf() < 0.5 else "kanan"
 	aba_aba_elak = false
+	# Hitung mundur dari frame kontak agar elak saat aba-aba selalu sah.
+	var pukul := StringName("punch_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir])
+	var frames := animasi_botol.sprite_frames
+	sisa_aba_elak = JARAK_ABA_KE_KONTAK - durasi_frame(frames, pukul, 0, indeks_kontak(frames, pukul))
 
 	animasi_botol.play(StringName("telegraph_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir]))
 	tampilkan_telegraph()
@@ -640,6 +656,7 @@ func tampilkan_telegraph() -> void:
 	visual_monster.modulate = Color(1.55, 0.7, 0.55) if aba_aba_elak else Color.WHITE
 
 func sembunyikan_telegraph() -> void:
+	aba_aba_elak = false
 	if telegraph_label:
 		telegraph_label.visible = false
 	if telegraph_icon:
@@ -654,13 +671,15 @@ func lepaskan_serangan_monster() -> void:
 	sembunyikan_telegraph()
 	var animasi = StringName("punch_%s_%s" % [jenis_pukulan_botol, incoming_attack_dir])
 	var frames = animasi_botol.sprite_frames
-	var ayun = durasi_frame(frames, animasi, 0, 3)
-	var pemulihan = durasi_frame(frames, animasi, 3, frames.get_frame_count(animasi))
+	var kontak := indeks_kontak(frames, animasi)
+	var ayun = durasi_frame(frames, animasi, 0, kontak)
+	var pemulihan = durasi_frame(frames, animasi, kontak, frames.get_frame_count(animasi))
 	animasi_botol.play(animasi)
 
 	var target_x = POSISI_PEMAIN.x + (49.0 if incoming_attack_dir == "kiri" else 18.0)
 	gerak_serangan_monster = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	gerak_serangan_monster.tween_property(monster_node, "position", Vector2(target_x, POSISI_MONSTER.y + 26.0), ayun)
+	gerak_serangan_monster.parallel().tween_property(animasi_botol, "position", Vector2(0,119), ayun)
 	gerak_serangan_monster.tween_property(monster_node, "position", POSISI_MONSTER, pemulihan)
 
 	var duel_saat_ini = nomor_duel
@@ -784,6 +803,7 @@ func tutup_arena() -> void:
 	player_state = PlayerState.IDLE
 	monster_state = MonsterState.IDLE
 	current_dodge_dir = ""
+	aba_aba_elak = false
 	dodge_timer = 0.0
 	attack_cooldown = 0.0
 	monster_timer = 999.0

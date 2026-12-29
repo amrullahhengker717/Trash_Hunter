@@ -1,955 +1,1742 @@
 [gd_resource type="SpriteFrames" format=3]
 
-[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/lembar_tinju.png" id="1_atlas"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/ring_hd_0.webp" id="hd_0"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/ring_hd_1.webp" id="hd_1"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/ring_hd_2.webp" id="hd_2"]
+[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/ring_hd_3.webp" id="hd_3"]
 
-[ext_resource type="Texture2D" path="res://aset/gambar/monster/plastik/sela.png" id="2_atlas"]
+[sub_resource type="AtlasTexture" id="Pose_35"]
+atlas = ExtResource("hd_0")
+region = Rect2(2, 2, 420, 805)
+margin = Rect2(154, 0, 333, 2)
+filter_clip = true
+metadata/kontak = true
+metadata/kepala = Vector2(-68.217, -505.116)
+
+[sub_resource type="AtlasTexture" id="Pose_31"]
+atlas = ExtResource("hd_0")
+region = Rect2(426, 2, 389, 803)
+margin = Rect2(154, 2, 364, 4)
+filter_clip = true
+metadata/kontak = true
+metadata/kepala = Vector2(34.080, -505.116)
+
+[sub_resource type="AtlasTexture" id="Sela_34_35_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(819, 2, 421, 791)
+margin = Rect2(158, 16, 332, 16)
+filter_clip = true
+metadata/kepala = Vector2(-45.089, -500.446)
+
+[sub_resource type="AtlasTexture" id="Sela_30_31_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(1244, 2, 392, 785)
+margin = Rect2(149, 20, 361, 22)
+filter_clip = true
+metadata/kepala = Vector2(33.858, -500.446)
+
+[sub_resource type="AtlasTexture" id="Sela_35_36_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(1640, 2, 401, 785)
+margin = Rect2(167, 21, 352, 22)
+filter_clip = true
+metadata/kepala = Vector2(-55.585, -508.852)
+
+[sub_resource type="AtlasTexture" id="Sela_31_32_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(2045, 2, 373, 777)
+margin = Rect2(159, 29, 380, 30)
+filter_clip = true
+metadata/kepala = Vector2(28.031, -508.852)
+
+[sub_resource type="AtlasTexture" id="Sela_34_35_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(2422, 2, 420, 777)
+margin = Rect2(163, 30, 333, 30)
+filter_clip = true
+metadata/kepala = Vector2(-21.961, -495.776)
+
+[sub_resource type="AtlasTexture" id="Sela_30_31_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(2846, 2, 397, 776)
+margin = Rect2(141, 29, 356, 31)
+filter_clip = true
+metadata/kepala = Vector2(33.635, -495.776)
+
+[sub_resource type="AtlasTexture" id="Sela_35_36_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(3247, 2, 383, 763)
+margin = Rect2(179, 43, 370, 44)
+filter_clip = true
+metadata/kepala = Vector2(-42.954, -512.588)
+
+[sub_resource type="AtlasTexture" id="Sela_31_32_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(3634, 2, 357, 749)
+margin = Rect2(163, 57, 396, 58)
+filter_clip = true
+metadata/kepala = Vector2(21.982, -512.588)
+
+[sub_resource type="AtlasTexture" id="Sela_35_36_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(2, 811, 325, 718)
+margin = Rect2(189, 88, 428, 89)
+filter_clip = true
+metadata/kepala = Vector2(-30.322, -516.324)
+
+[sub_resource type="AtlasTexture" id="Sela_34_35_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(331, 811, 423, 712)
+margin = Rect2(163, 93, 330, 95)
+filter_clip = true
+metadata/kepala = Vector2(1.167, -491.106)
+
+[sub_resource type="AtlasTexture" id="Sela_30_31_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(758, 811, 420, 704)
+margin = Rect2(116, 100, 333, 103)
+filter_clip = true
+metadata/kepala = Vector2(33.413, -491.106)
+
+[sub_resource type="AtlasTexture" id="Sela_35_36_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(1182, 811, 320, 698)
+margin = Rect2(197, 108, 433, 109)
+filter_clip = true
+metadata/kepala = Vector2(-17.691, -520.060)
+
+[sub_resource type="AtlasTexture" id="Sela_31_32_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(1506, 811, 322, 693)
+margin = Rect2(188, 113, 431, 114)
+filter_clip = true
+metadata/kepala = Vector2(15.933, -516.324)
+
+[sub_resource type="AtlasTexture" id="Pose_30"]
+atlas = ExtResource("hd_0")
+region = Rect2(1832, 811, 425, 683)
+margin = Rect2(111, 120, 328, 124)
+filter_clip = true
+metadata/kepala = Vector2(33.190, -486.436)
+
+[sub_resource type="AtlasTexture" id="Sela_31_32_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(2261, 811, 318, 683)
+margin = Rect2(184, 123, 435, 124)
+filter_clip = true
+metadata/kepala = Vector2(9.885, -520.060)
+
+[sub_resource type="AtlasTexture" id="Pose_34"]
+atlas = ExtResource("hd_0")
+region = Rect2(2583, 811, 426, 683)
+margin = Rect2(163, 122, 327, 124)
+filter_clip = true
+metadata/kepala = Vector2(24.295, -486.436)
+
+[sub_resource type="AtlasTexture" id="Sela_29_30_5"]
+atlas = ExtResource("hd_0")
+region = Rect2(3013, 811, 430, 679)
+margin = Rect2(108, 125, 323, 128)
+filter_clip = true
+metadata/kepala = Vector2(28.891, -476.058)
+
+[sub_resource type="AtlasTexture" id="Pose_32"]
+atlas = ExtResource("hd_0")
+region = Rect2(3447, 811, 314, 675)
+margin = Rect2(180, 131, 439, 132)
+filter_clip = true
+metadata/kepala = Vector2(3.836, -523.797)
+
+[sub_resource type="AtlasTexture" id="Sela_32_0_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(2, 1533, 314, 675)
+margin = Rect2(180, 131, 439, 132)
+filter_clip = true
+metadata/kepala = Vector2(5.318, -524.834)
+
+[sub_resource type="AtlasTexture" id="Sela_32_0_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(3765, 811, 313, 675)
+margin = Rect2(180, 131, 440, 132)
+filter_clip = true
+metadata/kepala = Vector2(6.801, -525.872)
+
+[sub_resource type="AtlasTexture" id="Sela_33_34_5"]
+atlas = ExtResource("hd_0")
+region = Rect2(320, 1533, 428, 675)
+margin = Rect2(161, 131, 325, 132)
+filter_clip = true
+metadata/kepala = Vector2(26.222, -475.020)
+
+[sub_resource type="AtlasTexture" id="Pose_36"]
+atlas = ExtResource("hd_0")
+region = Rect2(752, 1533, 315, 675)
+margin = Rect2(205, 131, 438, 132)
+filter_clip = true
+metadata/kepala = Vector2(-5.060, -523.797)
+
+[sub_resource type="AtlasTexture" id="Sela_36_0_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(1071, 1533, 316, 675)
+margin = Rect2(205, 131, 437, 132)
+filter_clip = true
+metadata/kepala = Vector2(-2.094, -524.834)
+
+[sub_resource type="AtlasTexture" id="Sela_36_0_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(1391, 1533, 315, 675)
+margin = Rect2(206, 131, 438, 132)
+filter_clip = true
+metadata/kepala = Vector2(0.871, -525.872)
+
+[sub_resource type="AtlasTexture" id="Sela_16_0_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(1710, 1533, 324, 673)
+margin = Rect2(187, 133, 429, 134)
+filter_clip = true
+metadata/kepala = Vector2(17.535, -526.287)
+
+[sub_resource type="AtlasTexture" id="Sela_20_0_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(2038, 1533, 319, 673)
+margin = Rect2(184, 133, 434, 134)
+filter_clip = true
+metadata/kepala = Vector2(26.964, -525.042)
+
+[sub_resource type="AtlasTexture" id="Sela_20_0_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(2361, 1533, 318, 673)
+margin = Rect2(186, 133, 435, 134)
+filter_clip = true
+metadata/kepala = Vector2(23.406, -526.287)
+
+[sub_resource type="AtlasTexture" id="Sela_29_30_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(2683, 1533, 434, 673)
+margin = Rect2(106, 131, 319, 134)
+filter_clip = true
+metadata/kepala = Vector2(24.592, -465.680)
+
+[sub_resource type="AtlasTexture" id="Sela_36_0_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(3121, 1533, 279, 673)
+margin = Rect2(207, 132, 474, 134)
+filter_clip = true
+metadata/kepala = Vector2(3.836, -526.910)
+
+[sub_resource type="AtlasTexture" id="Pose_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(3404, 1533, 371, 672)
+margin = Rect2(163, 134, 382, 135)
+filter_clip = true
+metadata/kepala = Vector2(10.063, -530.023)
+
+[sub_resource type="AtlasTexture" id="Pose_20"]
+atlas = ExtResource("hd_0")
+region = Rect2(2, 2212, 326, 672)
+margin = Rect2(178, 134, 427, 135)
+filter_clip = true
+metadata/kepala = Vector2(30.522, -523.797)
+
+[sub_resource type="AtlasTexture" id="Sela_32_0_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(3779, 1533, 279, 672)
+margin = Rect2(210, 132, 474, 135)
+filter_clip = true
+metadata/kepala = Vector2(8.283, -526.910)
+
+[sub_resource type="AtlasTexture" id="Sela_32_0_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(332, 2212, 278, 672)
+margin = Rect2(210, 132, 475, 135)
+filter_clip = true
+metadata/kepala = Vector2(9.766, -527.948)
+
+[sub_resource type="AtlasTexture" id="Sela_36_0_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(614, 2212, 278, 672)
+margin = Rect2(208, 133, 475, 135)
+filter_clip = true
+metadata/kepala = Vector2(6.801, -527.948)
+
+[sub_resource type="AtlasTexture" id="Sela_36_0_5"]
+atlas = ExtResource("hd_0")
+region = Rect2(896, 2212, 277, 672)
+margin = Rect2(209, 133, 476, 135)
+filter_clip = true
+metadata/kepala = Vector2(9.766, -528.985)
+
+[sub_resource type="AtlasTexture" id="Sela_4_0_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(1177, 2212, 322, 671)
+margin = Rect2(186, 134, 431, 136)
+filter_clip = true
+metadata/kepala = Vector2(11.397, -530.023)
+
+[sub_resource type="AtlasTexture" id="Pose_16"]
+atlas = ExtResource("hd_0")
+region = Rect2(1503, 2212, 330, 671)
+margin = Rect2(185, 134, 423, 136)
+filter_clip = true
+metadata/kepala = Vector2(20.737, -523.797)
+
+[sub_resource type="AtlasTexture" id="Sela_16_0_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(1837, 2212, 325, 671)
+margin = Rect2(186, 134, 428, 136)
+filter_clip = true
+metadata/kepala = Vector2(19.136, -525.042)
+
+[sub_resource type="AtlasTexture" id="Sela_16_0_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(2166, 2212, 295, 671)
+margin = Rect2(201, 133, 458, 136)
+filter_clip = true
+metadata/kepala = Vector2(15.933, -527.533)
+
+[sub_resource type="AtlasTexture" id="Sela_32_0_5"]
+atlas = ExtResource("hd_0")
+region = Rect2(2465, 2212, 277, 671)
+margin = Rect2(210, 133, 476, 136)
+filter_clip = true
+metadata/kepala = Vector2(11.249, -528.985)
+
+[sub_resource type="AtlasTexture" id="Pose_0"]
+atlas = ExtResource("hd_0")
+region = Rect2(2746, 2212, 276, 670)
+margin = Rect2(210, 134, 477, 137)
+filter_clip = true
+metadata/kepala = Vector2(12.731, -530.023)
+
+[sub_resource type="AtlasTexture" id="Sela_16_0_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(3026, 2212, 286, 670)
+margin = Rect2(205, 134, 467, 137)
+filter_clip = true
+metadata/kepala = Vector2(14.332, -528.778)
+
+[sub_resource type="AtlasTexture" id="Sela_20_0_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(3316, 2212, 295, 670)
+margin = Rect2(197, 134, 458, 137)
+filter_clip = true
+metadata/kepala = Vector2(19.847, -527.533)
+
+[sub_resource type="AtlasTexture" id="Sela_20_0_4"]
+atlas = ExtResource("hd_0")
+region = Rect2(3615, 2212, 286, 670)
+margin = Rect2(203, 134, 467, 137)
+filter_clip = true
+metadata/kepala = Vector2(16.289, -528.778)
+
+[sub_resource type="AtlasTexture" id="Sela_0_33_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(2, 2888, 278, 670)
+margin = Rect2(209, 135, 475, 137)
+filter_clip = true
+metadata/kepala = Vector2(13.121, -527.720)
+
+[sub_resource type="AtlasTexture" id="Sela_8_0_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(284, 2888, 325, 669)
+margin = Rect2(186, 135, 428, 138)
+filter_clip = true
+metadata/kepala = Vector2(5.022, -530.023)
+
+[sub_resource type="AtlasTexture" id="Sela_0_13_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(613, 2888, 279, 669)
+margin = Rect2(209, 135, 474, 138)
+filter_clip = true
+metadata/kepala = Vector2(13.128, -528.603)
+
+[sub_resource type="AtlasTexture" id="Sela_0_17_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(896, 2888, 279, 669)
+margin = Rect2(207, 135, 474, 138)
+filter_clip = true
+metadata/kepala = Vector2(13.250, -529.243)
+
+[sub_resource type="AtlasTexture" id="Sela_0_21_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(1179, 2888, 287, 669)
+margin = Rect2(204, 136, 466, 138)
+filter_clip = true
+metadata/kepala = Vector2(11.436, -527.433)
+
+[sub_resource type="AtlasTexture" id="Sela_24_0_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(1470, 2888, 291, 669)
+margin = Rect2(203, 135, 462, 138)
+filter_clip = true
+metadata/kepala = Vector2(18.068, -528.467)
+
+[sub_resource type="AtlasTexture" id="Sela_0_29_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(1765, 2888, 278, 669)
+margin = Rect2(209, 135, 475, 138)
+filter_clip = true
+metadata/kepala = Vector2(12.641, -527.825)
+
+[sub_resource type="AtlasTexture" id="Sela_0_25_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(2047, 2888, 284, 668)
+margin = Rect2(204, 136, 469, 139)
+filter_clip = true
+metadata/kepala = Vector2(13.749, -526.785)
+
+[sub_resource type="AtlasTexture" id="Sela_28_0_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(2335, 2888, 292, 668)
+margin = Rect2(199, 136, 461, 139)
+filter_clip = true
+metadata/kepala = Vector2(15.845, -528.467)
+
+[sub_resource type="AtlasTexture" id="Sela_0_13_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(2631, 2888, 284, 667)
+margin = Rect2(209, 138, 469, 140)
+filter_clip = true
+metadata/kepala = Vector2(14.191, -524.835)
+
+[sub_resource type="AtlasTexture" id="Sela_24_0_2"]
+atlas = ExtResource("hd_0")
+region = Rect2(2919, 2888, 306, 667)
+margin = Rect2(196, 136, 447, 140)
+filter_clip = true
+metadata/kepala = Vector2(23.406, -526.910)
+
+[sub_resource type="AtlasTexture" id="Sela_29_30_3"]
+atlas = ExtResource("hd_0")
+region = Rect2(3229, 2888, 438, 667)
+margin = Rect2(103, 137, 315, 140)
+filter_clip = true
+metadata/kepala = Vector2(20.292, -455.302)
+
+[sub_resource type="AtlasTexture" id="Sela_0_5_1"]
+atlas = ExtResource("hd_0")
+region = Rect2(3671, 2888, 330, 666)
+margin = Rect2(185, 138, 423, 141)
+filter_clip = true
+metadata/kepala = Vector2(8.728, -530.023)
+
+[sub_resource type="AtlasTexture" id="Sela_0_17_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(2, 2, 284, 666)
+margin = Rect2(202, 138, 469, 141)
+filter_clip = true
+metadata/kepala = Vector2(14.640, -527.187)
+
+[sub_resource type="AtlasTexture" id="Sela_24_0_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(290, 2, 346, 666)
+margin = Rect2(170, 138, 407, 141)
+filter_clip = true
+metadata/kepala = Vector2(28.743, -525.353)
+
+[sub_resource type="AtlasTexture" id="Sela_28_0_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(640, 2, 307, 666)
+margin = Rect2(189, 138, 446, 141)
+filter_clip = true
+metadata/kepala = Vector2(18.958, -526.910)
 
-[sub_resource type="AtlasTexture" id="Frame_0"]
-atlas = ExtResource("1_atlas")
-region = Rect2(2, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(951, 2, 284, 666)
+margin = Rect2(206, 138, 469, 141)
 filter_clip = true
+metadata/kepala = Vector2(12.391, -521.731)
 
-[sub_resource type="AtlasTexture" id="Frame_1"]
-atlas = ExtResource("1_atlas")
-region = Rect2(257, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(1239, 2, 283, 666)
+margin = Rect2(206, 139, 470, 141)
 filter_clip = true
+metadata/kepala = Vector2(14.205, -521.335)
 
-[sub_resource type="AtlasTexture" id="Frame_2"]
-atlas = ExtResource("1_atlas")
-region = Rect2(512, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_1_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(1526, 2, 298, 665)
+margin = Rect2(199, 140, 455, 142)
 filter_clip = true
+metadata/kepala = Vector2(10.063, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_3"]
-atlas = ExtResource("1_atlas")
-region = Rect2(767, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_8"]
+atlas = ExtResource("hd_1")
+region = Rect2(1828, 2, 347, 665)
+margin = Rect2(174, 137, 406, 142)
 filter_clip = true
+metadata/kepala = Vector2(1.167, -530.023)
 
-[sub_resource type="AtlasTexture" id="Frame_4"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1022, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_9_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(2179, 2, 290, 665)
+margin = Rect2(205, 139, 463, 142)
 filter_clip = true
+metadata/kepala = Vector2(16.734, -530.023)
 
-[sub_resource type="AtlasTexture" id="Frame_5"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1277, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_33_34_4"]
+atlas = ExtResource("hd_1")
+region = Rect2(2473, 2, 428, 665)
+margin = Rect2(160, 141, 325, 142)
 filter_clip = true
+metadata/kepala = Vector2(28.150, -463.605)
 
-[sub_resource type="AtlasTexture" id="Frame_6"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1532, 2, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_8_0_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(2905, 2, 299, 664)
+margin = Rect2(198, 135, 454, 143)
 filter_clip = true
+metadata/kepala = Vector2(8.877, -530.023)
 
-[sub_resource type="AtlasTexture" id="Frame_7"]
-atlas = ExtResource("1_atlas")
-region = Rect2(2, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_15_16_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(3208, 2, 374, 664)
+margin = Rect2(171, 137, 379, 143)
 filter_clip = true
+metadata/kepala = Vector2(14.288, -522.240)
 
-[sub_resource type="AtlasTexture" id="Frame_8"]
-atlas = ExtResource("1_atlas")
-region = Rect2(257, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_19_20_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(3586, 2, 331, 664)
+margin = Rect2(172, 137, 422, 143)
 filter_clip = true
+metadata/kepala = Vector2(30.299, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_9"]
-atlas = ExtResource("1_atlas")
-region = Rect2(512, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_28_0_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(2, 672, 344, 664)
+margin = Rect2(178, 141, 409, 143)
 filter_clip = true
+metadata/kepala = Vector2(22.071, -525.353)
 
-[sub_resource type="AtlasTexture" id="Frame_10"]
-atlas = ExtResource("1_atlas")
-region = Rect2(767, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_19_20_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(350, 672, 538, 663)
+margin = Rect2(16, 144, 215, 144)
 filter_clip = true
+metadata/kepala = Vector2(29.855, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_11"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1022, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_21_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(892, 672, 311, 663)
+margin = Rect2(191, 142, 442, 144)
 filter_clip = true
+metadata/kepala = Vector2(8.348, -521.256)
 
-[sub_resource type="AtlasTexture" id="Frame_12"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1277, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_24"]
+atlas = ExtResource("hd_1")
+region = Rect2(1207, 672, 355, 663)
+margin = Rect2(166, 140, 398, 144)
 filter_clip = true
+metadata/kepala = Vector2(34.080, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_13"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1532, 275, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_13_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(1566, 672, 291, 662)
+margin = Rect2(208, 143, 462, 145)
 filter_clip = true
+metadata/kepala = Vector2(15.729, -519.599)
 
-[sub_resource type="AtlasTexture" id="Frame_14"]
-atlas = ExtResource("1_atlas")
-region = Rect2(2, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_15_16_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(1861, 672, 546, 662)
+margin = Rect2(133, 145, 207, 145)
 filter_clip = true
+metadata/kepala = Vector2(1.390, -519.126)
 
-[sub_resource type="AtlasTexture" id="Frame_15"]
-atlas = ExtResource("1_atlas")
-region = Rect2(257, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_19_20_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(2411, 672, 336, 662)
+margin = Rect2(166, 140, 417, 145)
 filter_clip = true
+metadata/kepala = Vector2(30.077, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_16"]
-atlas = ExtResource("1_atlas")
-region = Rect2(512, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_15_16_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(2751, 672, 419, 661)
+margin = Rect2(155, 141, 334, 146)
 filter_clip = true
+metadata/kepala = Vector2(7.839, -520.683)
 
-[sub_resource type="AtlasTexture" id="Frame_17"]
-atlas = ExtResource("1_atlas")
-region = Rect2(767, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_17_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(3174, 672, 291, 661)
+margin = Rect2(194, 143, 462, 146)
 filter_clip = true
+metadata/kepala = Vector2(16.652, -524.420)
 
-[sub_resource type="AtlasTexture" id="Frame_18"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1022, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_25_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(3469, 672, 301, 661)
+margin = Rect2(192, 142, 452, 146)
 filter_clip = true
+metadata/kepala = Vector2(16.175, -519.064)
 
-[sub_resource type="AtlasTexture" id="Frame_19"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1277, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_28"]
+atlas = ExtResource("hd_1")
+region = Rect2(2, 1340, 355, 661)
+margin = Rect2(168, 144, 398, 146)
 filter_clip = true
+metadata/kepala = Vector2(25.185, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_20"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1532, 548, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(3774, 672, 290, 661)
+margin = Rect2(202, 144, 463, 146)
 filter_clip = true
+metadata/kepala = Vector2(15.858, -511.717)
 
-[sub_resource type="AtlasTexture" id="Frame_21"]
-atlas = ExtResource("1_atlas")
-region = Rect2(2, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_5"]
+atlas = ExtResource("hd_1")
+region = Rect2(361, 1340, 378, 660)
+margin = Rect2(161, 143, 375, 147)
 filter_clip = true
+metadata/kepala = Vector2(4.725, -530.023)
 
-[sub_resource type="AtlasTexture" id="Frame_22"]
-atlas = ExtResource("1_atlas")
-region = Rect2(257, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_23_24_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(743, 1340, 410, 660)
+margin = Rect2(124, 142, 343, 147)
 filter_clip = true
+metadata/kepala = Vector2(29.632, -515.494)
 
-[sub_resource type="AtlasTexture" id="Frame_23"]
-atlas = ExtResource("1_atlas")
-region = Rect2(512, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(1157, 1340, 292, 660)
+margin = Rect2(202, 144, 461, 147)
 filter_clip = true
+metadata/kepala = Vector2(12.010, -512.554)
 
-[sub_resource type="AtlasTexture" id="Frame_24"]
-atlas = ExtResource("1_atlas")
-region = Rect2(767, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_1_2_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(1453, 1340, 347, 658)
+margin = Rect2(174, 148, 406, 149)
 filter_clip = true
+metadata/kepala = Vector2(7.839, -520.683)
 
-[sub_resource type="AtlasTexture" id="Frame_25"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1022, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_9"]
+atlas = ExtResource("hd_1")
+region = Rect2(1804, 1340, 300, 658)
+margin = Rect2(199, 145, 453, 149)
 filter_clip = true
+metadata/kepala = Vector2(20.737, -530.023)
 
-[sub_resource type="AtlasTexture" id="Frame_26"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1277, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_13_4"]
+atlas = ExtResource("hd_1")
+region = Rect2(2108, 1340, 299, 658)
+margin = Rect2(208, 147, 454, 149)
 filter_clip = true
+metadata/kepala = Vector2(17.553, -513.945)
 
-[sub_resource type="AtlasTexture" id="Frame_27"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1532, 821, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_19"]
+atlas = ExtResource("hd_1")
+region = Rect2(2411, 1340, 551, 658)
+margin = Rect2(19, 148, 202, 149)
 filter_clip = true
+metadata/kontak = true
+metadata/kepala = Vector2(29.632, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_28"]
-atlas = ExtResource("1_atlas")
-region = Rect2(2, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(2966, 1340, 314, 657)
+margin = Rect2(189, 148, 439, 150)
 filter_clip = true
+metadata/kepala = Vector2(7.394, -517.570)
 
-[sub_resource type="AtlasTexture" id="Frame_29"]
-atlas = ExtResource("1_atlas")
-region = Rect2(257, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(3284, 1340, 380, 657)
+margin = Rect2(158, 149, 373, 150)
 filter_clip = true
+metadata/kepala = Vector2(8.283, -523.797)
 
-[sub_resource type="AtlasTexture" id="Frame_30"]
-atlas = ExtResource("1_atlas")
-region = Rect2(512, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_15"]
+atlas = ExtResource("hd_1")
+region = Rect2(2, 2005, 554, 657)
+margin = Rect2(123, 149, 199, 150)
 filter_clip = true
+metadata/kontak = true
+metadata/kepala = Vector2(-5.060, -517.570)
 
-[sub_resource type="AtlasTexture" id="Frame_31"]
-atlas = ExtResource("1_atlas")
-region = Rect2(767, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_23"]
+atlas = ExtResource("hd_1")
+region = Rect2(560, 2005, 555, 657)
+margin = Rect2(5, 147, 198, 150)
 filter_clip = true
+metadata/kontak = true
+metadata/kepala = Vector2(20.737, -498.890)
 
-[sub_resource type="AtlasTexture" id="Frame_32"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1022, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_17_4"]
+atlas = ExtResource("hd_1")
+region = Rect2(3668, 1340, 308, 656)
+margin = Rect2(184, 148, 445, 151)
 filter_clip = true
+metadata/kepala = Vector2(19.037, -521.688)
 
-[sub_resource type="AtlasTexture" id="Frame_33"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1277, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_23_24_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(1119, 2005, 521, 656)
+margin = Rect2(27, 145, 232, 151)
 filter_clip = true
+metadata/kepala = Vector2(25.185, -507.192)
 
-[sub_resource type="AtlasTexture" id="Frame_34"]
-atlas = ExtResource("1_atlas")
-region = Rect2(1532, 1094, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_27_28_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(1644, 2005, 429, 656)
+margin = Rect2(153, 149, 324, 151)
 filter_clip = true
+metadata/kepala = Vector2(24.888, -513.419)
 
-[sub_resource type="AtlasTexture" id="Frame_35"]
-atlas = ExtResource("1_atlas")
-region = Rect2(2, 1367, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_17_5"]
+atlas = ExtResource("hd_1")
+region = Rect2(2077, 2005, 331, 655)
+margin = Rect2(174, 151, 422, 152)
 filter_clip = true
+metadata/kepala = Vector2(21.547, -519.634)
 
-[sub_resource type="AtlasTexture" id="Frame_36"]
-atlas = ExtResource("1_atlas")
-region = Rect2(257, 1367, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_18_19_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(2412, 2005, 551, 655)
+margin = Rect2(17, 151, 202, 152)
 filter_clip = true
+metadata/kepala = Vector2(23.183, -523.797)
 
-[sub_resource type="AtlasTexture" id="Extra_0"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_25_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(2967, 2005, 342, 655)
+margin = Rect2(177, 150, 411, 152)
 filter_clip = true
+metadata/kepala = Vector2(19.072, -509.849)
 
-[sub_resource type="AtlasTexture" id="Extra_1"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_33_34_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(3313, 2005, 429, 655)
+margin = Rect2(159, 151, 324, 152)
 filter_clip = true
+metadata/kepala = Vector2(30.077, -452.189)
 
-[sub_resource type="AtlasTexture" id="Extra_2"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_12_0_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(3746, 2005, 328, 654)
+margin = Rect2(183, 144, 425, 153)
 filter_clip = true
+metadata/kepala = Vector2(14.214, -523.797)
 
-[sub_resource type="AtlasTexture" id="Extra_3"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_13_5"]
+atlas = ExtResource("hd_1")
+region = Rect2(2, 2666, 354, 654)
+margin = Rect2(165, 151, 399, 153)
 filter_clip = true
+metadata/kepala = Vector2(19.473, -508.808)
 
-[sub_resource type="AtlasTexture" id="Extra_4"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_21_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(360, 2666, 341, 654)
+margin = Rect2(176, 151, 412, 153)
 filter_clip = true
+metadata/kepala = Vector2(4.661, -513.884)
 
-[sub_resource type="AtlasTexture" id="Extra_5"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_4"]
+atlas = ExtResource("hd_1")
+region = Rect2(705, 2666, 302, 654)
+margin = Rect2(197, 150, 451, 153)
 filter_clip = true
+metadata/kepala = Vector2(11.526, -501.224)
 
-[sub_resource type="AtlasTexture" id="Extra_6"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_4"]
+atlas = ExtResource("hd_1")
+region = Rect2(1011, 2666, 298, 654)
+margin = Rect2(197, 151, 455, 153)
 filter_clip = true
+metadata/kepala = Vector2(17.953, -499.832)
 
-[sub_resource type="AtlasTexture" id="Extra_7"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_14_15_3"]
+atlas = ExtResource("hd_1")
+region = Rect2(1313, 2666, 549, 653)
+margin = Rect2(125, 152, 204, 154)
 filter_clip = true
+metadata/kepala = Vector2(-0.612, -517.570)
 
-[sub_resource type="AtlasTexture" id="Extra_8"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_22_23_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(1866, 2666, 530, 653)
+margin = Rect2(14, 151, 223, 154)
 filter_clip = true
+metadata/kepala = Vector2(14.214, -490.587)
 
-[sub_resource type="AtlasTexture" id="Extra_9"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_12_0_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(2400, 2666, 388, 652)
+margin = Rect2(153, 155, 365, 155)
 filter_clip = true
+metadata/kepala = Vector2(15.696, -517.570)
 
-[sub_resource type="AtlasTexture" id="Extra_10"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_13_6"]
+atlas = ExtResource("hd_1")
+region = Rect2(2792, 2666, 361, 652)
+margin = Rect2(165, 153, 392, 155)
 filter_clip = true
+metadata/kepala = Vector2(21.297, -504.677)
 
-[sub_resource type="AtlasTexture" id="Extra_11"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 1, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_17_6"]
+atlas = ExtResource("hd_1")
+region = Rect2(3157, 2666, 348, 652)
+margin = Rect2(164, 154, 405, 155)
 filter_clip = true
+metadata/kepala = Vector2(23.933, -518.451)
 
-[sub_resource type="AtlasTexture" id="Extra_12"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_18_19_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(3509, 2666, 550, 652)
+margin = Rect2(16, 154, 203, 155)
 filter_clip = true
+metadata/kepala = Vector2(16.734, -523.797)
 
-[sub_resource type="AtlasTexture" id="Extra_13"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_27_28_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(2, 3324, 607, 652)
+margin = Rect2(136, 153, 146, 155)
 filter_clip = true
+metadata/kepala = Vector2(24.592, -503.041)
 
-[sub_resource type="AtlasTexture" id="Extra_14"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_22_23_1"]
+atlas = ExtResource("hd_1")
+region = Rect2(613, 3324, 525, 651)
+margin = Rect2(3, 153, 228, 156)
 filter_clip = true
+metadata/kepala = Vector2(7.690, -482.285)
 
-[sub_resource type="AtlasTexture" id="Extra_15"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_13_7"]
+atlas = ExtResource("hd_1")
+region = Rect2(1142, 3324, 368, 650)
+margin = Rect2(165, 155, 385, 157)
 filter_clip = true
+metadata/kepala = Vector2(22.836, -501.616)
 
-[sub_resource type="AtlasTexture" id="Extra_16"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_14_15_2"]
+atlas = ExtResource("hd_1")
+region = Rect2(1514, 3324, 546, 650)
+margin = Rect2(126, 155, 207, 157)
 filter_clip = true
+metadata/kepala = Vector2(3.836, -517.570)
 
-[sub_resource type="AtlasTexture" id="Extra_17"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_17_7"]
+atlas = ExtResource("hd_1")
+region = Rect2(2064, 3324, 362, 650)
+margin = Rect2(156, 156, 391, 157)
 filter_clip = true
+metadata/kepala = Vector2(25.945, -517.899)
 
-[sub_resource type="AtlasTexture" id="Extra_18"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_13_8"]
+atlas = ExtResource("hd_1")
+region = Rect2(2430, 3324, 372, 649)
+margin = Rect2(165, 156, 381, 158)
 filter_clip = true
+metadata/kepala = Vector2(23.899, -499.624)
 
-[sub_resource type="AtlasTexture" id="Extra_19"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_17_8"]
+atlas = ExtResource("hd_1")
+region = Rect2(2806, 3324, 371, 649)
+margin = Rect2(151, 157, 382, 158)
 filter_clip = true
+metadata/kepala = Vector2(27.335, -517.652)
 
-[sub_resource type="AtlasTexture" id="Extra_20"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_25_4"]
+atlas = ExtResource("hd_1")
+region = Rect2(3181, 3324, 365, 649)
+margin = Rect2(165, 156, 388, 158)
 filter_clip = true
+metadata/kepala = Vector2(21.498, -502.127)
 
-[sub_resource type="AtlasTexture" id="Extra_21"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_13"]
+atlas = ExtResource("hd_1")
+region = Rect2(3550, 3324, 373, 648)
+margin = Rect2(165, 157, 380, 159)
 filter_clip = true
+metadata/kepala = Vector2(24.295, -498.890)
 
-[sub_resource type="AtlasTexture" id="Extra_22"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_13_14_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(2, 2, 375, 648)
+margin = Rect2(163, 157, 378, 159)
 filter_clip = true
+metadata/kepala = Vector2(21.982, -502.626)
 
-[sub_resource type="AtlasTexture" id="Extra_23"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 272, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_14_15_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(381, 2, 473, 648)
+margin = Rect2(127, 157, 280, 159)
 filter_clip = true
+metadata/kepala = Vector2(8.283, -517.570)
 
-[sub_resource type="AtlasTexture" id="Extra_24"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_17"]
+atlas = ExtResource("hd_2")
+region = Rect2(858, 2, 374, 648)
+margin = Rect2(149, 158, 379, 159)
 filter_clip = true
+metadata/kepala = Vector2(27.853, -517.570)
 
-[sub_resource type="AtlasTexture" id="Extra_25"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_18_19_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(1236, 2, 474, 648)
+margin = Rect2(90, 157, 279, 159)
 filter_clip = true
+metadata/kepala = Vector2(10.285, -523.797)
 
-[sub_resource type="AtlasTexture" id="Extra_26"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_21_4"]
+atlas = ExtResource("hd_2")
+region = Rect2(1714, 2, 365, 648)
+margin = Rect2(163, 157, 388, 159)
 filter_clip = true
+metadata/kepala = Vector2(1.573, -507.707)
 
-[sub_resource type="AtlasTexture" id="Extra_27"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_13_14_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(2083, 2, 377, 647)
+margin = Rect2(161, 158, 376, 160)
 filter_clip = true
+metadata/kepala = Vector2(19.670, -506.362)
 
-[sub_resource type="AtlasTexture" id="Extra_28"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_21_22_3"]
+atlas = ExtResource("hd_2")
+region = Rect2(2464, 2, 480, 647)
+margin = Rect2(37, 157, 273, 160)
 filter_clip = true
+metadata/kepala = Vector2(0.945, -481.766)
 
-[sub_resource type="AtlasTexture" id="Extra_29"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_22"]
+atlas = ExtResource("hd_2")
+region = Rect2(2948, 2, 507, 647)
+margin = Rect2(4, 157, 246, 160)
 filter_clip = true
+metadata/kepala = Vector2(1.167, -473.983)
 
-[sub_resource type="AtlasTexture" id="Extra_30"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_25_26_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(3459, 2, 376, 647)
+margin = Rect2(162, 158, 377, 160)
 filter_clip = true
+metadata/kepala = Vector2(19.625, -491.106)
 
-[sub_resource type="AtlasTexture" id="Extra_31"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_5"]
+atlas = ExtResource("hd_2")
+region = Rect2(2, 654, 314, 647)
+margin = Rect2(191, 157, 439, 160)
 filter_clip = true
+metadata/kepala = Vector2(10.970, -488.755)
 
-[sub_resource type="AtlasTexture" id="Extra_32"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_5"]
+atlas = ExtResource("hd_2")
+region = Rect2(320, 654, 307, 647)
+margin = Rect2(191, 158, 446, 160)
 filter_clip = true
+metadata/kepala = Vector2(20.363, -486.727)
 
-[sub_resource type="AtlasTexture" id="Extra_33"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_5_6_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(631, 654, 397, 646)
+margin = Rect2(165, 158, 356, 161)
 filter_clip = true
+metadata/kepala = Vector2(-44.644, -508.230)
 
-[sub_resource type="AtlasTexture" id="Extra_34"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_13_14_3"]
+atlas = ExtResource("hd_2")
+region = Rect2(1032, 654, 411, 646)
+margin = Rect2(132, 159, 342, 161)
 filter_clip = true
+metadata/kepala = Vector2(17.357, -510.098)
 
-[sub_resource type="AtlasTexture" id="Extra_35"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 543, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_17_18_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(1447, 654, 373, 646)
+margin = Rect2(150, 158, 380, 161)
 filter_clip = true
+metadata/kepala = Vector2(23.050, -518.815)
 
-[sub_resource type="AtlasTexture" id="Extra_36"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_17_18_3"]
+atlas = ExtResource("hd_2")
+region = Rect2(1824, 654, 403, 646)
+margin = Rect2(146, 159, 350, 161)
 filter_clip = true
+metadata/kepala = Vector2(13.443, -521.306)
 
-[sub_resource type="AtlasTexture" id="Extra_37"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_21_22_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(2231, 654, 375, 646)
+margin = Rect2(152, 159, 378, 161)
 filter_clip = true
+metadata/kepala = Vector2(0.500, -497.333)
 
-[sub_resource type="AtlasTexture" id="Extra_38"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_21_22_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(2610, 654, 453, 646)
+margin = Rect2(69, 158, 300, 161)
 filter_clip = true
+metadata/kepala = Vector2(0.722, -489.549)
 
-[sub_resource type="AtlasTexture" id="Extra_39"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_25"]
+atlas = ExtResource("hd_2")
+region = Rect2(3067, 654, 375, 646)
+margin = Rect2(160, 159, 378, 161)
 filter_clip = true
+metadata/kepala = Vector2(22.516, -498.890)
 
-[sub_resource type="AtlasTexture" id="Extra_40"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_26"]
+atlas = ExtResource("hd_2")
+region = Rect2(3446, 654, 484, 646)
+margin = Rect2(172, 159, 269, 161)
 filter_clip = true
+metadata/kepala = Vector2(10.952, -467.756)
 
-[sub_resource type="AtlasTexture" id="Extra_41"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_26_27_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(2, 1305, 511, 646)
+margin = Rect2(155, 159, 242, 161)
 filter_clip = true
+metadata/kepala = Vector2(15.400, -476.058)
 
-[sub_resource type="AtlasTexture" id="Extra_42"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_27"]
+atlas = ExtResource("hd_2")
+region = Rect2(517, 1305, 629, 646)
+margin = Rect2(120, 159, 124, 161)
 filter_clip = true
+metadata/kontak = true
+metadata/kepala = Vector2(24.295, -492.663)
 
-[sub_resource type="AtlasTexture" id="Extra_43"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_13_14_4"]
+atlas = ExtResource("hd_2")
+region = Rect2(1150, 1305, 433, 645)
+margin = Rect2(131, 160, 320, 162)
 filter_clip = true
+metadata/kepala = Vector2(15.044, -513.834)
 
-[sub_resource type="AtlasTexture" id="Extra_44"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_17_18_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(1587, 1305, 371, 645)
+margin = Rect2(151, 159, 382, 162)
 filter_clip = true
+metadata/kepala = Vector2(18.246, -520.060)
 
-[sub_resource type="AtlasTexture" id="Extra_45"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_17_18_4"]
+atlas = ExtResource("hd_2")
+region = Rect2(1962, 1305, 426, 645)
+margin = Rect2(128, 160, 327, 162)
 filter_clip = true
+metadata/kepala = Vector2(8.639, -522.551)
 
-[sub_resource type="AtlasTexture" id="Extra_46"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_21"]
+atlas = ExtResource("hd_2")
+region = Rect2(2392, 1305, 374, 645)
+margin = Rect2(158, 160, 379, 162)
 filter_clip = true
+metadata/kepala = Vector2(0.278, -505.116)
 
-[sub_resource type="AtlasTexture" id="Extra_47"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 814, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_25_26_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(2770, 1305, 456, 645)
+margin = Rect2(166, 159, 297, 162)
 filter_clip = true
+metadata/kepala = Vector2(16.734, -483.323)
 
-[sub_resource type="AtlasTexture" id="Extra_48"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_25_26_3"]
+atlas = ExtResource("hd_2")
+region = Rect2(3230, 1305, 470, 645)
+margin = Rect2(169, 159, 283, 162)
 filter_clip = true
+metadata/kepala = Vector2(13.843, -475.539)
 
-[sub_resource type="AtlasTexture" id="Extra_49"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_14"]
+atlas = ExtResource("hd_2")
+region = Rect2(2, 1955, 455, 644)
+margin = Rect2(129, 161, 298, 163)
 filter_clip = true
+metadata/kepala = Vector2(12.731, -517.570)
 
-[sub_resource type="AtlasTexture" id="Extra_50"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_18"]
+atlas = ExtResource("hd_2")
+region = Rect2(461, 1955, 451, 644)
+margin = Rect2(110, 161, 302, 163)
 filter_clip = true
+metadata/kepala = Vector2(3.836, -523.797)
 
-[sub_resource type="AtlasTexture" id="Extra_51"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_6"]
+atlas = ExtResource("hd_2")
+region = Rect2(3704, 1305, 326, 641)
+margin = Rect2(185, 163, 427, 166)
 filter_clip = true
+metadata/kepala = Vector2(10.370, -476.123)
 
-[sub_resource type="AtlasTexture" id="Extra_52"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_6"]
+atlas = ExtResource("hd_2")
+region = Rect2(916, 1955, 316, 641)
+margin = Rect2(185, 164, 437, 166)
 filter_clip = true
+metadata/kepala = Vector2(22.963, -473.409)
 
-[sub_resource type="AtlasTexture" id="Extra_53"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_26_27_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(1236, 1955, 600, 640)
+margin = Rect2(137, 158, 153, 167)
 filter_clip = true
+metadata/kepala = Vector2(19.847, -484.360)
 
-[sub_resource type="AtlasTexture" id="Extra_54"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_29_30_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(1840, 1955, 373, 640)
+margin = Rect2(169, 163, 380, 167)
 filter_clip = true
+metadata/kepala = Vector2(15.993, -444.924)
 
-[sub_resource type="AtlasTexture" id="Extra_55"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_33_34_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(2217, 1955, 375, 639)
+margin = Rect2(157, 167, 378, 168)
 filter_clip = true
+metadata/kepala = Vector2(32.004, -440.773)
 
-[sub_resource type="AtlasTexture" id="Extra_56"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_2_3_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(2596, 1955, 398, 638)
+margin = Rect2(149, 168, 355, 169)
 filter_clip = true
+metadata/kepala = Vector2(11.842, -498.890)
 
-[sub_resource type="AtlasTexture" id="Extra_57"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_7_8_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(2998, 1955, 373, 637)
+margin = Rect2(162, 170, 380, 170)
 filter_clip = true
+metadata/kepala = Vector2(-32.339, -494.738)
 
-[sub_resource type="AtlasTexture" id="Extra_58"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_7"]
+atlas = ExtResource("hd_2")
+region = Rect2(3375, 1955, 342, 637)
+margin = Rect2(179, 168, 411, 170)
 filter_clip = true
+metadata/kepala = Vector2(9.755, -464.112)
 
-[sub_resource type="AtlasTexture" id="Extra_59"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 1085, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_12"]
+atlas = ExtResource("hd_2")
+region = Rect2(2, 2603, 442, 635)
+margin = Rect2(127, 166, 311, 172)
 filter_clip = true
+metadata/kepala = Vector2(17.179, -511.343)
 
-[sub_resource type="AtlasTexture" id="Extra_60"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_7"]
+atlas = ExtResource("hd_2")
+region = Rect2(3721, 1955, 342, 635)
+margin = Rect2(179, 171, 411, 172)
 filter_clip = true
+metadata/kepala = Vector2(25.627, -460.690)
 
-[sub_resource type="AtlasTexture" id="Extra_61"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_9_10_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(448, 2603, 396, 632)
+margin = Rect2(148, 169, 357, 175)
 filter_clip = true
+metadata/kepala = Vector2(55.429, -511.343)
 
-[sub_resource type="AtlasTexture" id="Extra_62"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_8"]
+atlas = ExtResource("hd_2")
+region = Rect2(848, 2603, 354, 632)
+margin = Rect2(173, 172, 399, 175)
 filter_clip = true
+metadata/kepala = Vector2(9.155, -453.224)
 
-[sub_resource type="AtlasTexture" id="Extra_63"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_29_30_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(1206, 2603, 382, 632)
+margin = Rect2(162, 171, 371, 175)
 filter_clip = true
+metadata/kepala = Vector2(11.693, -434.547)
 
-[sub_resource type="AtlasTexture" id="Extra_64"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_8"]
+atlas = ExtResource("hd_2")
+region = Rect2(1592, 2603, 354, 631)
+margin = Rect2(173, 175, 399, 176)
 filter_clip = true
+metadata/kepala = Vector2(28.227, -449.106)
 
-[sub_resource type="AtlasTexture" id="Extra_65"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_33_34_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(1950, 2603, 383, 631)
+margin = Rect2(156, 175, 370, 176)
 filter_clip = true
+metadata/kepala = Vector2(33.932, -429.358)
 
-[sub_resource type="AtlasTexture" id="Extra_66"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_9"]
+atlas = ExtResource("hd_2")
+region = Rect2(2337, 2603, 366, 630)
+margin = Rect2(167, 174, 387, 177)
 filter_clip = true
+metadata/kepala = Vector2(8.599, -443.727)
 
-[sub_resource type="AtlasTexture" id="Extra_67"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_6"]
+atlas = ExtResource("hd_2")
+region = Rect2(2707, 2603, 470, 629)
+margin = Rect2(114, 175, 283, 178)
 filter_clip = true
+metadata/kepala = Vector2(-94.013, -486.436)
 
-[sub_resource type="AtlasTexture" id="Extra_68"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_10"]
+atlas = ExtResource("hd_2")
+region = Rect2(3181, 2603, 376, 628)
+margin = Rect2(162, 176, 377, 179)
 filter_clip = true
+metadata/kepala = Vector2(8.115, -435.792)
 
-[sub_resource type="AtlasTexture" id="Extra_69"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_9"]
+atlas = ExtResource("hd_2")
+region = Rect2(3561, 2603, 366, 628)
+margin = Rect2(167, 178, 387, 179)
 filter_clip = true
+metadata/kepala = Vector2(30.638, -438.953)
 
-[sub_resource type="AtlasTexture" id="Extra_70"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_11"]
+atlas = ExtResource("hd_2")
+region = Rect2(2, 3242, 384, 626)
+margin = Rect2(158, 178, 369, 181)
 filter_clip = true
+metadata/kepala = Vector2(7.734, -429.640)
 
-[sub_resource type="AtlasTexture" id="Extra_71"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 1356, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_29_12"]
+atlas = ExtResource("hd_2")
+region = Rect2(390, 3242, 389, 626)
+margin = Rect2(155, 178, 364, 181)
 filter_clip = true
+metadata/kepala = Vector2(7.484, -425.616)
 
-[sub_resource type="AtlasTexture" id="Extra_72"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_10"]
+atlas = ExtResource("hd_2")
+region = Rect2(783, 3242, 376, 626)
+margin = Rect2(162, 180, 377, 181)
 filter_clip = true
+metadata/kepala = Vector2(32.733, -430.440)
 
-[sub_resource type="AtlasTexture" id="Extra_73"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_29"]
+atlas = ExtResource("hd_2")
+region = Rect2(1163, 3242, 390, 625)
+margin = Rect2(155, 179, 363, 182)
 filter_clip = true
+metadata/kepala = Vector2(7.394, -424.169)
 
-[sub_resource type="AtlasTexture" id="Extra_74"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_11"]
+atlas = ExtResource("hd_2")
+region = Rect2(1557, 3242, 384, 625)
+margin = Rect2(158, 181, 369, 182)
 filter_clip = true
+metadata/kepala = Vector2(34.385, -423.827)
 
-[sub_resource type="AtlasTexture" id="Extra_75"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_0_33_12"]
+atlas = ExtResource("hd_2")
+region = Rect2(1945, 3242, 389, 624)
+margin = Rect2(155, 182, 364, 183)
 filter_clip = true
+metadata/kepala = Vector2(35.470, -419.499)
 
-[sub_resource type="AtlasTexture" id="Extra_76"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1013, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_33"]
+atlas = ExtResource("hd_2")
+region = Rect2(2338, 3242, 390, 623)
+margin = Rect2(155, 183, 363, 184)
 filter_clip = true
+metadata/kepala = Vector2(35.859, -417.942)
 
-[sub_resource type="AtlasTexture" id="Extra_77"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1266, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_3"]
+atlas = ExtResource("hd_2")
+region = Rect2(2732, 3242, 413, 617)
+margin = Rect2(141, 188, 340, 190)
 filter_clip = true
+metadata/kepala = Vector2(15.400, -473.983)
 
-[sub_resource type="AtlasTexture" id="Extra_78"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1519, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_11_12_2"]
+atlas = ExtResource("hd_2")
+region = Rect2(3149, 3242, 473, 617)
+margin = Rect2(109, 184, 280, 190)
 filter_clip = true
+metadata/kepala = Vector2(48.016, -480.209)
 
-[sub_resource type="AtlasTexture" id="Extra_79"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1772, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_6_7_1"]
+atlas = ExtResource("hd_3")
+region = Rect2(2, 2, 475, 609)
+margin = Rect2(112, 195, 278, 198)
 filter_clip = true
+metadata/kepala = Vector2(-95.792, -465.680)
 
-[sub_resource type="AtlasTexture" id="Extra_80"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2025, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_10"]
+atlas = ExtResource("hd_3")
+region = Rect2(481, 2, 499, 607)
+margin = Rect2(99, 195, 254, 200)
 filter_clip = true
+metadata/kepala = Vector2(90.121, -492.663)
 
-[sub_resource type="AtlasTexture" id="Extra_81"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2278, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_7_8_1"]
+atlas = ExtResource("hd_2")
+region = Rect2(3626, 3242, 451, 604)
+margin = Rect2(144, 203, 302, 203)
 filter_clip = true
+metadata/kepala = Vector2(-65.844, -459.453)
 
-[sub_resource type="AtlasTexture" id="Extra_82"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2531, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_10_11_1"]
+atlas = ExtResource("hd_3")
+region = Rect2(984, 2, 510, 599)
+margin = Rect2(91, 203, 243, 208)
 filter_clip = true
+metadata/kepala = Vector2(96.644, -467.756)
 
-[sub_resource type="AtlasTexture" id="Extra_83"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2784, 1627, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_11_12_1"]
+atlas = ExtResource("hd_3")
+region = Rect2(1498, 2, 508, 592)
+margin = Rect2(91, 202, 245, 215)
 filter_clip = true
+metadata/kepala = Vector2(78.853, -449.076)
 
-[sub_resource type="AtlasTexture" id="Extra_84"]
-atlas = ExtResource("2_atlas")
-region = Rect2(1, 1898, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_10_11_2"]
+atlas = ExtResource("hd_3")
+region = Rect2(2010, 2, 527, 591)
+margin = Rect2(82, 212, 226, 216)
 filter_clip = true
+metadata/kepala = Vector2(103.167, -442.849)
 
-[sub_resource type="AtlasTexture" id="Extra_85"]
-atlas = ExtResource("2_atlas")
-region = Rect2(254, 1898, 251, 269)
+[sub_resource type="AtlasTexture" id="Sela_6_7_2"]
+atlas = ExtResource("hd_3")
+region = Rect2(2541, 2, 479, 586)
+margin = Rect2(110, 216, 274, 221)
 filter_clip = true
+metadata/kepala = Vector2(-97.571, -444.924)
 
-[sub_resource type="AtlasTexture" id="Extra_86"]
-atlas = ExtResource("2_atlas")
-region = Rect2(507, 1898, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_11"]
+atlas = ExtResource("hd_3")
+region = Rect2(3024, 2, 550, 582)
+margin = Rect2(74, 220, 203, 225)
 filter_clip = true
+metadata/kepala = Vector2(109.690, -417.942)
 
-[sub_resource type="AtlasTexture" id="Extra_87"]
-atlas = ExtResource("2_atlas")
-region = Rect2(760, 1898, 251, 269)
+[sub_resource type="AtlasTexture" id="Pose_7"]
+atlas = ExtResource("hd_3")
+region = Rect2(3578, 2, 482, 564)
+margin = Rect2(109, 237, 271, 243)
 filter_clip = true
+metadata/kepala = Vector2(-99.350, -424.169)
 
 [resource]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_0")
-}],
+animations = [{"frames": [{"duration": 1.00000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"idle",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.01000000, "texture": SubResource("Frame_0")},
-{"duration": 0.01000000, "texture": SubResource("Extra_0")},
-{"duration": 0.01000000, "texture": SubResource("Extra_1")},
-{"duration": 0.01666667, "texture": SubResource("Frame_1")},
-{"duration": 0.01666667, "texture": SubResource("Extra_2")},
-{"duration": 0.01666667, "texture": SubResource("Extra_3")},
-{"duration": 0.02000000, "texture": SubResource("Frame_2")},
-{"duration": 0.02000000, "texture": SubResource("Extra_4")},
-{"duration": 0.02000000, "texture": SubResource("Extra_5")},
-{"duration": 0.04000000, "texture": SubResource("Frame_3")}],
+"speed": 1.0}, {"frames": [{"duration": 0.01500000, "texture": SubResource("Pose_0")},
+{"duration": 0.01500000, "texture": SubResource("Sela_0_1_1")},
+{"duration": 0.02500000, "texture": SubResource("Pose_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_1_2_1")},
+{"duration": 0.03000000, "texture": SubResource("Pose_2")},
+{"duration": 0.03000000, "texture": SubResource("Sela_2_3_1")},
+{"duration": 0.12000000, "texture": SubResource("Pose_3")}],
 "loop": false,
 "name": &"block",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_4")},
-{"duration": 0.02666667, "texture": SubResource("Extra_6")},
-{"duration": 0.02666667, "texture": SubResource("Extra_7")},
-{"duration": 0.06000000, "texture": SubResource("Frame_0")}],
+"speed": 1.0}, {"frames": [{"duration": 0.08000000, "texture": SubResource("Pose_3")},
+{"duration": 0.04000000, "texture": SubResource("Pose_4")},
+{"duration": 0.04000000, "texture": SubResource("Sela_4_0_1")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"block_release",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.01333333, "texture": SubResource("Frame_0")},
-{"duration": 0.01333333, "texture": SubResource("Extra_8")},
-{"duration": 0.01333333, "texture": SubResource("Extra_9")},
-{"duration": 0.01666667, "texture": SubResource("Frame_9")},
-{"duration": 0.01666667, "texture": SubResource("Extra_10")},
-{"duration": 0.01666667, "texture": SubResource("Extra_11")},
-{"duration": 0.02333333, "texture": SubResource("Frame_10")},
-{"duration": 0.02333333, "texture": SubResource("Extra_12")},
-{"duration": 0.02333333, "texture": SubResource("Extra_13")},
-{"duration": 0.02000000, "texture": SubResource("Frame_11")},
-{"duration": 0.02000000, "texture": SubResource("Extra_14")},
-{"duration": 0.02000000, "texture": SubResource("Extra_15")},
-{"duration": 0.02666667, "texture": SubResource("Frame_12")},
-{"duration": 0.02666667, "texture": SubResource("Extra_16")},
-{"duration": 0.02666667, "texture": SubResource("Extra_17")},
-{"duration": 0.05000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"dodge_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_0")},
-{"duration": 0.02666667, "texture": SubResource("Extra_18")},
-{"duration": 0.02666667, "texture": SubResource("Extra_19")},
-{"duration": 0.04666667, "texture": SubResource("Frame_25")},
-{"duration": 0.04666667, "texture": SubResource("Extra_20")},
-{"duration": 0.04666667, "texture": SubResource("Extra_21")},
-{"duration": 0.05333333, "texture": SubResource("Frame_26")},
-{"duration": 0.05333333, "texture": SubResource("Extra_22")},
-{"duration": 0.05333333, "texture": SubResource("Extra_23")},
-{"duration": 0.08333333, "texture": SubResource("Frame_27")},
-{"duration": 0.08333333, "texture": SubResource("Extra_24")},
-{"duration": 0.08333333, "texture": SubResource("Extra_25")},
-{"duration": 0.07666667, "texture": SubResource("Frame_28")},
-{"duration": 0.07666667, "texture": SubResource("Extra_26")},
-{"duration": 0.07666667, "texture": SubResource("Extra_27")},
-{"duration": 0.14000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"jab_kiri",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_25")
-}],
-"loop": false,
-"name": &"telegraph_jab_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02166667, "texture": SubResource("Frame_26")},
-{"duration": 0.02166667, "texture": SubResource("Extra_22")},
-{"duration": 0.02166667, "texture": SubResource("Extra_23")},
-{"duration": 0.02500000, "texture": SubResource("Frame_27")},
-{"duration": 0.02500000, "texture": SubResource("Extra_24")},
-{"duration": 0.02500000, "texture": SubResource("Extra_25")},
-{"duration": 0.03333333, "texture": SubResource("Frame_28")},
-{"duration": 0.03333333, "texture": SubResource("Extra_26")},
-{"duration": 0.03333333, "texture": SubResource("Extra_27")},
-{"duration": 0.06000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"punch_jab_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_0")},
-{"duration": 0.02666667, "texture": SubResource("Extra_28")},
-{"duration": 0.02666667, "texture": SubResource("Extra_29")},
-{"duration": 0.04666667, "texture": SubResource("Frame_17")},
-{"duration": 0.04666667, "texture": SubResource("Extra_30")},
-{"duration": 0.04666667, "texture": SubResource("Extra_31")},
-{"duration": 0.05333333, "texture": SubResource("Frame_18")},
-{"duration": 0.05333333, "texture": SubResource("Extra_32")},
-{"duration": 0.05333333, "texture": SubResource("Extra_33")},
-{"duration": 0.08333333, "texture": SubResource("Frame_19")},
-{"duration": 0.08333333, "texture": SubResource("Extra_34")},
-{"duration": 0.08333333, "texture": SubResource("Extra_35")},
-{"duration": 0.07666667, "texture": SubResource("Frame_20")},
-{"duration": 0.07666667, "texture": SubResource("Extra_36")},
-{"duration": 0.07666667, "texture": SubResource("Extra_37")},
-{"duration": 0.14000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"hook_kiri",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_17")
-}],
-"loop": false,
-"name": &"telegraph_hook_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02833333, "texture": SubResource("Frame_18")},
-{"duration": 0.02833333, "texture": SubResource("Extra_32")},
-{"duration": 0.02833333, "texture": SubResource("Extra_33")},
-{"duration": 0.02833333, "texture": SubResource("Frame_19")},
-{"duration": 0.02833333, "texture": SubResource("Extra_34")},
-{"duration": 0.02833333, "texture": SubResource("Extra_35")},
-{"duration": 0.04333333, "texture": SubResource("Frame_20")},
-{"duration": 0.04333333, "texture": SubResource("Extra_36")},
-{"duration": 0.04333333, "texture": SubResource("Extra_37")},
-{"duration": 0.07000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"punch_hook_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_0")},
-{"duration": 0.02666667, "texture": SubResource("Extra_38")},
-{"duration": 0.02666667, "texture": SubResource("Extra_39")},
-{"duration": 0.04666667, "texture": SubResource("Frame_33")},
-{"duration": 0.04666667, "texture": SubResource("Extra_40")},
-{"duration": 0.04666667, "texture": SubResource("Extra_41")},
-{"duration": 0.05333333, "texture": SubResource("Frame_34")},
-{"duration": 0.05333333, "texture": SubResource("Extra_42")},
-{"duration": 0.05333333, "texture": SubResource("Extra_43")},
-{"duration": 0.08333333, "texture": SubResource("Frame_35")},
-{"duration": 0.08333333, "texture": SubResource("Extra_44")},
-{"duration": 0.08333333, "texture": SubResource("Extra_45")},
-{"duration": 0.07666667, "texture": SubResource("Frame_36")},
-{"duration": 0.07666667, "texture": SubResource("Extra_46")},
-{"duration": 0.07666667, "texture": SubResource("Extra_47")},
-{"duration": 0.14000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"uppercut_kiri",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_33")
-}],
-"loop": false,
-"name": &"telegraph_uppercut_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.03166667, "texture": SubResource("Frame_34")},
-{"duration": 0.03166667, "texture": SubResource("Extra_42")},
-{"duration": 0.03166667, "texture": SubResource("Extra_43")},
-{"duration": 0.03500000, "texture": SubResource("Frame_35")},
-{"duration": 0.03500000, "texture": SubResource("Extra_44")},
-{"duration": 0.03500000, "texture": SubResource("Extra_45")},
-{"duration": 0.05666667, "texture": SubResource("Frame_36")},
-{"duration": 0.05666667, "texture": SubResource("Extra_46")},
-{"duration": 0.05666667, "texture": SubResource("Extra_47")},
-{"duration": 0.08000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"punch_uppercut_kiri",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.01333333, "texture": SubResource("Frame_0")},
-{"duration": 0.01333333, "texture": SubResource("Extra_48")},
-{"duration": 0.01333333, "texture": SubResource("Extra_49")},
-{"duration": 0.01666667, "texture": SubResource("Frame_5")},
-{"duration": 0.01666667, "texture": SubResource("Extra_50")},
-{"duration": 0.01666667, "texture": SubResource("Extra_51")},
-{"duration": 0.02333333, "texture": SubResource("Frame_6")},
-{"duration": 0.02333333, "texture": SubResource("Extra_52")},
-{"duration": 0.02333333, "texture": SubResource("Extra_53")},
-{"duration": 0.02000000, "texture": SubResource("Frame_7")},
-{"duration": 0.02000000, "texture": SubResource("Extra_54")},
-{"duration": 0.02000000, "texture": SubResource("Extra_55")},
-{"duration": 0.02666667, "texture": SubResource("Frame_8")},
-{"duration": 0.02666667, "texture": SubResource("Extra_56")},
-{"duration": 0.02666667, "texture": SubResource("Extra_57")},
-{"duration": 0.05000000, "texture": SubResource("Frame_0")}],
+"speed": 1.0}, {"frames": [{"duration": 0.02500000, "texture": SubResource("Pose_0")},
+{"duration": 0.02500000, "texture": SubResource("Sela_0_5_1")},
+{"duration": 0.02750000, "texture": SubResource("Pose_5")},
+{"duration": 0.02750000, "texture": SubResource("Sela_5_6_1")},
+{"duration": 0.07666667, "texture": SubResource("Pose_6")},
+{"duration": 0.07666667, "texture": SubResource("Sela_6_7_1")},
+{"duration": 0.07666667, "texture": SubResource("Sela_6_7_2")},
+{"duration": 0.02500000, "texture": SubResource("Pose_7")},
+{"duration": 0.02500000, "texture": SubResource("Sela_7_8_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_7_8_2")},
+{"duration": 0.02000000, "texture": SubResource("Pose_8")},
+{"duration": 0.02000000, "texture": SubResource("Sela_8_0_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_8_0_2")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"dodge_kanan",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_0")},
-{"duration": 0.02666667, "texture": SubResource("Extra_58")},
-{"duration": 0.02666667, "texture": SubResource("Extra_59")},
-{"duration": 0.04666667, "texture": SubResource("Frame_21")},
-{"duration": 0.04666667, "texture": SubResource("Extra_60")},
-{"duration": 0.04666667, "texture": SubResource("Extra_61")},
-{"duration": 0.05333333, "texture": SubResource("Frame_22")},
-{"duration": 0.05333333, "texture": SubResource("Extra_62")},
-{"duration": 0.05333333, "texture": SubResource("Extra_63")},
-{"duration": 0.08333333, "texture": SubResource("Frame_23")},
-{"duration": 0.08333333, "texture": SubResource("Extra_64")},
-{"duration": 0.08333333, "texture": SubResource("Extra_65")},
-{"duration": 0.07666667, "texture": SubResource("Frame_24")},
-{"duration": 0.07666667, "texture": SubResource("Extra_66")},
-{"duration": 0.07666667, "texture": SubResource("Extra_67")},
-{"duration": 0.14000000, "texture": SubResource("Frame_0")}],
+"speed": 1.0}, {"frames": [{"duration": 0.02500000, "texture": SubResource("Pose_0")},
+{"duration": 0.02500000, "texture": SubResource("Sela_0_9_1")},
+{"duration": 0.02750000, "texture": SubResource("Pose_9")},
+{"duration": 0.02750000, "texture": SubResource("Sela_9_10_1")},
+{"duration": 0.07666667, "texture": SubResource("Pose_10")},
+{"duration": 0.07666667, "texture": SubResource("Sela_10_11_1")},
+{"duration": 0.07666667, "texture": SubResource("Sela_10_11_2")},
+{"duration": 0.02500000, "texture": SubResource("Pose_11")},
+{"duration": 0.02500000, "texture": SubResource("Sela_11_12_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_11_12_2")},
+{"duration": 0.02000000, "texture": SubResource("Pose_12")},
+{"duration": 0.02000000, "texture": SubResource("Sela_12_0_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_12_0_2")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
-"name": &"jab_kanan",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_21")
-}],
-"loop": false,
-"name": &"telegraph_jab_kanan",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02166667, "texture": SubResource("Frame_22")},
-{"duration": 0.02166667, "texture": SubResource("Extra_62")},
-{"duration": 0.02166667, "texture": SubResource("Extra_63")},
-{"duration": 0.02500000, "texture": SubResource("Frame_23")},
-{"duration": 0.02500000, "texture": SubResource("Extra_64")},
-{"duration": 0.02500000, "texture": SubResource("Extra_65")},
-{"duration": 0.03333333, "texture": SubResource("Frame_24")},
-{"duration": 0.03333333, "texture": SubResource("Extra_66")},
-{"duration": 0.03333333, "texture": SubResource("Extra_67")},
-{"duration": 0.06000000, "texture": SubResource("Frame_0")}],
-"loop": false,
-"name": &"punch_jab_kanan",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_0")},
-{"duration": 0.02666667, "texture": SubResource("Extra_68")},
-{"duration": 0.02666667, "texture": SubResource("Extra_69")},
-{"duration": 0.04666667, "texture": SubResource("Frame_13")},
-{"duration": 0.04666667, "texture": SubResource("Extra_70")},
-{"duration": 0.04666667, "texture": SubResource("Extra_71")},
-{"duration": 0.05333333, "texture": SubResource("Frame_14")},
-{"duration": 0.05333333, "texture": SubResource("Extra_72")},
-{"duration": 0.05333333, "texture": SubResource("Extra_73")},
-{"duration": 0.08333333, "texture": SubResource("Frame_15")},
-{"duration": 0.08333333, "texture": SubResource("Extra_74")},
-{"duration": 0.08333333, "texture": SubResource("Extra_75")},
-{"duration": 0.07666667, "texture": SubResource("Frame_16")},
-{"duration": 0.07666667, "texture": SubResource("Extra_76")},
-{"duration": 0.07666667, "texture": SubResource("Extra_77")},
-{"duration": 0.14000000, "texture": SubResource("Frame_0")}],
+"name": &"dodge_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.09666667, "texture": SubResource("Pose_0")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_1")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_2")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_3")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_4")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_5")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_6")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_7")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_8")},
+{"duration": 0.02000000, "texture": SubResource("Pose_13")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_4")},
+{"duration": 0.02075000, "texture": SubResource("Pose_14")},
+{"duration": 0.02075000, "texture": SubResource("Sela_14_15_1")},
+{"duration": 0.02075000, "texture": SubResource("Sela_14_15_2")},
+{"duration": 0.02075000, "texture": SubResource("Sela_14_15_3")},
+{"duration": 0.02650000, "texture": SubResource("Pose_15")},
+{"duration": 0.02650000, "texture": SubResource("Sela_15_16_1")},
+{"duration": 0.02650000, "texture": SubResource("Sela_15_16_2")},
+{"duration": 0.02650000, "texture": SubResource("Sela_15_16_3")},
+{"duration": 0.03060000, "texture": SubResource("Pose_16")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_1")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_2")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_3")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_4")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"hook_kanan",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_13")
-}],
+"speed": 1.0}, {"frames": [{"duration": 0.09666667, "texture": SubResource("Pose_0")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_1")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_2")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_3")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_4")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_5")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_6")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_7")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_13_8")}],
 "loop": false,
 "name": &"telegraph_hook_kanan",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02833333, "texture": SubResource("Frame_14")},
-{"duration": 0.02833333, "texture": SubResource("Extra_72")},
-{"duration": 0.02833333, "texture": SubResource("Extra_73")},
-{"duration": 0.02833333, "texture": SubResource("Frame_15")},
-{"duration": 0.02833333, "texture": SubResource("Extra_74")},
-{"duration": 0.02833333, "texture": SubResource("Extra_75")},
-{"duration": 0.04333333, "texture": SubResource("Frame_16")},
-{"duration": 0.04333333, "texture": SubResource("Extra_76")},
-{"duration": 0.04333333, "texture": SubResource("Extra_77")},
-{"duration": 0.07000000, "texture": SubResource("Frame_0")}],
+"speed": 1.0}, {"frames": [{"duration": 0.02000000, "texture": SubResource("Pose_13")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_13_14_4")},
+{"duration": 0.02075000, "texture": SubResource("Pose_14")},
+{"duration": 0.02075000, "texture": SubResource("Sela_14_15_1")},
+{"duration": 0.02075000, "texture": SubResource("Sela_14_15_2")},
+{"duration": 0.02075000, "texture": SubResource("Sela_14_15_3")},
+{"duration": 0.02650000, "texture": SubResource("Pose_15")},
+{"duration": 0.02650000, "texture": SubResource("Sela_15_16_1")},
+{"duration": 0.02650000, "texture": SubResource("Sela_15_16_2")},
+{"duration": 0.02650000, "texture": SubResource("Sela_15_16_3")},
+{"duration": 0.03060000, "texture": SubResource("Pose_16")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_1")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_2")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_3")},
+{"duration": 0.03060000, "texture": SubResource("Sela_16_0_4")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"punch_hook_kanan",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.02666667, "texture": SubResource("Frame_0")},
-{"duration": 0.02666667, "texture": SubResource("Extra_78")},
-{"duration": 0.02666667, "texture": SubResource("Extra_79")},
-{"duration": 0.04666667, "texture": SubResource("Frame_29")},
-{"duration": 0.04666667, "texture": SubResource("Extra_80")},
-{"duration": 0.04666667, "texture": SubResource("Extra_81")},
-{"duration": 0.05333333, "texture": SubResource("Frame_30")},
-{"duration": 0.05333333, "texture": SubResource("Extra_82")},
-{"duration": 0.05333333, "texture": SubResource("Extra_83")},
-{"duration": 0.08333333, "texture": SubResource("Frame_31")},
-{"duration": 0.08333333, "texture": SubResource("Extra_84")},
-{"duration": 0.08333333, "texture": SubResource("Extra_85")},
-{"duration": 0.07666667, "texture": SubResource("Frame_32")},
-{"duration": 0.07666667, "texture": SubResource("Extra_86")},
-{"duration": 0.07666667, "texture": SubResource("Extra_87")},
-{"duration": 0.14000000, "texture": SubResource("Frame_0")}],
+"speed": 1.0}, {"frames": [{"duration": 0.09666667, "texture": SubResource("Pose_0")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_1")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_2")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_3")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_4")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_5")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_6")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_7")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_8")},
+{"duration": 0.02000000, "texture": SubResource("Pose_17")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_4")},
+{"duration": 0.02075000, "texture": SubResource("Pose_18")},
+{"duration": 0.02075000, "texture": SubResource("Sela_18_19_1")},
+{"duration": 0.02075000, "texture": SubResource("Sela_18_19_2")},
+{"duration": 0.02075000, "texture": SubResource("Sela_18_19_3")},
+{"duration": 0.02650000, "texture": SubResource("Pose_19")},
+{"duration": 0.02650000, "texture": SubResource("Sela_19_20_1")},
+{"duration": 0.02650000, "texture": SubResource("Sela_19_20_2")},
+{"duration": 0.02650000, "texture": SubResource("Sela_19_20_3")},
+{"duration": 0.03060000, "texture": SubResource("Pose_20")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_1")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_2")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_3")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_4")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"hook_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.09666667, "texture": SubResource("Pose_0")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_1")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_2")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_3")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_4")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_5")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_6")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_7")},
+{"duration": 0.09666667, "texture": SubResource("Sela_0_17_8")}],
+"loop": false,
+"name": &"telegraph_hook_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.02000000, "texture": SubResource("Pose_17")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_17_18_4")},
+{"duration": 0.02075000, "texture": SubResource("Pose_18")},
+{"duration": 0.02075000, "texture": SubResource("Sela_18_19_1")},
+{"duration": 0.02075000, "texture": SubResource("Sela_18_19_2")},
+{"duration": 0.02075000, "texture": SubResource("Sela_18_19_3")},
+{"duration": 0.02650000, "texture": SubResource("Pose_19")},
+{"duration": 0.02650000, "texture": SubResource("Sela_19_20_1")},
+{"duration": 0.02650000, "texture": SubResource("Sela_19_20_2")},
+{"duration": 0.02650000, "texture": SubResource("Sela_19_20_3")},
+{"duration": 0.03060000, "texture": SubResource("Pose_20")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_1")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_2")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_3")},
+{"duration": 0.03060000, "texture": SubResource("Sela_20_0_4")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"punch_hook_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.08800000, "texture": SubResource("Pose_0")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_1")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_2")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_3")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_4")},
+{"duration": 0.02000000, "texture": SubResource("Pose_21")},
+{"duration": 0.02000000, "texture": SubResource("Sela_21_22_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_21_22_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_21_22_3")},
+{"duration": 0.02166667, "texture": SubResource("Pose_22")},
+{"duration": 0.02166667, "texture": SubResource("Sela_22_23_1")},
+{"duration": 0.02166667, "texture": SubResource("Sela_22_23_2")},
+{"duration": 0.02500000, "texture": SubResource("Pose_23")},
+{"duration": 0.02500000, "texture": SubResource("Sela_23_24_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_23_24_2")},
+{"duration": 0.02750000, "texture": SubResource("Pose_24")},
+{"duration": 0.02750000, "texture": SubResource("Sela_24_0_1")},
+{"duration": 0.02750000, "texture": SubResource("Sela_24_0_2")},
+{"duration": 0.02750000, "texture": SubResource("Sela_24_0_3")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"jab_kanan",
+"speed": 1.0}, {"frames": [{"duration": 0.08800000, "texture": SubResource("Pose_0")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_1")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_2")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_3")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_21_4")}],
+"loop": false,
+"name": &"telegraph_jab_kanan",
+"speed": 1.0}, {"frames": [{"duration": 0.02000000, "texture": SubResource("Pose_21")},
+{"duration": 0.02000000, "texture": SubResource("Sela_21_22_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_21_22_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_21_22_3")},
+{"duration": 0.02166667, "texture": SubResource("Pose_22")},
+{"duration": 0.02166667, "texture": SubResource("Sela_22_23_1")},
+{"duration": 0.02166667, "texture": SubResource("Sela_22_23_2")},
+{"duration": 0.02500000, "texture": SubResource("Pose_23")},
+{"duration": 0.02500000, "texture": SubResource("Sela_23_24_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_23_24_2")},
+{"duration": 0.02750000, "texture": SubResource("Pose_24")},
+{"duration": 0.02750000, "texture": SubResource("Sela_24_0_1")},
+{"duration": 0.02750000, "texture": SubResource("Sela_24_0_2")},
+{"duration": 0.02750000, "texture": SubResource("Sela_24_0_3")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"punch_jab_kanan",
+"speed": 1.0}, {"frames": [{"duration": 0.08800000, "texture": SubResource("Pose_0")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_1")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_2")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_3")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_4")},
+{"duration": 0.02000000, "texture": SubResource("Pose_25")},
+{"duration": 0.02000000, "texture": SubResource("Sela_25_26_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_25_26_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_25_26_3")},
+{"duration": 0.02166667, "texture": SubResource("Pose_26")},
+{"duration": 0.02166667, "texture": SubResource("Sela_26_27_1")},
+{"duration": 0.02166667, "texture": SubResource("Sela_26_27_2")},
+{"duration": 0.02500000, "texture": SubResource("Pose_27")},
+{"duration": 0.02500000, "texture": SubResource("Sela_27_28_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_27_28_2")},
+{"duration": 0.02750000, "texture": SubResource("Pose_28")},
+{"duration": 0.02750000, "texture": SubResource("Sela_28_0_1")},
+{"duration": 0.02750000, "texture": SubResource("Sela_28_0_2")},
+{"duration": 0.02750000, "texture": SubResource("Sela_28_0_3")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"jab_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.08800000, "texture": SubResource("Pose_0")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_1")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_2")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_3")},
+{"duration": 0.08800000, "texture": SubResource("Sela_0_25_4")}],
+"loop": false,
+"name": &"telegraph_jab_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.02000000, "texture": SubResource("Pose_25")},
+{"duration": 0.02000000, "texture": SubResource("Sela_25_26_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_25_26_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_25_26_3")},
+{"duration": 0.02166667, "texture": SubResource("Pose_26")},
+{"duration": 0.02166667, "texture": SubResource("Sela_26_27_1")},
+{"duration": 0.02166667, "texture": SubResource("Sela_26_27_2")},
+{"duration": 0.02500000, "texture": SubResource("Pose_27")},
+{"duration": 0.02500000, "texture": SubResource("Sela_27_28_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_27_28_2")},
+{"duration": 0.02750000, "texture": SubResource("Pose_28")},
+{"duration": 0.02750000, "texture": SubResource("Sela_28_0_1")},
+{"duration": 0.02750000, "texture": SubResource("Sela_28_0_2")},
+{"duration": 0.02750000, "texture": SubResource("Sela_28_0_3")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"punch_jab_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.09538462, "texture": SubResource("Pose_0")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_1")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_2")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_3")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_4")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_5")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_6")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_7")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_8")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_9")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_10")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_11")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_12")},
+{"duration": 0.02000000, "texture": SubResource("Pose_29")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_4")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_5")},
+{"duration": 0.02250000, "texture": SubResource("Pose_30")},
+{"duration": 0.02250000, "texture": SubResource("Sela_30_31_1")},
+{"duration": 0.02250000, "texture": SubResource("Sela_30_31_2")},
+{"duration": 0.02250000, "texture": SubResource("Sela_30_31_3")},
+{"duration": 0.02500000, "texture": SubResource("Pose_31")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_2")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_3")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_4")},
+{"duration": 0.03166667, "texture": SubResource("Pose_32")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_1")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_2")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_3")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_4")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_5")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"uppercut_kanan",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("Frame_29")
-}],
+"speed": 1.0}, {"frames": [{"duration": 0.09538462, "texture": SubResource("Pose_0")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_1")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_2")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_3")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_4")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_5")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_6")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_7")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_8")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_9")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_10")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_11")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_29_12")}],
 "loop": false,
 "name": &"telegraph_uppercut_kanan",
-"speed": 1.0
-}, {
-"frames": [{"duration": 0.03166667, "texture": SubResource("Frame_30")},
-{"duration": 0.03166667, "texture": SubResource("Extra_82")},
-{"duration": 0.03166667, "texture": SubResource("Extra_83")},
-{"duration": 0.03500000, "texture": SubResource("Frame_31")},
-{"duration": 0.03500000, "texture": SubResource("Extra_84")},
-{"duration": 0.03500000, "texture": SubResource("Extra_85")},
-{"duration": 0.05666667, "texture": SubResource("Frame_32")},
-{"duration": 0.05666667, "texture": SubResource("Extra_86")},
-{"duration": 0.05666667, "texture": SubResource("Extra_87")},
-{"duration": 0.08000000, "texture": SubResource("Frame_0")}],
+"speed": 1.0}, {"frames": [{"duration": 0.02000000, "texture": SubResource("Pose_29")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_4")},
+{"duration": 0.02000000, "texture": SubResource("Sela_29_30_5")},
+{"duration": 0.02250000, "texture": SubResource("Pose_30")},
+{"duration": 0.02250000, "texture": SubResource("Sela_30_31_1")},
+{"duration": 0.02250000, "texture": SubResource("Sela_30_31_2")},
+{"duration": 0.02250000, "texture": SubResource("Sela_30_31_3")},
+{"duration": 0.02500000, "texture": SubResource("Pose_31")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_2")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_3")},
+{"duration": 0.02500000, "texture": SubResource("Sela_31_32_4")},
+{"duration": 0.03166667, "texture": SubResource("Pose_32")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_1")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_2")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_3")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_4")},
+{"duration": 0.03166667, "texture": SubResource("Sela_32_0_5")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
 "loop": false,
 "name": &"punch_uppercut_kanan",
-"speed": 1.0
-}]
+"speed": 1.0}, {"frames": [{"duration": 0.09538462, "texture": SubResource("Pose_0")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_1")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_2")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_3")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_4")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_5")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_6")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_7")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_8")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_9")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_10")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_11")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_12")},
+{"duration": 0.02000000, "texture": SubResource("Pose_33")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_4")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_5")},
+{"duration": 0.02250000, "texture": SubResource("Pose_34")},
+{"duration": 0.02250000, "texture": SubResource("Sela_34_35_1")},
+{"duration": 0.02250000, "texture": SubResource("Sela_34_35_2")},
+{"duration": 0.02250000, "texture": SubResource("Sela_34_35_3")},
+{"duration": 0.02500000, "texture": SubResource("Pose_35")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_2")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_3")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_4")},
+{"duration": 0.03166667, "texture": SubResource("Pose_36")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_1")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_2")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_3")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_4")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_5")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"uppercut_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.09538462, "texture": SubResource("Pose_0")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_1")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_2")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_3")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_4")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_5")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_6")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_7")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_8")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_9")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_10")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_11")},
+{"duration": 0.09538462, "texture": SubResource("Sela_0_33_12")}],
+"loop": false,
+"name": &"telegraph_uppercut_kiri",
+"speed": 1.0}, {"frames": [{"duration": 0.02000000, "texture": SubResource("Pose_33")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_1")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_2")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_3")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_4")},
+{"duration": 0.02000000, "texture": SubResource("Sela_33_34_5")},
+{"duration": 0.02250000, "texture": SubResource("Pose_34")},
+{"duration": 0.02250000, "texture": SubResource("Sela_34_35_1")},
+{"duration": 0.02250000, "texture": SubResource("Sela_34_35_2")},
+{"duration": 0.02250000, "texture": SubResource("Sela_34_35_3")},
+{"duration": 0.02500000, "texture": SubResource("Pose_35")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_1")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_2")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_3")},
+{"duration": 0.02500000, "texture": SubResource("Sela_35_36_4")},
+{"duration": 0.03166667, "texture": SubResource("Pose_36")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_1")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_2")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_3")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_4")},
+{"duration": 0.03166667, "texture": SubResource("Sela_36_0_5")},
+{"duration": 0.04000000, "texture": SubResource("Pose_0")}],
+"loop": false,
+"name": &"punch_uppercut_kiri",
+"speed": 1.0}]

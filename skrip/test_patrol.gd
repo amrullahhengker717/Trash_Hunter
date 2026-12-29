@@ -12,6 +12,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	assert(dunia.get_node("SpawnerMonster").get_active_count() == 4)
 	assert(g.prestasi.is_empty())
+	uji_tempo(dunia.get_node("ArenaTinju"))
 	uji_petinju(dunia.get_node("ArenaTinju"))
 	g.collect_trash({"name":"Sisa Apel","kategori":"organik"})
 	var salah := g.sort_trash(0,"anorganik")
@@ -63,6 +64,29 @@ func uji_petinju(arena: ArenaTinju) -> void:
 				sprite.play(aksi)
 				for i in sprite.sprite_frames.get_frame_count(aksi):
 					sprite.frame = i
-					assert(absf(wajah.position.x) < 100 and wajah.position.y > -255 and wajah.position.y < -80)
+					var pusat := wajah.position / 3.0
+					assert(absf(pusat.x) < 100 and pusat.y > -255 and pusat.y < -80)
 		arena.tutup_arena()
 	print("Lulus: identitas dan posisi wajah empat petinju.")
+
+func uji_tempo(arena: ArenaTinju) -> void:
+	for sisi in ["kiri", "kanan"]:
+		var sebelumnya := 0.0
+		for jenis in [&"jab", &"hook", &"uppercut"]:
+			var aksi := StringName("%s_%s" % [jenis, sisi])
+			var pemain := arena.pemain_tinju.sprite_frames
+			var lawan := arena.animasi_botol.sprite_frames
+			var siap := StringName("telegraph_" + str(aksi))
+			var pukul := StringName("punch_" + str(aksi))
+			var n := lawan.get_frame_count(siap)
+			assert(n >= 5)
+			assert(pemain.get_frame_count(aksi) >= 20)
+			assert(pemain.get_frame_count(aksi) == n + lawan.get_frame_count(pukul))
+			var durasi := arena.durasi_frame(lawan, siap, 0, n)
+			assert(is_equal_approx(durasi, ArenaTinju.ANCAMAN_MONSTER[jenis]))
+			var ayun := arena.durasi_frame(lawan, pukul, 0, arena.indeks_kontak(lawan, pukul))
+			assert(ayun < ArenaTinju.JARAK_ABA_KE_KONTAK)
+			var kontak := arena.durasi_frame(pemain, aksi, 0, arena.indeks_kontak(pemain, aksi))
+			assert(kontak > sebelumnya)
+			sebelumnya = kontak
+	print("Lulus: tempo, pose dan kontak enam pukulan untuk kedua petinju.")

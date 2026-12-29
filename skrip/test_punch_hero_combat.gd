@@ -86,7 +86,10 @@ func _process(delta: float) -> void:
 				arena.eksekusi_pukulan("uppercut")
 				
 		3: # Verifikasi Splash Banner "CRITICAL HIT!" dan Lift-off Uppercut
-			if (arena.monster_hp < arena.monster_max_hp and timer >= 0.50) or timer >= 0.65:
+			# Pastikan damage belum muncul selama ancang-ancang panjang.
+			if timer < 0.70:
+				assert(arena.monster_hp == arena.monster_max_hp)
+			if (arena.monster_hp < arena.monster_max_hp and timer >= 0.81) or timer >= 0.96:
 				timer = 0.0
 				step = 4
 				var crit_splash = arena.get_node_or_null("UI/CriticalSplash")

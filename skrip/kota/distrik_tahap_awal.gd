@@ -17,17 +17,19 @@ func _ready() -> void:
 	bingkai.color = Color("102336")
 	bingkai.z_index = -6
 	add_child(bingkai)
-	for tujuan in [["TOKO",Vector2(450,812)], ["BANK SAMPAH",Vector2(907,812)], ["GYM",Vector2(1570,641)], ["PILAH",Vector2(1200,1190)]]:
+	for tujuan in [["TOKO",Vector2(436,809)], ["BANK SAMPAH",Vector2(876,809)], ["GYM",Vector2(1574,641)], ["PILAH",Vector2(1200,1190)]]:
 		var label := Label.new()
 		label.text = tujuan[0]
 		label.add_theme_font_override("font",preload("res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf"))
 		label.z_index = 8
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.position = tujuan[1] - Vector2(125,0)
-		label.size.x = 250
+		label.position = tujuan[1] - Vector2(98,0)
+		label.size.x = 196
 		var gaya := StyleBoxFlat.new()
 		gaya.bg_color = Color("192a39")
-		gaya.set_corner_radius_all(5)
+		gaya.set_corner_radius_all(9)
+		gaya.border_width_bottom = 4
+		gaya.border_color = Color("ffb454")
 		gaya.content_margin_top = 4
 		gaya.content_margin_bottom = 4
 		label.add_theme_stylebox_override("normal",gaya)
@@ -64,7 +66,7 @@ func toggle_map_overview() -> void:
 		var tween = create_tween().set_parallel(true)
 		gerak_peta = tween
 		for label in lokasi:
-			label.add_theme_font_size_override("font_size",38 if is_overview_mode else 28)
+			label.add_theme_font_size_override("font_size",30 if is_overview_mode else 23)
 		if is_overview_mode:
 			tween.tween_property(kamera, "zoom", OVERVIEW_ZOOM, 0.35)
 			tween.tween_property(kamera, "global_position", Vector2(1200, 800), 0.35)

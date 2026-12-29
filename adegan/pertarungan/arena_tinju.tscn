@@ -109,8 +109,8 @@ position = Vector2(612, 290)
 
 [node name="AnimasiBotol" type="AnimatedSprite2D" parent="AreaPertarungan/Monster"]
 position = Vector2(0, 119)
-scale = Vector2(1.32, 1.32)
-offset = Vector2(9.358, -131.49)
+scale = Vector2(0.44, 0.44)
+offset = Vector2(28.074, -394.47)
 sprite_frames = ExtResource("9_tinju_botol")
 animation = &"idle"
 
@@ -130,8 +130,8 @@ script = ExtResource("7_stun")
 
 [node name="PemainRear" type="AnimatedSprite2D" parent="AreaPertarungan"]
 position = Vector2(536, 502)
-scale = Vector2(1.32, 1.32)
-offset = Vector2(0.0, -140.455)
+scale = Vector2(0.44, 0.44)
+offset = Vector2(0.0, -421.365)
 sprite_frames = ExtResource("3_tinju_pemain")
 animation = &"idle"
 

@@ -34,6 +34,9 @@
 
 [ext_resource type="Texture2D" path="res://aset/gambar/kota/kampung_bahari.svg" id="39_map"]
 
+[ext_resource type="Shader" path="res://skrip/kota/cahaya_pesisir.gdshader" id="40_cahaya"]
+[ext_resource type="Script" path="res://skrip/kota/taman.gd" id="41_taman"]
+
 [sub_resource type="RectangleShape2D" id="gedung0"]
 size = Vector2(510,108)
 
@@ -58,14 +61,22 @@ size = Vector2(155,199)
 [sub_resource type="RectangleShape2D" id="gedung7"]
 size = Vector2(148,102)
 
+[sub_resource type="ShaderMaterial" id="Cahaya"]
+shader = ExtResource("40_cahaya")
+
 [node name="DistrikTahapAwal" type="Node2D"]
 y_sort_enabled = true
 script = ExtResource("24_distrik_script")
 
 [node name="Pesisir" type="Sprite2D" parent="."]
 z_index = -5
+material = SubResource("Cahaya")
 position = Vector2(1200,800)
 texture = ExtResource("39_map")
+
+[node name="Taman" type="Node2D" parent="."]
+z_index = -4
+script = ExtResource("41_taman")
 
 [node name="Bangunan" type="StaticBody2D" parent="."]
 collision_layer = 4
