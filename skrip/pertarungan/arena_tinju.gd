@@ -309,6 +309,7 @@ var ayunan: Tween
 
 func reset_visual_pemain() -> void:
 	daya.aktif = -1
+	daya.fx.persiapan = 0.0
 	isyarat.hide()
 	if ayunan and ayunan.is_valid():
 		ayunan.kill()
@@ -426,7 +427,7 @@ func lepas_block() -> void:
 		pemain_tinju.play(&"block_release")
 
 # ==================== MEKANIK PUKULAN PEMAIN ====================
-func eksekusi_pukulan(tipe: String, spesial := -1) -> void:
+func eksekusi_pukulan(tipe: String, spesial := -1, dari_blok := false) -> void:
 	if player_state != PlayerState.IDLE or attack_cooldown > 0.0 or not is_active or combat_resolved:
 		return
 
@@ -452,15 +453,18 @@ func eksekusi_pukulan(tipe: String, spesial := -1) -> void:
 		_:
 			return
 
+	if spesial>=0:
+		kecepatan = 1.28 if tipe == "uppercut" else 1.14
+
 	# Durasi berasal dari urutan pose. Akselerasi gym tetap berlaku untuk jab.
 	var kontak := indeks_kontak(frames, animasi_pukul)
 	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, kontak) / kecepatan
 	var pemulihan = durasi_frame(frames, animasi_pukul, kontak, frames.get_frame_count(animasi_pukul)) / kecepatan
-	durasi_cooldown = waktu_impact + pemulihan + jeda_tambahan
+	var pembuka := .58 if spesial >= 0 else 0.0
+	durasi_cooldown = pembuka + waktu_impact + pemulihan + jeda_tambahan
 	attack_cooldown = durasi_cooldown
 	player_state = PlayerState.ATTACKING
-	pemain_tinju.play(animasi_pukul, kecepatan)
-	waktu_kontak = waktu_impact
+	waktu_kontak = pembuka + waktu_impact
 	isyarat.text = tipe.to_upper() + "   /   " + arah_pukul.to_upper()
 	isyarat.add_theme_color_override("font_color", WARNA_JURUS[tipe])
 	if spesial>=0:
@@ -469,6 +473,34 @@ func eksekusi_pukulan(tipe: String, spesial := -1) -> void:
 	isyarat.show()
 	var sisi := 1.0 if arah_pukul == "kanan" else -1.0
 	sisi_pukulan = sisi
+	var duel_saat_ini := nomor_duel
+	if spesial >= 0:
+		# Rapatkan kepalan, pindah tumpuan dan lepaskan guard sebelum melontar.
+		daya.fx.persiapan = .01
+		if dari_blok:
+			pemain_tinju.play(&"block_release",1.9)
+		else:
+			pemain_tinju.play(&"block",.87)
+		daya.suara_aksi("ayun",-10,.70)
+		ayunan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		ayunan.tween_property(pemain_tinju,"position",POSISI_PEMAIN+Vector2(5*sisi,8),.105)
+		ayunan.parallel().tween_property(pemain_tinju,"rotation",-sisi*.05,.105)
+		ayunan.parallel().tween_property(daya.fx,"persiapan",.37,.105)
+		if dari_blok:
+			ayunan.tween_callback(func(): pemain_tinju.play(&"block",1.22))
+		ayunan.tween_property(pemain_tinju,"position",POSISI_PEMAIN+Vector2(-13*sisi,13),.135)
+		ayunan.parallel().tween_property(pemain_tinju,"rotation",sisi*.085,.135)
+		ayunan.parallel().tween_property(daya.fx,"persiapan",1.0,.135)
+		ayunan.tween_callback(func(): daya.suara_aksi("blok",-9,.8))
+		ayunan.tween_interval(.12)
+		ayunan.tween_callback(func(): pemain_tinju.play(&"block_release"))
+		ayunan.tween_property(pemain_tinju,"position",POSISI_PEMAIN,.22)
+		ayunan.parallel().tween_property(pemain_tinju,"rotation",0.0,.22)
+		ayunan.parallel().tween_property(daya.fx,"persiapan",0.0,.22)
+		await ayunan.finished
+		if not pukulan_pemain_aktif(duel_saat_ini):
+			return
+	pemain_tinju.play(animasi_pukul, kecepatan)
 	var asal := POSISI_PEMAIN
 	# Pindahkan berat ke kaki belakang, putar bahu, baru dorong ke sasaran.
 	var tarik := Vector2(6,-3)
@@ -484,11 +516,12 @@ func eksekusi_pukulan(tipe: String, spesial := -1) -> void:
 		putar = -sisi*0.09
 	var kunci := 0.016 if tipe == "jab" else (0.08 if tipe == "hook" else 0.14)
 	var siap: float = waktu_impact - minf(waktu_impact*0.50, 0.19)
+	kunci = minf(kunci,siap*.65)
 	var bahu := sisi * (0.016 if tipe == "jab" else (0.195 if tipe == "hook" else 0.065))
 	var lepas: float = waktu_impact-siap
 	ayunan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	ayunan.tween_property(pemain_tinju,"position",asal+tarik,siap-kunci)
-	ayunan.parallel().tween_property(pemain_tinju,"rotation",bahu,siap-kunci)
+	ayunan.tween_property(pemain_tinju,"position",asal+tarik,maxf(.01,siap-kunci))
+	ayunan.parallel().tween_property(pemain_tinju,"rotation",bahu,maxf(.01,siap-kunci))
 	ayunan.tween_interval(kunci)
 	ayunan.tween_property(pemain_tinju,"position",asal+sasaran,lepas).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar,lepas)
@@ -499,7 +532,6 @@ func eksekusi_pukulan(tipe: String, spesial := -1) -> void:
 
 	var serangan_berulang = (tipe == pukulan_pemain_sebelumnya)
 	pukulan_pemain_sebelumnya = tipe
-	var duel_saat_ini = nomor_duel
 	rentetan = rentetan+1 if serangan_berulang else 1
 	desis(duel_saat_ini,waktu_impact)
 	if spesial<0 and rentetan >= (3 if tipe == "jab" else 2) and jeda_elak_monster <= 0.0:
@@ -588,7 +620,8 @@ func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1) 
 		daya.tambah(8)
 		daya.fx.pancar(daya.fx.musuh, WARNA_JURUS[tipe_pukul],-1, .76 if tipe_pukul=="jab" else 1.18)
 	daya.lawan = minf(100.0,daya.lawan+9)
-	dentum(tipe_pukul)
+	if spesial < 0:
+		dentum(tipe_pukul)
 	jeda_visual = 0.028 if tipe_pukul == "jab" else 0.046
 	pemain_tinju.speed_scale = 0.18
 	dorong = 0.027 if tipe_pukul == "jab" else 0.061
@@ -674,7 +707,7 @@ func update_monster_ai(delta: float) -> void:
 
 	match monster_state:
 		MonsterState.IDLE:
-			if monster_timer <= 0.0:
+			if monster_timer <= 0.0 and daya.aktif < 0:
 				mulai_telegraph_serangan()
 		MonsterState.TELEGRAPH:
 			if not aba_aba_elak and monster_timer <= sisa_aba_elak:
@@ -794,9 +827,10 @@ func lepaskan_serangan_monster() -> void:
 			efek_stun.mulai_stun()
 		return
 
-	if player_state == PlayerState.BLOCKING:
+	if player_state == PlayerState.BLOCKING or daya.fx.persiapan > 0:
 		daya.fx.pancar(daya.fx.pusat,Color("64eaff"),-1,1.15)
-		daya.tambah(8)
+		if daya.aktif < 0:
+			daya.tambah(8)
 		dentum("block")
 		player_hp = max(0, player_hp - 2)
 		GameManager.damage_player(2)
@@ -972,9 +1006,10 @@ func update_shake(delta: float) -> void:
 func atur_kamera(delta: float) -> void:
 	# Kedua petinju memakai skala yang sama. Kamera mengikuti pergeseran bahu.
 	var target := (pemain_tinju.position-POSISI_PEMAIN)*0.22 + (monster_node.position-POSISI_MONSTER)*0.32
+	target += Vector2(-42,20)*daya.fx.persiapan
 	fokus = fokus.lerp(target,1.0-exp(-delta*12.0))
 	dorong *= exp(-delta*11.0)
-	var zoom := 2.36+dorong
+	var zoom := 2.36+dorong+.43*daya.fx.persiapan
 	area_pertarungan.scale = Vector2.ONE*zoom
 	area_pertarungan.position = Vector2(576,324)-(Vector2(570,217)+fokus)*zoom+hentak
 	bg.pivot_offset = bg.size*0.5
@@ -1016,5 +1051,4 @@ func desis(duel: int, durasi: float) -> void:
 
 func dentum(jurus: String) -> void:
 	var nada: float = {"jab":1.25,"hook":.98,"uppercut":.81,"block":1.2}.get(jurus,1.0)
-	daya.suara_aksi("hantam",-11 if jurus=="block" else -5,nada)
-	daya.suara_aksi("blok" if jurus=="block" else "ayun",-9,nada*1.17)
+	daya.suara_aksi("blok" if jurus=="block" else "hantam",-5,nada*randf_range(.96,1.04))

@@ -2,10 +2,14 @@ extends Node2D
 
 # Koordinat desain mengikuti tinggi 670 px dari petinju HD, dengan telapak di y=0.
 const TINTA := Color("211d2c")
-const SARUNG := preload("res://aset/gambar/monster/sarung_ring.svg")
+const ATLAS := preload("res://aset/gambar/monster/plastik/ring_hd_0.webp")
+const ASAL := Vector2(2710,2212)
+const KULIT := Color("daab8d")
+var kaus: Polygon2D
+var lengan_depan := Node2D.new()
 var sprite: AnimatedSprite2D
 var wajah: Sprite2D
-var sarung: Array[Sprite2D] = []
+var sarung: Array[Polygon2D] = []
 var siku: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
 var pundak: Array[Vector2] = [Vector2.ZERO,Vector2.ZERO]
 var badan := Vector2.ZERO
@@ -56,17 +60,48 @@ static func irama(acuan: SpriteFrames, ancaman: Dictionary) -> SpriteFrames:
 					hasil.add_frame(tinju, pose, acuan.get_frame_duration(aksi,i)/acuan.get_animation_speed(aksi))
 	return hasil
 
-func pasang(induk: AnimatedSprite2D, kepala: Sprite2D, kaus: Color, bawah: Color) -> void:
+# Koordinat gambar pada pose siap. Manset ikut satu transformasi dengan kepalan.
+func potongan(titik: PackedVector2Array, pusat: Vector2) -> Polygon2D:
+	var potong := Polygon2D.new()
+	var uv := PackedVector2Array()
+	var lokal := PackedVector2Array()
+	for t in titik:
+		uv.append(t+ASAL)
+		lokal.append(t-pusat)
+	potong.texture = ATLAS
+	potong.polygon = lokal
+	potong.uv = uv
+	add_child(potong)
+	return potong
+
+func pasang(induk: AnimatedSprite2D, kepala: Sprite2D, kain: Color, bawah: Color) -> void:
 	sprite = induk
 	posisi_lalu = induk.global_position
 	wajah = kepala
-	warna = kaus
+	warna = kain
 	celana = bawah
+	kaus = potongan(PackedVector2Array([
+		Vector2(120,315),Vector2(144,292),Vector2(157,277),Vector2(165,243),
+		Vector2(195,244),Vector2(210,248),Vector2(220,282),Vector2(231,299),
+		Vector2(235,359),Vector2(270,451),Vector2(248,442),Vector2(240,461),
+		Vector2(211,440),Vector2(195,416),Vector2(157,469),Vector2(145,439),
+		Vector2(108,460),Vector2(111,434),Vector2(88,441),Vector2(117,359)
+	]),Vector2(179,320))
+	add_child(lengan_depan)
+	lengan_depan.draw.connect(gambar_lengan)
+	if kepala.name != &"KepalaBotol":
+		kaus.modulate = Color(warna.r/.69,warna.g/.52,warna.b/.33)
 	for i in 2:
-		var tangan := Sprite2D.new()
-		tangan.texture = SARUNG
-		tangan.flip_h = i == 1
-		add_child(tangan)
+		var tangan := potongan(PackedVector2Array([
+			Vector2(116,259),Vector2(126,240),Vector2(144,240),Vector2(161,245),
+			Vector2(166,253),Vector2(165,281),Vector2(153,297),Vector2(144,305),
+			Vector2(129,299),Vector2(114,284),Vector2(112,273)
+		]),Vector2(139,270))
+		if i == 1:
+			var lokal := tangan.polygon
+			for j in lokal.size():
+				lokal[j].x *= -1
+			tangan.polygon = lokal
 		sarung.append(tangan)
 	sprite.animation_changed.connect(ganti_aksi)
 	ganti_aksi()
@@ -136,17 +171,20 @@ func perbarui_pose(delta: float) -> void:
 	badan.x += arah*12.0
 	wajah.position = badan + Vector2(arah*11,-168).rotated(putar*0.63)
 	wajah.rotation = putar*0.45
+	kaus.position = badan
+	kaus.rotation = putar*.73
+	kaus.scale = Vector2(1.05,clampf(1.0-(badan.y+350)*.002,.84,1.09))
 	for i in 2:
 		var s := -1.0 if i == 0 else 1.0
 		var aktif := s == tanda
-		var jaga := Vector2(s*91,-64+napas*4*s)
-		var siku_lokal := Vector2(s*108,39)
+		var jaga := Vector2(s*(73+napas*4)+6*cos(waktu*3.4),-57+napas*7*s)
+		var siku_lokal := Vector2(s*(103+napas*4),35+napas*s*5)
 		var tangan := jaga
-		var besar := 0.42
+		var besar := 1.09
 		if di_kota:
-			jaga = Vector2(s*91-33*ayun*s,41+20*ayun*s)
+			jaga = Vector2(s*105-37*ayun*s,87+16*ayun*s)
 			tangan = jaga
-			siku_lokal = Vector2(s*103,5+ayun*s*22)
+			siku_lokal = Vector2(s*110,14+ayun*s*19)
 		if aktif:
 			var awal := Vector2(95*s,-112)
 			var akhir := Vector2(12*s,-145)
@@ -159,12 +197,12 @@ func perbarui_pose(delta: float) -> void:
 			tangan += (awal-jaga)*angkat + (akhir-jaga)*rentang
 			var busur := 4.0*angkat*rentang
 			if hook:
-				tangan += Vector2(s*43,-56)*busur
+				tangan += Vector2(s*32,-50)*busur
 			elif bawah:
 				tangan += Vector2(-s*36,27)*busur
-			siku_lokal += Vector2(s*(74 if hook else 23),53 if bawah else -34)*angkat
+			siku_lokal += Vector2(s*(59 if hook else 12),75 if bawah else -28)*angkat
 			siku_lokal += Vector2(s*(29 if hook else -53),-82 if hook else -49)*rentang
-			besar += rentang*0.37
+			besar += rentang*.86
 		else:
 			tangan += Vector2(-s*7,-13)*(angkat+rentang)
 		pundak[i] = badan + Vector2(64*s,-56).rotated(putar)
@@ -172,33 +210,34 @@ func perbarui_pose(delta: float) -> void:
 		sarung[i].position = badan+tangan.rotated(putar*0.72)
 		# Sumbu manset mengikuti rotasi lengan, termasuk ketika tangan diturunkan.
 		var lengan := sarung[i].position-siku[i]
-		var sudut := atan2(lengan.x,-lengan.y)
-		sarung[i].rotation = lerp_angle(sarung[i].rotation,sudut,1.0-exp(-delta*55.0)) if delta>0 else sudut
+		var sudut := atan2(lengan.x,-lengan.y) + s*.33
+		sarung[i].rotation = lerp_angle(sarung[i].rotation,sudut,1.0-exp(-delta*46.0)) if delta>0 else sudut
 		sarung[i].scale = Vector2.ONE*besar
 		sarung[i].z_index = 2 if aktif else 1
 	queue_redraw()
+	lengan_depan.queue_redraw()
 
-func bidang(titik: PackedVector2Array, isi: Color, garis := 0.0) -> void:
-	draw_colored_polygon(titik,isi)
+func bidang(titik: PackedVector2Array, isi: Color, garis := 0.0, kanvas: Node2D = self) -> void:
+	kanvas.draw_colored_polygon(titik,isi)
 	if garis > 0.0:
 		titik.append(titik[0])
-		draw_polyline(titik,TINTA,garis,true)
+		kanvas.draw_polyline(titik,TINTA,garis,true)
 
 # Siluet utuh. Seluruh garis luar dibuat sebelum isi, tanpa garis potong di siku.
-func anggota(a: Vector2, b: Vector2, c: Vector2, lebar: float, isi: Color) -> void:
+func anggota(a: Vector2, b: Vector2, c: Vector2, lebar: float, isi: Color, kanvas: Node2D = self) -> void:
 	var jalur := PackedVector2Array([a, a.lerp(b,.80), a.lerp(c,.5).lerp(b,.93), b.lerp(c,.20), c])
 	for tepi in [true,false]:
 		var warna_garis := TINTA if tepi else isi
 		var w := lebar + (10.0 if tepi else 0.0)
 		# Garis bersudut tajam menghasilkan tonjolan saat siku terlipat.
 		for i in range(1,jalur.size()):
-			draw_line(jalur[i-1],jalur[i],warna_garis,w,true)
+			kanvas.draw_line(jalur[i-1],jalur[i],warna_garis,w,true)
 		for titik in jalur:
-			draw_circle(titik,w*.5,warna_garis,true,-1,true)
+			kanvas.draw_circle(titik,w*.5,warna_garis,true,-1,true)
 	var geser := Vector2(-lebar*.20,-2)
-	draw_line(a+geser,b+geser,isi.lightened(.14),lebar*.33,true)
-	draw_line(b+geser,c+geser,isi.lightened(.14),lebar*.33,true)
-	draw_circle(b+geser,lebar*.165,isi.lightened(.14))
+	kanvas.draw_line(a+geser,b+geser,isi.lightened(.14),lebar*.33,true)
+	kanvas.draw_line(b+geser,c+geser,isi.lightened(.14),lebar*.33,true)
+	kanvas.draw_circle(b+geser,lebar*.165,isi.lightened(.14))
 
 func _draw() -> void:
 	var pinggul := Vector2(badan.x*.55,-232+(badan.y+350)*.55)
@@ -210,29 +249,57 @@ func _draw() -> void:
 		var lutut := Vector2(s*76+pinggul.x*.6+arah*angkat_kaki*46,-140+(pinggul.y+232)*.35-angkat_kaki*30)
 		var kaki := Vector2(s*(92-41*langkah)+pijak*188*langkah,-38-angkat_kaki*58)
 		anggota(pinggul+Vector2(s*36,0),lutut,kaki,65,celana)
-		draw_line(lutut+Vector2(-30,0),lutut+Vector2(30,0),celana.lightened(.20),9,true)
+		draw_set_transform(lutut,s*.18)
+		draw_rect(Rect2(-23,-28,42,48),TINTA)
+		draw_rect(Rect2(-20,-25,36,42),Color("75835f") if s<0 else Color("93765b"))
+		for k in 3:
+			draw_line(Vector2(-27,k*13-17),Vector2(-13,k*13-17),TINTA,4,true)
+		draw_set_transform(Vector2.ZERO)
 		var sepatu := kaki+Vector2(s*32+arah*19,17)
 		anggota(kaki+Vector2(0,-16),kaki,sepatu,46,Color("322838"))
 		draw_line(kaki+Vector2(-s*14,24),sepatu+Vector2(s*19,9),Color("f3d6aa"),12,true)
 		for k in 3:
 			draw_line(kaki+Vector2(-9,k*8-12),kaki+Vector2(12,k*8-10),Color("dfc39f"),4,true)
-	draw_set_transform(badan,putar,Vector2(1,clampf((pinggul.y-badan.y)/118,.74,1.15)))
-	var siluet := PackedVector2Array([Vector2(-91,-46),Vector2(-79,-76),Vector2(-42,-99),Vector2(42,-99),Vector2(79,-76),Vector2(91,-46),Vector2(73,15),Vector2(82,102),Vector2(70,131),Vector2(-70,131),Vector2(-82,102),Vector2(-73,15)])
-	bidang(siluet,warna,7)
-	bidang(PackedVector2Array([Vector2(-78,-45),Vector2(-38,-81),Vector2(18,-80),Vector2(-38,-9),Vector2(-72,90),Vector2(-65,34)]),warna.lightened(.22))
-	bidang(PackedVector2Array([Vector2(51,-66),Vector2(83,-47),Vector2(63,31),Vector2(76,99),Vector2(22,98),Vector2(49,78)]),warna.darkened(.29))
-	draw_arc(Vector2(0,-90),48,0,PI,24,TINTA,17,true)
-	draw_arc(Vector2(0,-90),48,0,PI,24,Color("ffda8a"),6,true)
-	draw_rect(Rect2(-75,96,150,33),TINTA)
-	draw_rect(Rect2(-73,102,146,7),Color("f5d8a2"))
-	draw_circle(Vector2(0,28),48,TINTA,true,-1,true)
-	draw_arc(Vector2(0,28),41,0,TAU,40,warna.lightened(.32),3,true)
-	bidang(PackedVector2Array([Vector2(3,-5),Vector2(-25,35),Vector2(-4,35),Vector2(-14,63),Vector2(26,20),Vector2(7,20),Vector2(18,-5)]),Color("ffcf65"))
-	draw_set_transform(Vector2.ZERO)
+
+func gambar_lengan() -> void:
 	for i in 2:
-		var ujung := sarung[i].position+Vector2.DOWN.rotated(sarung[i].rotation)*sarung[i].scale.y*49
-		anggota(pundak[i],siku[i],ujung,51,warna.darkened(.24))
-		var normal := (ujung-siku[i]).orthogonal().normalized()
-		for k in 2:
-			var pita := ujung.lerp(siku[i],.22+.13*k)
-			draw_line(pita-24*normal,pita+24*normal,Color("eed3a2"),8,true)
+		var a := pundak[i]
+		var b := siku[i]
+		var c := sarung[i].position
+		var v := (c-b).normalized()
+		var n := v.orthogonal()
+		anggota(a,a.lerp(b,.48),b,37,KULIT,lengan_depan)
+		# Lengan pendek, ujung kain berjumbai dan balutan mengikuti lengkung siku.
+		var u := (b-a).normalized()
+		var q := u.orthogonal()
+		var bibir := a+u*42
+		bidang(PackedVector2Array([a-q*24-u*8,a-u*25,a+q*25-u*13,
+			bibir+q*28+u*10,bibir+q*12,bibir+u*5,bibir-q*18,bibir-q*25+u*6]),warna.darkened(.26),4,lengan_depan)
+		# Lebar dan pencahayaan berubah dari otot di siku ke pergelangan yang lebih kecil.
+		var sisi := 1 if i == 1 else -1
+		var tepi := PackedVector2Array()
+		var tepi_lain := PackedVector2Array()
+		var sorot := PackedVector2Array()
+		var punggung := PackedVector2Array()
+		var jarak := c.distance_to(b)
+		if jarak < 2: continue
+		for k in 9:
+			var t := k*.125
+			var r := 17+4*sin(PI*t)-4*t
+			var tengah := b.lerp(c,t)+n*sisi*3*sin(PI*t)
+			tepi.append(tengah+n*r)
+			tepi_lain.insert(0,tengah-n*r)
+			sorot.append(tengah-n*r*.47)
+			punggung.append(tengah+n*r*.72)
+		tepi.append_array(tepi_lain)
+		lengan_depan.draw_colored_polygon(tepi,Color("e2bf9c"))
+		lengan_depan.draw_polyline(tepi,TINTA,3.4,true)
+		lengan_depan.draw_polyline(sorot,Color("ffe4c2"),8,true)
+		lengan_depan.draw_polyline(punggung,Color("ae866c"),7,true)
+		if jarak>26:
+			for j in 5:
+				var t := .06+j*.158
+				var r := 16+4*sin(PI*t)-4*t
+				var q0 := b.lerp(c,t)+n*sisi*3*sin(PI*t)
+				var roll := -sisi*4.0 if j%2==0 else sisi*2.0
+				lengan_depan.draw_polyline(PackedVector2Array([q0-n*r+v*roll,q0-n*r*.55-v*3,q0-v*5,q0+n*r*.55-v*3,q0+n*r-v*roll]),Color("684d43"),2.6,true)

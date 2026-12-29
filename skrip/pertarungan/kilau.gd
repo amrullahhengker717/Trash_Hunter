@@ -7,7 +7,31 @@ var musuh := Vector2.ZERO
 var isi := -1.0
 var lawan := -1.0
 var warna := Color.WHITE
+var persiapan := 0.0
+var petinju: AnimatedSprite2D
+var jubah := ColorRect.new()
+var bahan := ShaderMaterial.new()
+var nyala := 0.0
 var ledakan: Array[Dictionary] = []
+
+func pasang(pemain: AnimatedSprite2D) -> void:
+	bahan.shader = preload("res://skrip/pertarungan/nyala.gdshader")
+	jubah.material = bahan
+	jubah.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	jubah.visible = false
+	petinju = pemain
+	var ring := pemain.get_parent()
+	ring.add_child(jubah)
+	ring.move_child(jubah,0)
+	jubah.scale = pemain.scale
+
+func padam() -> void:
+	persiapan = 0
+	nyala = 0
+	jubah.hide()
+	ledakan.clear()
+	queue_redraw()
 
 func pancar(pos: Vector2, c: Color, tipe := -1, besar := 1.0, asal := Vector2.ZERO) -> void:
 	ledakan.append({"p":pos,"asal":asal,"c":c,"jenis":tipe,"skala":besar,"t":0.0,
@@ -17,6 +41,17 @@ func _process(dt: float) -> void:
 	if not is_visible_in_tree():
 		return
 	usia += dt
+	var sasaran := 0.0 if isi < 0 else .36+.64*isi
+	nyala = lerpf(nyala,sasaran,1.0-exp(-dt*17.0))
+	jubah.visible = nyala > .035
+	if jubah.visible:
+		var tinggi := 372+179*nyala+23*persiapan
+		jubah.size = Vector2(380+116*nyala,tinggi)
+		jubah.position = petinju.position+Vector2(-jubah.size.x*.5,-253-tinggi)*jubah.scale
+		jubah.modulate.a = minf(1.0,nyala*1.75)
+		bahan.set_shader_parameter("fase",usia)
+		bahan.set_shader_parameter("daya",nyala)
+		bahan.set_shader_parameter("bara",warna)
 	for i in range(ledakan.size()-1,-1,-1):
 		ledakan[i].t += dt/ledakan[i].lama
 		if ledakan[i].t >= 1:
@@ -29,50 +64,64 @@ func garis(a: Vector2,b: Vector2,c: Color,w: float) -> void:
 	draw_line(a,b,Color(Color.WHITE,c.a),w*.62,true)
 
 func serpih(pos: Vector2, arah: Vector2, r: float, w: float, c: Color) -> void:
-	if r <= .01 or w <= .01 or c.a <= .001:
+	# Ketika meredup, serpihan yang lebih kecil dari satu piksel tidak perlu ditriangulasi.
+	if r < 1.0 or w < .5 or c.a < .02:
 		return
 	var sisi := arah.orthogonal()*w
 	draw_colored_polygon(PackedVector2Array([pos-arah*r*.4,pos+sisi,pos+arah*r,pos-sisi]),c)
 
 func aura(p: Vector2,tenaga: float,c: Color) -> void:
-	var r := 107+tenaga*41+6*sin(usia*10)
-	for i in 3:
-		var awal := usia*(2.8+i*.8)+i*TAU/3
-		draw_arc(p,r+8*i,awal,awal+1.45,32,Color(c,.18),14,true)
-		draw_arc(p,r+8*i,awal,awal+1.45,32,Color(c,.9),3,true)
-		draw_arc(p,r+8*i,awal+1,awal+1.45,12,Color.WHITE,2,true)
-	for i in 26:
-		var t := fposmod(usia*1.24+i*.618,1)
-		var a := i*2.4+usia*.54
-		var v := Vector2.from_angle(a)*Vector2(1,1.18)
-		var q := p + v*(r+86-106*t)
-		garis(q,q+v*(7+26*t),Color(c,sin(t*PI)),2.4)
-	if tenaga>=1:
-		for i in 8:
-			var a := i*TAU/8-usia
-			var v := Vector2.from_angle(a)
-			serpih(p+v*(r+21),v,25,5,c)
+	for i in 34:
+		var t := fposmod(usia*(.93+.31*sin(i*49))+i*.618,1.0)
+		var s := -1.0 if i%2==0 else 1.0
+		var x := s*(78+sin(i*13.0)*43+tenaga*35+sin(i+7*t)*17-51*t*t)
+		var q := p+Vector2(x,215-t*(300+tenaga*160))
+		var v := Vector2(s*(.28*sin(i-5*t)-.12),-1)
+		var a := sin(t*PI)*minf(1.0,.3+tenaga)
+		if i%3==0:
+			garis(q,q+v*(10+24*t),Color(c,a*.79),1.5)
+		else:
+			serpih(q,v,4+8*t,2.6,Color(c.lightened(.4),a))
+	# Refleksi api menyapu tepi kiri dan kanan sarung.
+	for s in [-1,1]:
+		for j in 4:
+			var t := fposmod(usia*1.65+j*.25,1.0)
+			var q := p+Vector2(s*(90+15*cos(t*6+j)),136-206*t)
+			var v := Vector2(s*.22*cos(t*7),-1)
+			serpih(q,v,28+12*tenaga,5,Color(c,sin(PI*t)*.72))
+			serpih(q,v,21,2,Color(Color.WHITE,sin(PI*t)*.9))
 
 func naga(p: Vector2,a: Vector2,t: float,c: Color) -> void:
-	var ujung := a
+	var ujung := a+Vector2(-45,85)
 	for i in range(1,24):
 		var z := i/23.0
-		var q := a.lerp(p,z)+Vector2(48*sin(z*TAU),-80*sin(PI*z))
+		var q := (a+Vector2(-45,85)).lerp(p,z)+Vector2(62*sin(z*TAU+t*2),-83*sin(PI*z))
 		draw_line(ujung,q,Color("e84024",c.a*.52),z*67,true)
 		draw_line(ujung,q,Color("ffe374",c.a),z*24,true)
 		if i%2==0:
 			serpih(q,Vector2(-.8,-.6),46*z,17*z,c)
 		ujung=q
-	draw_set_transform(p+Vector2(-18,-44*t),-.35,Vector2.ONE*(1+t*.34))
+	draw_set_transform(p+Vector2(-38+65*t,-115*t),-.55+t*.25,Vector2.ONE*(1+t*.46))
 	var forma := PackedVector2Array([Vector2(-111,-60),Vector2(-39,-41),Vector2(-77,-83),Vector2(13,-37),Vector2(38,-41),Vector2(28,-19),Vector2(85,-8),Vector2(72,16),Vector2(18,7),Vector2(62,43),Vector2(8,37),Vector2(-41,12),Vector2(-102,20),Vector2(-64,-11)])
-	draw_colored_polygon(forma,Color("dd3b21",c.a))
+	draw_colored_polygon(forma,Color("ad2013",c.a))
+	draw_colored_polygon(PackedVector2Array([Vector2(-65,-32),Vector2(0,-27),Vector2(26,-14),Vector2(73,-3),Vector2(67,9),Vector2(16,4),Vector2(-19,22)]),Color("ff8c25",c.a))
+	for i in 3:
+		serpih(Vector2(30+15*i,7+i*2),Vector2.DOWN,12,5,Color("fffbc1",c.a))
+		serpih(Vector2(-45-10*i,-18+12*i),Vector2(-1,-.3),70+18*i,7,Color("ffca49",c.a))
 	draw_polyline(forma,Color("ffdf69",c.a),6,true)
 	serpih(Vector2(5,-15),Vector2(-1,-.37),34,8,Color("fffbd0",c.a))
 	serpih(Vector2(55,10),Vector2.DOWN,15,6,Color(Color.WHITE,c.a))
 	draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
-	if isi >= 0: aura(pusat,isi,warna)
+	if persiapan>0:
+		var layar := get_viewport_rect().size
+		draw_rect(Rect2(Vector2.ZERO,layar),Color("091333",persiapan*.19))
+		for i in 36:
+			var v := Vector2.from_angle(i*2.4)
+			var p := layar*.5+v*Vector2(layar.x*.59,layar.y*.74)
+			serpih(p,-v,80+120*persiapan,3+5*persiapan,Color(warna,persiapan*.78))
+	if nyala > .05: aura(pusat,nyala,warna)
 	if lawan >= 0: aura(musuh,lawan,Color("ff5d47"))
 	for e in ledakan:
 		var t: float = e.t
@@ -83,7 +132,7 @@ func _draw() -> void:
 			naga(p,e.asal,t,c)
 		elif e.jenis == 1:
 			garis(e.asal,p,c,9*(1-t))
-			draw_arc(p,38+55*t,0,TAU,32,c,3,true)
+			serpih(p,Vector2.UP,102*(1-t),11,c)
 		elif e.jenis == 2:
 			for j in 3:
 				var a := p
@@ -106,7 +155,11 @@ func _draw() -> void:
 				draw_arc(Vector2.ZERO,75+i*24,mulai,mulai+3,36,Color(Color.WHITE,c.a),5,true)
 			draw_set_transform(Vector2.ZERO)
 		var alfa := clampf(1-t*1.6,0,1)
-		draw_arc(p,r,0,TAU,52,Color(c,.65*alfa),10*alfa+1,true)
+		for j in 10:
+			var arah := Vector2.from_angle(j*2.40)
+			var kilat := p+arah*(r*.52)
+			serpih(kilat,arah,(48+40*sin(17*j))*alfa,11*alfa,Color(c,alfa*.87))
+			serpih(kilat,arah,52*alfa,4*alfa,Color(Color.WHITE,alfa))
 		draw_circle(p,47*alfa,Color("fff6c6",alfa*.8))
 		for i in 19:
 			var v := Vector2.from_angle(i*2.4)

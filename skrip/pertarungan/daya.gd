@@ -32,6 +32,7 @@ func _ready() -> void:
 	var ui: Control = arena.get_node("UI")
 	ui.z_index = 4
 	ui.add_child(fx)
+	fx.pasang(arena.pemain_tinju)
 	ui.move_child(fx,0)
 	for i in 8:
 		var audio := AudioStreamPlayer.new()
@@ -40,7 +41,7 @@ func _ready() -> void:
 	add_child(isi)
 	isi.stream = SUARA.isi
 	isi.volume_db = -8
-	isi.pitch_scale = .76
+	isi.pitch_scale = 1.0
 	for b in [bar,bar_lawan]:
 		ui.add_child(b)
 		b.show_percentage = false
@@ -96,7 +97,7 @@ func reset() -> void:
 	aktif = -1
 	fx.isi = -1
 	fx.lawan = -1
-	fx.ledakan.clear()
+	fx.padam()
 	isi.stop()
 	for a in suara:
 		a.stop()
@@ -128,7 +129,7 @@ func tambah(n: float) -> void:
 	energi = minf(100.0,energi+n)
 	if energi>=100 and lama<100:
 		isi.stop()
-		suara_aksi("siap",-8,1.26)
+		suara_aksi("siap",-7,1.09)
 		fx.pancar(fx.pusat,fx.warna,-1,1.6)
 
 func perbarui(delta: float, blok: bool) -> void:
@@ -139,20 +140,25 @@ func perbarui(delta: float, blok: bool) -> void:
 		tambah(42.0*delta)
 	elif isi.playing:
 		isi.stop()
-	fx.isi = energi/100.0 if blok or energi>=100 else -1.0
+	fx.isi = energi/100.0 if blok or energi>=100 or fx.persiapan>0 else -1.0
+	if aktif>=0 and fx.persiapan>0:
+		fx.isi = 1.0
 	fx.lawan = 1.0 if kuat else -1.0
 	tampilkan()
 
 func lepas() -> void:
 	if energi<100 or aktif>=0 or arena.attack_cooldown>0 or not arena.is_active or arena.combat_resolved:
 		return
-	arena.lepas_block()
 	if arena.is_player_busy:
 		return
+	var dari_blok: bool = arena.player_state == arena.PlayerState.BLOCKING or (
+		arena.pemain_tinju.animation == &"block_release" and arena.pemain_tinju.frame == 0
+	)
+	arena.lepas_block()
 	aktif = GameManager.emblem
 	energi = 0
 	isi.stop()
-	arena.eksekusi_pukulan(Emblem.PUKUL[aktif],aktif)
+	arena.eksekusi_pukulan(Emblem.PUKUL[aktif],aktif,dari_blok)
 
 func khusus(id: int,tipe: String,duel: int) -> void:
 	var jumlah := 3 if id==1 else 1
@@ -162,7 +168,7 @@ func khusus(id: int,tipe: String,duel: int) -> void:
 		if duel != arena.nomor_duel or not arena.is_active or arena.combat_resolved:
 			return
 		var titik := fx.musuh+Vector2((i-1)*36 if jumlah>1 else 0,-26 if i==1 else 15)
-		suara_aksi(Emblem.NAMA[id].to_lower(),-3,1.0+i*.06)
+		suara_aksi(Emblem.NAMA[id].to_lower(),-4,1.0+i*.06)
 		fx.pancar(titik,Emblem.WARNA[id],id,1.37 if jumlah==1 else .8,fx.pusat)
 		arena.shake_screen(6 if jumlah==1 else 3,.19)
 		arena.terapkan_damage_ke_monster(Emblem.DAMAGE[id],tipe,id)
