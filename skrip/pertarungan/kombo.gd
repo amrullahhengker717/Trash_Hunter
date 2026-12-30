@@ -1,8 +1,17 @@
 extends RefCounted
 
 const E := preload("res://skrip/pertarungan/emblem.gd")
-const LAMA := 1.27
-const TEMPO_PEMBUKA := 1.08 / LAMA
+const DURASI := [1.27,1.08,1.16,1.35,1.21,1.34]
+# Waktu relatif ke animasi masing-masing jurus, nama suara, volume dan nada.
+const ISYARAT := [
+	[[.22,"blok",-3.,1.04],[.48,"blok",-3.,.83],[.63,"siap",-7.,1.25]],
+	[[.2,"ayun",-4.,1.4],[.52,"ayun",-4.,1.18]],
+	[[.36,"petir",-9.,1.36]],
+	[[.31,"es",-10.,.88]],
+	[[.09,"topan",-10.,1.17],[.57,"ayun",-5.,.84]],
+	[[.23,"ayun",-5.,.61],[.58,"naga",-10.,.78]]
+]
+var durasi_awal := 0.
 var daya
 var arena
 var pemain: AnimatedSprite2D
@@ -37,10 +46,12 @@ func reset() -> void:
 	lompat = 0
 	fokus_akhir = 0.0
 	daya.fx.meteor = -1.0
+	daya.fx.ancang = -1
 
 func mulai(pilihan: int) -> void:
 	id = pilihan
-	waktu = -LAMA
+	durasi_awal = DURASI[id]
+	waktu = -durasi_awal
 	urutan = 0
 	kena = 0
 	sisi = -1 if randf()<.5 else 1
@@ -56,7 +67,7 @@ func mulai(pilihan: int) -> void:
 	daya.cairkan()
 	pemain.z_index = 3
 	arena.player_state = arena.PlayerState.ATTACKING
-	arena.durasi_cooldown = LAMA
+	arena.durasi_cooldown = durasi_awal
 	for aksi in E.KOMBO[id]:
 		arena.durasi_cooldown += aksi[3]+aksi[4]
 	arena.attack_cooldown = arena.durasi_cooldown
@@ -70,21 +81,18 @@ func perbarui(dt: float) -> void:
 	var lalu := waktu
 	waktu += dt
 	if lalu < 0:
-		for t in [.24,.50,.69]:
-			var batas: float = t/TEMPO_PEMBUKA-LAMA
+		for suara in ISYARAT[id]:
+			var batas: float = (suara[0]-1.)*durasi_awal
 			if lalu < batas and waktu >= batas:
-				if t<.6:
-					daya.suara_aksi("blok",-3,1.04 if t<.3 else .83)
-				else:
-					daya.suara_aksi("siap",-7,1.25)
-		sorot.pose((waktu+LAMA)*TEMPO_PEMBUKA)
+				daya.suara_aksi(suara[1],suara[2],suara[3])
+		sorot.pose(1.+waktu/durasi_awal)
 		if waktu < 0: return
 		sorot.hide()
 		daya.fx.persiapan = 0
 		arena.isyarat.text = E.JURUS[id].to_upper()
 		arena.isyarat.add_theme_color_override("font_color",E.WARNA[id])
 		arena.isyarat.show()
-		arena.waktu_kontak = arena.durasi_cooldown-LAMA
+		arena.waktu_kontak = arena.durasi_cooldown-durasi_awal
 		if mengelak:
 			arena.monster_mengelak("kanan" if sisi>0 else "kiri")
 		siapkan()
@@ -94,11 +102,20 @@ func perbarui(dt: float) -> void:
 	var akhir: bool = urutan == E.KOMBO[id].size()-1
 	var jenis: String = aksi[0]
 	if akhir:
-		var datang := smoothstep(.12,.91,waktu/titik)
+		var u := clampf(waktu/titik,0.,1.)
+		daya.fx.ancang = id if waktu<titik else -1
+		daya.fx.fase = u
+		daya.fx.sisi_akhir = arena.sisi_pukulan
+		if id==E.NAGA and sorot.visible:
+			sorot.pose(minf(1.,u/.42))
+			if u>=.42: sorot.hide()
+		if id==E.METEOR and lalu<titik*.4 and waktu>=titik*.4:
+			daya.suara_aksi("naga",-8,.64)
+		var datang := smoothstep(.12,.91,u)
 		var reda := smoothstep(.12,.97,(waktu-titik)/pulih)
 		fokus_akhir = datang*(1.-reda)
 	if jenis=="meteor":
-		daya.fx.meteor = tempo_akhir(waktu/titik) if waktu<titik else -1.0
+		daya.fx.meteor = waktu/titik if waktu<titik else -1.0
 	else:
 		pose(jenis,titik,pulih,akhir)
 	if not ayun and waktu>=titik-(.40 if jenis=="meteor" else .105):
@@ -125,6 +142,12 @@ func siapkan() -> void:
 	var aksi: Array = E.KOMBO[id][urutan]
 	var jenis: String = aksi[0]
 	arena.sisi_pukulan = float(sisi*aksi[1])
+	if id==E.NAGA and jenis=="uppercut":
+		sorot.penutup = true
+		sorot.tangan = arena.sisi_pukulan
+		sorot.pose(0.)
+		sorot.show()
+		daya.suara_aksi("ayun",-6,.59)
 	if jenis=="meteor":
 		pemain.play(&"block")
 		return
@@ -146,6 +169,14 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	var tahan := .30 if naga else (.23 if akhir else .13)
 	var balik := smoothstep(tahan,1.,v)
 	var f := tempo_akhir(u) if akhir else u
+	# Tiap penutup punya tumpuan, waktu menahan, dan percepatan sendiri.
+	if akhir:
+		match id:
+			E.NAGA: f = .67*smoothstep(.06,.51,u)+.33*smoothstep(.70,1.,u)
+			E.PISTOL: f = .31*smoothstep(0.,.44,u)+.69*smoothstep(.70,1.,u)
+			E.PETIR: f = .46*smoothstep(.04,.54,u)+.54*smoothstep(.78,1.,u)
+			E.ES: f = .51*smoothstep(0.,.38,u)+.49*smoothstep(.59,1.,u)
+			E.TOPAN: f = .61*smoothstep(0.,.62,u)+.39*smoothstep(.62,1.,u)
 	var n := pemain.sprite_frames.get_frame_count(pemain.animation)
 	var fase := lerpf(kontak*f,n-1.0,balik)
 	# Atlas uppercut menampilkan lengan lurus di puncak. Pada jurus Naga,
@@ -174,7 +205,7 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 		# Pindah tumpuan ke sisi tangan yang memukul selama ancang-ancang.
 		sasaran = Vector2(110.-44.*s,9.)
 		arah = .05*s
-		maju = smoothstep(.19,.98,f)*(1.-smoothstep(.39,1.,v))
+		maju = smoothstep(.50,1.,f)*(1.-smoothstep(.39,1.,v))
 		lompat = 4.*v*(1.-v)
 	# Jangan mundur satu langkah penuh di sela setiap pukulan. Bawa
 	# tumpuan awal ke pukulan berikutnya, lalu kembali saat penutup.
@@ -184,6 +215,24 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	if jenis=="uppercut" and id==E.METEOR: keluar = 0.
 	var offset := geser*tarik+sasaran*maju+langkah*(masuk+keluar)
 	pemain.rotation = s*rotasi*tarik+arah*maju
+	if akhir:
+		var tarik_akhir := sin(PI*u)
+		match id:
+			E.NAGA:
+				var jongkok := smoothstep(.12,.49,u)*(1.-smoothstep(.69,.98,u))
+				offset += Vector2(-s*13.,47.)*jongkok
+				pemain.rotation += s*.105*jongkok
+			E.PISTOL:
+				offset += Vector2(-s*24.,12.)*tarik_akhir
+				offset.x -= 16.*sin(PI*v)
+			E.PETIR:
+				offset += Vector2(-s*47.,21.)*smoothstep(.03,.6,u)*(1.-smoothstep(.75,.98,u))
+			E.ES:
+				pemain.rotation -= s*.16*tarik_akhir
+				offset += Vector2(-19.,18.)*tarik_akhir
+			E.TOPAN:
+				offset += Vector2(-s*42.*sin(u*TAU),31.*tarik_akhir)
+				pemain.rotation += s*.24*sin(TAU*u)
 	if naga:
 		offset += Vector2(-s*22.,-106.)*lompat
 		pemain.rotation += s*.054*lompat
@@ -219,6 +268,8 @@ func selesai() -> void:
 	lompat = 0
 	fokus_akhir = 0.0
 	daya.fx.meteor = -1.
+	daya.fx.ancang = -1
+	sorot.hide()
 	arena.attack_cooldown = 0
 	arena.player_state = arena.PlayerState.IDLE
 	arena.reset_visual_pemain()

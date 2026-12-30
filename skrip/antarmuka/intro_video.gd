@@ -13,7 +13,7 @@ const TAKARIR := [
 	[29.08, "", ""],
 	[37.00, "Master Bottle", "Aku Master Bottle. Aku akan menguasai Bumi ini!"],
 	[40.14, "", ""],
-	[41.67, "Tokoh utama", "Aku nggak bisa diam saja. Aku harus melawannya!"],
+	[41.67, GameManager.TOKOH, "Aku nggak bisa diam saja. Aku harus melawannya!"],
 	[45.46, "", ""],
 ]
 

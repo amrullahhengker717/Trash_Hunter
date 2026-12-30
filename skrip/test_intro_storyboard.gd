@@ -29,7 +29,7 @@ func uji() -> void:
 		await tree.process_frame
 	if not tree.current_scene:
 		await tree.scene_changed
-	var urutan_diharapkan: Array[String] = ["Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Warga", "Master Bottle", "Tokoh utama"]
+	var urutan_diharapkan: Array[String] = ["Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Warga", "Master Bottle", "Justin"]
 	if urutan_pembicara != urutan_diharapkan or tree.current_scene.scene_file_path != DISTRIK:
 		push_error("Periksa urutan delapan takarir dan transisi otomatis.")
 		tree.quit(1)

@@ -43,6 +43,7 @@ var skala_lawan := Vector2.ONE
 var mendekat := 0.0
 var surut := 0.0
 var mundur := 0.0
+var jarak_es := 0.
 var lensa_zoom := 2.30
 var waktu_getar := 0.0
 var kemiringan := 0.0
@@ -278,6 +279,7 @@ func reset_visual_monster() -> void:
 	mendekat = 0.
 	surut = 0.
 	mundur = 0.
+	jarak_es = 0.
 	lensa_zoom = 2.30
 	kemiringan = 0.
 	aksen = 0.
@@ -989,6 +991,14 @@ func atur_kamera(delta: float) -> void:
 	var gerak_lawan := monster_node.position-POSISI_MONSTER
 	var target := gerak*.16+gerak_lawan*.23
 	target += Vector2(-42,20)*daya.fx.persiapan+Vector2(-4,12)*lompat
+	# Sisakan ruang untuk kedua ujung berlian, termasuk ketika kombo usai.
+	var es := daya.fx.beku or daya.fx.retakan>=0. or (daya.aktif==daya.Emblem.ES and penutup>.65)
+	jarak_es = lerpf(jarak_es,1. if es else 0.,1.-exp(-delta*12.))
+	var langit := penutup if daya.aktif==daya.Emblem.METEOR else 0.
+	target += Vector2(1.,49.)*jarak_es + Vector2(0,-46)*langit
+	if daya.fx.ancang==daya.Emblem.NAGA:
+		var u := daya.fx.fase
+		target.y += 40.*smoothstep(.16,.42,u)*(1.-smoothstep(.72,.96,u))
 	var hadap := sin(irama*.31)
 	fokus = fokus.lerp(target,1.0-exp(-delta*9.0))
 	dorong *= exp(-delta*11.)
@@ -1011,10 +1021,12 @@ func atur_kamera(delta: float) -> void:
 	bayang_lawan.scale = Vector2.ONE*(1.-mundur)
 	bayang_lawan.modulate.a = 1.-clampf(-gerak_lawan.y*.009,0.,.65)
 	# Buka bidang pandang sebelum lepas landas agar kepalan tidak terpotong.
-	var naik := penutup if daya.aktif==daya.Emblem.NAGA else 0.
+	var naik := smoothstep(.38,1.,penutup) if daya.aktif==daya.Emblem.NAGA else 0.
 	var lebar := maxf(lompat,naik*.68)
 	var desak := .075*mendekat+.17*penutup*(1.-lebar)+.08*maju_lawan
 	var tujuan := 2.30+.16*daya.fx.persiapan-.98*lebar+desak
+	tujuan = lerpf(tujuan,1.065,jarak_es)
+	tujuan = lerpf(tujuan,1.33,langit)
 	lensa_zoom = lerpf(lensa_zoom,tujuan,1.-exp(-delta*16.))
 	var zoom := lensa_zoom+dorong*.52
 	var miring := kemiringan*.42-.026*pemain_tinju.rotation

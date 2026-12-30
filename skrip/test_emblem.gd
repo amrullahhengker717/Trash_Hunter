@@ -34,6 +34,8 @@ func _ready() -> void:
 			a.btn_block.button_up.emit()
 		var k = a.daya.kombo
 		assert(k.sorot.visible and k.kena==0 and a.daya.energi==0)
+		assert(k.sorot.id==i and not k.sorot.penutup)
+		assert(not a.daya.jurus.visible and not a.btn_jab.is_visible_in_tree())
 		assert(a.player_state==a.PlayerState.ATTACKING)
 		a.daya.lepas()
 		await get_tree().create_timer(.68).timeout
@@ -44,7 +46,10 @@ func _ready() -> void:
 		var terpisah := false
 		var raung := false
 		var efek := false
-		var batas := 5.
+		var merunduk := false
+		var sorot_akhir := false
+		var jurus_akhir := false
+		var batas := 7.
 		while a.daya.aktif>=0 and batas>0:
 			await get_tree().process_frame
 			batas -= get_process_delta_time()
@@ -55,12 +60,20 @@ func _ready() -> void:
 					if audio.stream==a.daya.SUARA.raung:
 						assert(k.kena==4)
 						raung = true
+			if a.daya.fx.ancang==i:
+				jurus_akhir = true
+				if i==0:
+					sorot_akhir = sorot_akhir or (k.sorot.penutup and k.sorot.visible and k.kena==3)
+					merunduk = merunduk or (not k.sorot.visible and a.pemain_tinju.position.y>a.POSISI_PEMAIN.y+40.)
 			if k.lompat>.9:
 				assert(k.kena==4)
 				terbang = true
 				terpisah = terpisah or absf(a.monster_node.position.x-a.pemain_tinju.position.x)>120.
 			fokus = fokus or k.fokus_akhir>.9
 			meteor = meteor or a.daya.fx.meteor>.5
+		assert(jurus_akhir and a.daya.fx.ancang==-1)
+		assert(a.daya.jurus.visible and a.btn_jab.is_visible_in_tree())
+		assert(merunduk==(i==0) and sorot_akhir==(i==0))
 		assert(efek and raung==(i==0))
 		assert(batas>0 and not k.sorot.visible)
 		assert(fokus and is_zero_approx(k.fokus_akhir) and is_zero_approx(k.lompat))
@@ -71,13 +84,15 @@ func _ready() -> void:
 		if i==3:
 			assert(a.monster_state==a.MonsterState.BEKU and a.daya.fx.beku)
 			await get_tree().create_timer(.65).timeout
-			assert(a.daya.fx.beku)
-			await get_tree().create_timer(.5).timeout
+			assert(a.daya.fx.beku and a.daya.fx.beku_sejak>.24)
+			assert(a.jarak_es>.9 and a.lensa_zoom<1.12)
+			await get_tree().create_timer(.405).timeout
 			assert(not a.daya.fx.beku and a.monster_state==a.MonsterState.IDLE)
+			assert(a.daya.fx.retakan>=0.)
 		if i==4: assert(a.player_hp==102 and g.player_hp==102)
 		a.tutup_arena()
 		assert(a.daya.fx.ledakan.is_empty() and not a.daya.fx.jubah.visible)
-		assert(not a.daya.isi.playing)
+		assert(not a.daya.isi.playing and a.daya.fx.retakan<0 and a.daya.fx.ancang<0)
 		for suara in a.daya.suara:
 			assert(not suara.playing)
 	a.mulai_pertarungan({"name":"Monster Botol"})

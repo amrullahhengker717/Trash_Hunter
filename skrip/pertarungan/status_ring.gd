@@ -83,7 +83,7 @@ func _draw() -> void:
 		var sisi := -1. if balik else 1.
 		var energi: float = arena.daya.lawan if balik else arena.daya.energi
 		var c: Color = WARNA[i]
-		var nama: String = arena.monster_info.get("name","Monster") if balik else GameManager.profil
+		var nama: String = arena.monster_info.get("name","Monster") if balik else GameManager.TOKOH
 		var nilai := "%d / %d" % ([arena.monster_hp,arena.monster_max_hp] if balik else [arena.player_hp,arena.player_max_hp])
 		draw_set_transform(Vector2(lebar*i,0),0,Vector2(sisi,1))
 		pita(70,20,368,63,Color("050818bb"))

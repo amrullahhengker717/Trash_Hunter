@@ -112,7 +112,7 @@ func atlet(wadah: Control) -> void:
 	art.add_child(info)
 	info.position = Vector2(12,348)
 	info.size.x = 272
-	judul(info,g.profil,30)
+	judul(info,g.TOKOH,30)
 	meter(info,g.xp()%100,100,EMAS)
 	teks(info,"%d / 100 XP    •    Level berikutnya" % (g.xp()%100),15,PUDAR)
 
@@ -291,7 +291,7 @@ func belanja(id: String) -> void:
 	daftar.set_deferred("scroll_vertical",y)
 
 func profil() -> void:
-	judul(isi,"Catatan petinju")
+	judul(isi,"Profil  /  "+g.profil)
 	var grid := kisi(3)
 	for data in [["Monster kalah",g.total_lifetime_monsters],["Pilahan benar",g.total_lifetime_perfect_sorts],["Rekor beruntun",g.rekor]]:
 		var box := VBoxContainer.new()

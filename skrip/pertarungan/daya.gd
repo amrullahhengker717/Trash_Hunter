@@ -24,7 +24,13 @@ var jurus := Button.new()
 var ganti := Button.new()
 var suara: Array[AudioStreamPlayer] = []
 var kanal := 0
-var aktif := -1
+var aktif := -1:
+	set(nilai):
+		aktif = nilai
+		if arena:
+			arena.get_node("UI/KontrolSentuh").visible = nilai<0
+			jurus.visible = nilai<0
+			ganti.visible = nilai<0
 var kombo := preload("res://skrip/pertarungan/kombo.gd").new()
 
 func _ready() -> void:
@@ -33,6 +39,7 @@ func _ready() -> void:
 	ui.z_index = 4
 	ui.add_child(fx)
 	fx.pasang(arena.pemain_tinju)
+	fx.lawan_ring = arena.animasi_botol
 	ui.move_child(fx,0)
 	kombo.pasang(self,ui)
 	for i in 8:
@@ -150,6 +157,7 @@ func lepas() -> void:
 	tampilkan()
 
 func cairkan() -> void:
+	if fx.beku: fx.retakan = 0.
 	fx.beku = false
 	var rig = arena.animasi_botol.get_node_or_null("Rangka")
 	if rig:
@@ -166,6 +174,8 @@ func efek_lanjutan(id: int) -> void:
 	elif id==Emblem.ES:
 		arena.monster_state = arena.MonsterState.BEKU
 		arena.monster_timer = 1.0
+		fx.beku_sejak = 0.
+		fx.retakan = -1.
 		fx.beku = true
 		arena.animasi_botol.get_node("Rangka").set_process(false)
 		arena.visual_monster.modulate = Color("76dfff")
