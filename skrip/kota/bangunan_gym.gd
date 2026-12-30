@@ -17,7 +17,7 @@ func _ready() -> void:
 	add_to_group("gym")
 	if prompt_label:
 		prompt_label.visible = false
-		prompt_label.text = "[E] Masuk Gym Superhero"
+		prompt_label.text = "Ketuk GYM" if KendaliSentuh.aktif() else "[E] Masuk Gym Superhero"
 		
 	if area_pintu:
 		area_pintu.body_entered.connect(_on_body_entered)

@@ -9,6 +9,8 @@ var arena_ref: CanvasLayer = null
 func _ready() -> void:
 	if prompt_label:
 		prompt_label.visible = false
+		if KendaliSentuh.aktif():
+			prompt_label.text = "Ketuk PILAH"
 	body_entered.connect(_on_body_entered)
 	body_exited.connect(_on_body_exited)
 

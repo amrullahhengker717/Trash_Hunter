@@ -63,13 +63,13 @@ func _ready() -> void:
 		b.add_theme_stylebox_override("disabled",kotak(Color("13213bf0")))
 		b.add_theme_color_override("font_disabled_color",Color("cad9ed"))
 		b.add_theme_color_override("font_color",Color("102139"))
-	ganti.tooltip_text = "Ganti emblem [Q]" if OS.get_name() != "Android" else ""
+	ganti.tooltip_text = "Ganti emblem [Q]" if not KendaliSentuh.aktif() else ""
 	ganti.expand_icon = true
 	ganti.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ganti.pressed.connect(ganti_emblem)
 	jurus.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	jurus.pressed.connect(lepas)
-	arena.btn_block.text = "BLOK\nISI" if OS.get_name()=="Android" else "BLOK / ISI\n[SPASI / B]"
+	arena.btn_block.text = "BLOK\nISI" if KendaliSentuh.aktif() else "BLOK / ISI\n[SPASI / B]"
 	atur_emblem()
 
 func kotak(warna: Color) -> StyleBoxFlat:
@@ -117,7 +117,7 @@ func atur_emblem() -> void:
 
 func tampilkan() -> void:
 	jurus.disabled = energi < 100 or aktif>=0 or arena.attack_cooldown>0
-	var tanda := "JURUS" if OS.get_name()=="Android" else "JURUS [F]"
+	var tanda := "JURUS" if KendaliSentuh.aktif() else "JURUS [F]"
 	jurus.text = Emblem.JURUS[GameManager.emblem].to_upper()+"\n"+(tanda if energi>=100 else "ENERGI  %d%%" % int(energi))
 
 func tambah(n: float) -> void:

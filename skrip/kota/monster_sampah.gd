@@ -57,7 +57,7 @@ func _ready() -> void:
 		nama_label.text = monster_name
 	if prompt_tantang:
 		prompt_tantang.visible = false
-		prompt_tantang.text = "[E] Tantang %s" % monster_name
+		prompt_tantang.text = ("Tantang " if KendaliSentuh.aktif() else "[E] Tantang ") + monster_name
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
@@ -117,7 +117,7 @@ func perbarui_status_prompt(active: bool) -> void:
 	if prompt_tantang:
 		prompt_tantang.visible = active
 		if active:
-			prompt_tantang.text = "[E] Tantang %s" % monster_name
+			prompt_tantang.text = ("Tantang " if KendaliSentuh.aktif() else "[E] Tantang ") + monster_name
 			
 	var hud = get_tree().get_first_node_in_group("hud")
 	if hud and hud.has_method("set_interact_target"):

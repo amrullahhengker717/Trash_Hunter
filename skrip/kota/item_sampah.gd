@@ -18,7 +18,7 @@ func _ready() -> void:
 	if ResourceLoader.exists(item_texture_path):
 		sprite.texture = load(item_texture_path)
 	if info_label:
-		info_label.text = "[E] " + item_name
+		info_label.text = item_name if KendaliSentuh.aktif() else "[E] " + item_name
 	
 	body_entered.connect(_on_body_entered)
 

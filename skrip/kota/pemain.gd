@@ -88,7 +88,7 @@ func handle_movement(_delta: float) -> void:
 		input_vec = virtual_input_vector
 
 	if input_vec.length() > 0.0:
-		input_vec = input_vec.normalized()
+		input_vec = input_vec.limit_length(1.0)
 		velocity = input_vec * speed
 		
 		# Update arah hadap

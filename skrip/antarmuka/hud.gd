@@ -13,10 +13,6 @@ class_name HUD
 
 # Mobile Virtual Touch Controls
 @onready var touch_controls: Control = $TouchControls
-@onready var btn_up: Button = $TouchControls/DPad/BtnUp
-@onready var btn_down: Button = $TouchControls/DPad/BtnDown
-@onready var btn_left: Button = $TouchControls/DPad/BtnLeft
-@onready var btn_right: Button = $TouchControls/DPad/BtnRight
 @onready var btn_attack: Button = $TouchControls/Actions/BtnAttack
 @onready var btn_interact: Button = $TouchControls/Actions/BtnInteract
 
@@ -29,7 +25,7 @@ class_name HUD
 var player_ref: CharacterBody2D = null
 var arena_ref: CanvasLayer = null
 
-var touch_dir: Vector2 = Vector2.ZERO
+var kendali := KendaliSentuh.new()
 var active_monster_target: Node2D = null
 var current_interact_target: Node2D = null
 
@@ -39,6 +35,7 @@ func _ready() -> void:
 	add_child(pusat)
 	var peta := pusat.tombol($Margin/TopBar,"Peta",func():
 		if not is_dialog_open() and get_parent().has_method("toggle_map_overview"):
+			hentikan_gerak()
 			get_parent().toggle_map_overview()
 	)
 	peta.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -51,18 +48,17 @@ func _ready() -> void:
 	latar.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	latar.position = Vector2(10,8)
 	latar.size = Vector2(372,149)
-	for b in [btn_interact,btn_attack,btn_up,btn_down,btn_left,btn_right,btn_pilah_cepat]:
+	for b in [btn_interact,btn_attack,btn_pilah_cepat]:
 		var gaya := pusat.kotak(Color("101b2af0"),8)
-		if b in [btn_interact,btn_attack,btn_pilah_cepat]:
-			b.add_theme_font_override("font",pusat.JUDUL_FONT)
-			b.add_theme_font_size_override("font_size",23)
+		b.add_theme_font_override("font",pusat.JUDUL_FONT)
+		b.add_theme_font_size_override("font_size",23)
 		gaya.content_margin_left = 4
 		gaya.content_margin_right = 4
 		b.add_theme_stylebox_override("normal", gaya)
 		b.add_theme_stylebox_override("pressed", pusat.kotak(Color("237976")))
 	var nav := pusat.tombol($Margin/TopBar, "Menu Kota", func():
 		if not is_dialog_open():
-			touch_dir = Vector2.ZERO
+			hentikan_gerak()
 			pusat.buka(2 if GameManager.siap_setor > 0 else 0)
 	,true)
 	nav.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -97,10 +93,12 @@ func _process(_delta: float) -> void:
 	for panel in ["ArenaTinju", "ArenaPemilahan", "GymUpgradePopup", "GameOverPopup"]:
 		var layar := get_parent().get_node_or_null(panel)
 		if layar and layar.visible:
-			hide()
-			touch_dir = Vector2.ZERO
+			if visible:
+				hide()
+				hentikan_gerak()
 			return
 	show()
+	touch_controls.visible = not (is_dialog_open() or pusat.visible or get_parent().get("is_overview_mode"))
 	if not player_ref or not is_instance_valid(player_ref):
 		player_ref = get_tree().get_first_node_in_group("pemain") as CharacterBody2D
 		
@@ -115,25 +113,17 @@ func _process(_delta: float) -> void:
 			set_interact_target(current_interact_target)
 		if kios != -1 and not is_instance_valid(current_interact_target):
 			btn_interact.text = "Setor" if kios == 2 else "Toko"
-		if is_dialog_open():
-			player_ref.virtual_input_vector = Vector2.ZERO
-		else:
-			player_ref.virtual_input_vector = touch_dir
+		player_ref.virtual_input_vector = kendali.arah if touch_controls.visible else Vector2.ZERO
+
+func hentikan_gerak() -> void:
+	kendali.reset()
+	if is_instance_valid(player_ref):
+		player_ref.virtual_input_vector = Vector2.ZERO
 
 func setup_touch_controls() -> void:
-	# D-Pad Button Events (button_down & button_up)
-	btn_up.button_down.connect(func(): touch_dir.y = -1.0)
-	btn_up.button_up.connect(func(): if touch_dir.y < 0: touch_dir.y = 0.0)
-	
-	btn_down.button_down.connect(func(): touch_dir.y = 1.0)
-	btn_down.button_up.connect(func(): if touch_dir.y > 0: touch_dir.y = 0.0)
-	
-	btn_left.button_down.connect(func(): touch_dir.x = -1.0)
-	btn_left.button_up.connect(func(): if touch_dir.x < 0: touch_dir.x = 0.0)
-	
-	btn_right.button_down.connect(func(): touch_dir.x = 1.0)
-	btn_right.button_up.connect(func(): if touch_dir.x > 0: touch_dir.x = 0.0)
-	
+	kendali.tombol = [btn_attack, btn_interact]
+	touch_controls.add_child(kendali)
+	pusat.visibility_changed.connect(hentikan_gerak)
 	btn_attack.pressed.connect(func():
 		if player_ref and is_instance_valid(player_ref):
 			player_ref.trigger_attack()
@@ -183,7 +173,7 @@ func buka_konfirmasi_tantangan(monster: Node2D) -> void:
 		m_name = "Monster Sampah"
 	dialog_desc.text = "Tantang %s untuk bertarung?" % m_name
 	dialog_konfirmasi.visible = true
-	touch_dir = Vector2.ZERO
+	hentikan_gerak()
 
 func tutup_konfirmasi_tantangan() -> void:
 	if dialog_konfirmasi:

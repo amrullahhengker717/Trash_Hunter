@@ -57,6 +57,7 @@ var gaya := "plastik"
 var rentetan := 0
 var pesan: Tween
 var tahan_sentuh := false
+var kendali: KendaliSentuh
 var daya := preload("res://skrip/pertarungan/daya.gd").new()
 var bayang_lawan := Polygon2D.new()
 var bayang_pemain := Polygon2D.new()
@@ -185,8 +186,8 @@ func _ready() -> void:
 	if efek_stun:
 		efek_stun.hentikan_stun()
 		
-	setup_touch_buttons()
 	add_child(daya)
+	setup_touch_buttons()
 	$UI.add_child(status_ring)
 	GameManager.gaya(pemain_tinju)
 	(pemain_tinju.material as ShaderMaterial).set_shader_parameter("ring_hd", true)
@@ -206,6 +207,27 @@ func setup_touch_buttons() -> void:
 	)
 	btn_block.button_up.connect(akhiri_sentuhan)
 	get_window().focus_exited.connect(akhiri_sentuhan)
+
+	if KendaliSentuh.aktif():
+		for b in [btn_jab, btn_hook, btn_uppercut, btn_block, btn_dodge_left, btn_dodge_right]:
+			b.hide()
+		kendali = KendaliSentuh.new()
+		kendali.ring = true
+		kendali.tombol = [daya.jurus, daya.ganti]
+		kendali.elak.connect(eksekusi_dodge)
+		kendali.bertahan.connect(func(aktif: bool):
+			if aktif:
+				tahan_sentuh = true
+				mulai_block()
+			else:
+				akhiri_sentuhan()
+		)
+		kendali.pukul.connect(func(jenis: String):
+			if tahan_sentuh and attack_cooldown <= 0:
+				lepas_block()
+			eksekusi_pukulan(jenis)
+		)
+		$UI/KontrolSentuh.add_child(kendali)
 
 func akhiri_sentuhan() -> void:
 	tahan_sentuh = false
