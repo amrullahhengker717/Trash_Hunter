@@ -8,13 +8,13 @@ func _ready() -> void:
 	g.arsip.clear()
 	g.otomatis = true
 	g.pilih_profil("A")
-	g.emblem = 3
+	g.emblem = 5
 	g.simpan()
 	g.pilih_profil("B")
 	assert(g.emblem==0)
 	g.pilih_profil("A")
-	assert(g.emblem==3)
-	for i in 5:
+	assert(g.emblem==5)
+	for i in 6:
 		g.emblem = i
 		g.player_hp = 90
 		a.mulai_pertarungan({"name":"Monster Apel","max_hp":180})
@@ -27,18 +27,34 @@ func _ready() -> void:
 		if i%2 == 0:
 			a.btn_block.button_up.emit()
 		assert(a.daya.energi==100)
-		a.daya.lepas()
+		a.daya.jurus.pressed.emit()
 		if i%2==1:
 			a.btn_block.button_up.emit()
-		assert(a.daya.energi==0 and a.player_state==a.PlayerState.ATTACKING)
-		await get_tree().create_timer(.32).timeout
-		assert(a.daya.fx.persiapan>.8 and a.monster_hp==180)
-		assert(a.pemain_tinju.animation==&"block")
-		await get_tree().create_timer(1.42).timeout
-		var harapan: int = 180 - [46,39,31,35,32][i]
-		assert(a.monster_hp==harapan)
+		var k = a.daya.kombo
+		assert(k.sorot.visible and k.kena==0 and a.daya.energi==0)
+		assert(a.player_state==a.PlayerState.ATTACKING)
+		a.daya.lepas()
+		await get_tree().create_timer(.68).timeout
+		assert(k.sorot.visible and a.monster_hp==180)
+		var terbang := false
+		var meteor := false
+		var batas := 5.
+		while a.daya.aktif>=0 and batas>0:
+			await get_tree().process_frame
+			batas -= get_process_delta_time()
+			terbang = terbang or k.lompat>.9
+			meteor = meteor or a.daya.fx.meteor>.5
+		assert(batas>0 and not k.sorot.visible)
+		assert(k.kena==[4,3,4,3,3,4][i])
+		assert(terbang==(i==0) and meteor==(i==5))
+		assert(a.monster_hp==180-[46,39,31,35,32,44][i])
 		if i==2: assert(a.monster_state==a.MonsterState.VULNERABLE)
-		if i==3: assert(a.monster_timer>1.5 and a.monster_timer<2.7)
+		if i==3:
+			assert(a.monster_state==a.MonsterState.BEKU and a.daya.fx.beku)
+			await get_tree().create_timer(.65).timeout
+			assert(a.daya.fx.beku)
+			await get_tree().create_timer(.5).timeout
+			assert(not a.daya.fx.beku and a.monster_state==a.MonsterState.IDLE)
 		if i==4: assert(a.player_hp==102 and g.player_hp==102)
 		a.tutup_arena()
 		assert(a.daya.fx.ledakan.is_empty() and not a.daya.fx.jubah.visible)
@@ -46,11 +62,35 @@ func _ready() -> void:
 		for suara in a.daya.suara:
 			assert(not suara.playing)
 	a.mulai_pertarungan({"name":"Monster Botol"})
+	g.emblem = 3
+	a.daya.tambah(100)
+	a.monster_mengelak("kanan")
+	var awal := a.monster_hp
+	a.daya.lepas()
+	await get_tree().create_timer(1.73).timeout
+	assert(a.monster_hp==awal and not a.daya.fx.beku and a.daya.kombo.kena==0)
+	a.tutup_arena()
+	# KO di tengah kombo membatalkan sisa benturan dan tidak terbawa ke duel baru.
+	g.emblem = 5
+	a.mulai_pertarungan({"name":"Monster Apel","max_hp":4})
+	a.daya.tambah(100)
+	a.daya.lepas()
+	await get_tree().create_timer(1.42).timeout
+	assert(a.combat_resolved and a.monster_hp==0 and a.daya.kombo.kena==1)
+	await get_tree().create_timer(1.35).timeout
+	assert(not a.is_in_combat and a.daya.aktif==-1 and a.daya.fx.meteor<0)
+	a.mulai_pertarungan({"name":"Monster Kaleng"})
+	a.daya.tambah(100)
+	a.daya.lepas()
+	assert(a.daya.kombo.sorot.visible)
+	a.tutup_arena()
+	assert(not a.daya.kombo.sorot.visible)
+	a.mulai_pertarungan({"name":"Monster Botol"})
 	a.daya.lawan = 100
 	a.mulai_telegraph_serangan()
 	assert(a.daya.kuat and a.jenis_pukulan_botol==&"uppercut")
 	a.tutup_arena()
 	await get_tree().create_timer(.6).timeout
 	assert(a.daya.aktif==-1 and not a.daya.fx.jubah.visible)
-	print("Lulus: profil, blok, lima jurus, efek, serangan penuh lawan dan reset.")
+	print("Lulus: profil, blok, enam kombo, lompatan, meteor, beku dan elak, serangan penuh lawan dan reset.")
 	get_tree().quit()

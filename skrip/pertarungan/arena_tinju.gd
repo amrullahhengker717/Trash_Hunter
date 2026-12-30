@@ -78,7 +78,7 @@ var shake_duration: float = 0.0
 
 # State Enums
 enum PlayerState { IDLE, ATTACKING, BLOCKING, DODGING, HURT, KNOCKED_OUT }
-enum MonsterState { IDLE, TELEGRAPH, ATTACKING, VULNERABLE, HURT, KNOCKED_OUT, DODGING }
+enum MonsterState { IDLE, TELEGRAPH, ATTACKING, VULNERABLE, HURT, KNOCKED_OUT, DODGING, BEKU }
 
 var player_state: PlayerState = PlayerState.IDLE
 var monster_state: MonsterState = MonsterState.IDLE
@@ -333,10 +333,15 @@ func tampilkan_reaksi_pemain(tumbang: bool) -> void:
 		reaksi_pemain.parallel().tween_property(pemain_tinju, "modulate", Color.WHITE, 0.16)
 
 func _process(delta: float) -> void:
-	if not is_active or combat_resolved:
+	if not is_active:
 		return
-		
+	if combat_resolved:
+		if daya.aktif>=0:
+			daya.kombo.perbarui(delta)
+			update_shake(delta)
+		return
 	daya.perbarui(delta,player_state==PlayerState.BLOCKING)
+	if combat_resolved: return
 	irama += delta*8
 	if isyarat.visible:
 		waktu_kontak -= delta
@@ -427,7 +432,7 @@ func lepas_block() -> void:
 		pemain_tinju.play(&"block_release")
 
 # ==================== MEKANIK PUKULAN PEMAIN ====================
-func eksekusi_pukulan(tipe: String, spesial := -1, dari_blok := false) -> void:
+func eksekusi_pukulan(tipe: String) -> void:
 	if player_state != PlayerState.IDLE or attack_cooldown > 0.0 or not is_active or combat_resolved:
 		return
 
@@ -453,53 +458,20 @@ func eksekusi_pukulan(tipe: String, spesial := -1, dari_blok := false) -> void:
 		_:
 			return
 
-	if spesial>=0:
-		kecepatan = 1.28 if tipe == "uppercut" else 1.14
-
 	# Durasi berasal dari urutan pose. Akselerasi gym tetap berlaku untuk jab.
 	var kontak := indeks_kontak(frames, animasi_pukul)
 	var waktu_impact = durasi_frame(frames, animasi_pukul, 0, kontak) / kecepatan
 	var pemulihan = durasi_frame(frames, animasi_pukul, kontak, frames.get_frame_count(animasi_pukul)) / kecepatan
-	var pembuka := .58 if spesial >= 0 else 0.0
-	durasi_cooldown = pembuka + waktu_impact + pemulihan + jeda_tambahan
+	durasi_cooldown = waktu_impact + pemulihan + jeda_tambahan
 	attack_cooldown = durasi_cooldown
 	player_state = PlayerState.ATTACKING
-	waktu_kontak = pembuka + waktu_impact
+	waktu_kontak = waktu_impact
 	isyarat.text = tipe.to_upper() + "   /   " + arah_pukul.to_upper()
 	isyarat.add_theme_color_override("font_color", WARNA_JURUS[tipe])
-	if spesial>=0:
-		isyarat.text = daya.Emblem.JURUS[spesial].to_upper()
-		isyarat.add_theme_color_override("font_color",daya.Emblem.WARNA[spesial])
 	isyarat.show()
 	var sisi := 1.0 if arah_pukul == "kanan" else -1.0
 	sisi_pukulan = sisi
 	var duel_saat_ini := nomor_duel
-	if spesial >= 0:
-		# Rapatkan kepalan, pindah tumpuan dan lepaskan guard sebelum melontar.
-		daya.fx.persiapan = .01
-		if dari_blok:
-			pemain_tinju.play(&"block_release",1.9)
-		else:
-			pemain_tinju.play(&"block",.87)
-		daya.suara_aksi("ayun",-10,.70)
-		ayunan = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		ayunan.tween_property(pemain_tinju,"position",POSISI_PEMAIN+Vector2(5*sisi,8),.105)
-		ayunan.parallel().tween_property(pemain_tinju,"rotation",-sisi*.05,.105)
-		ayunan.parallel().tween_property(daya.fx,"persiapan",.37,.105)
-		if dari_blok:
-			ayunan.tween_callback(func(): pemain_tinju.play(&"block",1.22))
-		ayunan.tween_property(pemain_tinju,"position",POSISI_PEMAIN+Vector2(-13*sisi,13),.135)
-		ayunan.parallel().tween_property(pemain_tinju,"rotation",sisi*.085,.135)
-		ayunan.parallel().tween_property(daya.fx,"persiapan",1.0,.135)
-		ayunan.tween_callback(func(): daya.suara_aksi("blok",-9,.8))
-		ayunan.tween_interval(.12)
-		ayunan.tween_callback(func(): pemain_tinju.play(&"block_release"))
-		ayunan.tween_property(pemain_tinju,"position",POSISI_PEMAIN,.22)
-		ayunan.parallel().tween_property(pemain_tinju,"rotation",0.0,.22)
-		ayunan.parallel().tween_property(daya.fx,"persiapan",0.0,.22)
-		await ayunan.finished
-		if not pukulan_pemain_aktif(duel_saat_ini):
-			return
 	pemain_tinju.play(animasi_pukul, kecepatan)
 	var asal := POSISI_PEMAIN
 	# Pindahkan berat ke kaki belakang, putar bahu, baru dorong ke sasaran.
@@ -534,7 +506,7 @@ func eksekusi_pukulan(tipe: String, spesial := -1, dari_blok := false) -> void:
 	pukulan_pemain_sebelumnya = tipe
 	rentetan = rentetan+1 if serangan_berulang else 1
 	desis(duel_saat_ini,waktu_impact)
-	if spesial<0 and rentetan >= (3 if tipe == "jab" else 2) and jeda_elak_monster <= 0.0:
+	if rentetan >= (3 if tipe == "jab" else 2) and jeda_elak_monster <= 0.0:
 		# Monster hanya bereaksi mendekati impact jika masih siap menghindar.
 		var waktu_reaksi = minf(waktu_impact*0.8,0.12)
 		await get_tree().create_timer(waktu_impact - waktu_reaksi).timeout
@@ -550,12 +522,6 @@ func eksekusi_pukulan(tipe: String, spesial := -1, dari_blok := false) -> void:
 
 	if monster_state == MonsterState.DODGING:
 		tampilkan_feedback("Dielak! Ganti pukulan", Color.CYAN)
-	elif spesial>=0:
-		daya.khusus(spesial,tipe,duel_saat_ini)
-		if spesial==1:
-			pemulihan += .26
-			attack_cooldown += .26
-			durasi_cooldown += .26
 	else:
 		if monster_state == MonsterState.VULNERABLE:
 			damage = int(damage * 1.5)
@@ -612,7 +578,7 @@ func monster_mengelak(arah_pukul: String) -> void:
 	gerak_serangan_monster.tween_property(monster_node, "position:x", POSISI_MONSTER.x, 0.15)
 
 # ==================== DAMAGE & FEEDBACK MONSTER ====================
-func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1) -> void:
+func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1, penutup := true) -> void:
 	if not is_active or combat_resolved or monster_state == MonsterState.KNOCKED_OUT:
 		return
 		
@@ -629,7 +595,7 @@ func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1) 
 	update_monster_hp_ui()
 		
 	# Efek tinju visual di monster
-	if efek_pukul:
+	if efek_pukul and spesial < 0:
 		efek_pukul.global_position = monster_node.to_global(Vector2(-14,-104 if tipe_pukul != "jab" else -77))
 		efek_pukul.visible = true
 		efek_pukul.scale = Vector2.ONE * (0.89 if tipe_pukul != "jab" else 0.58)
@@ -637,18 +603,20 @@ func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1) 
 		t.tween_property(efek_pukul, "scale", Vector2(0.18, 0.18), 0.115)
 		t.tween_callback(func(): efek_pukul.visible = false)
 		
-	var judul := str(daya.Emblem.JURUS[spesial]) if spesial >= 0 else tipe_pukul
+	var judul := ("%d HIT" % daya.kombo.kena) if spesial >= 0 else tipe_pukul
 	tampilkan_feedback("%s   −%d" % [judul.to_upper(),amount],Color("ffe293"))
 
 	# Jab tetap memberi damage, tetapi monster menyelesaikan serangan yang sedang disiapkan.
 	var monster_sedang_menyerang = monster_state == MonsterState.TELEGRAPH or monster_state == MonsterState.ATTACKING
 	if spesial >= 0 or tipe_pukul != "jab" or not monster_sedang_menyerang or monster_hp == 0:
-		reaksi_monster_kena_pukul(tipe_pukul,spesial)
+		reaksi_monster_kena_pukul(tipe_pukul,spesial if penutup else -1)
 
 	if monster_hp == 0:
 		menangkan_pertarungan()
 
 func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
+	if monster_state == MonsterState.BEKU:
+		daya.cairkan()
 	var jadwalkan_serangan_baru = monster_state != MonsterState.IDLE and monster_state != MonsterState.HURT
 	if efek_stun:
 		efek_stun.hentikan_stun()
@@ -673,10 +641,13 @@ func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
 	tween.parallel()
 	visual_monster.modulate = Color(1.5, 0.84, 0.78, 1.0)
 	
-	if tipe_pukul == "uppercut":
+	if tipe_pukul == "meteor":
+		tween.tween_property(monster_node, "position:y",orig_pos.y+42,.10)
+		tween.tween_property(monster_node,"position",orig_pos,.26)
+	elif tipe_pukul == "uppercut":
 		# Lift-off vertikal dramatis khas Punch Hero
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(monster_node, "position:y", orig_pos.y - 34.0, 0.12)
+		tween.tween_property(monster_node, "position:y", orig_pos.y - (74.0 if spesial==daya.Emblem.NAGA else 34.0), 0.12)
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(monster_node, "position:y", orig_pos.y, 0.22)
 	elif tipe_pukul == "hook":
@@ -702,6 +673,8 @@ func update_monster_ai(delta: float) -> void:
 	if not is_active or combat_resolved or monster_state == MonsterState.KNOCKED_OUT:
 		return
 
+	if daya.aktif>=0 and monster_state not in [MonsterState.DODGING,MonsterState.BEKU]:
+		return
 	jeda_elak_monster = maxf(0.0, jeda_elak_monster - delta)
 	monster_timer -= delta
 
@@ -725,6 +698,10 @@ func update_monster_ai(delta: float) -> void:
 				monster_node.rotation = 0.0
 				if efek_stun:
 					efek_stun.hentikan_stun()
+				monster_kembali_siap()
+		MonsterState.BEKU:
+			if monster_timer <= 0.0:
+				daya.cairkan()
 				monster_kembali_siap()
 		MonsterState.DODGING:
 			if monster_timer <= 0.0:
@@ -1006,10 +983,10 @@ func update_shake(delta: float) -> void:
 func atur_kamera(delta: float) -> void:
 	# Kedua petinju memakai skala yang sama. Kamera mengikuti pergeseran bahu.
 	var target := (pemain_tinju.position-POSISI_PEMAIN)*0.22 + (monster_node.position-POSISI_MONSTER)*0.32
-	target += Vector2(-42,20)*daya.fx.persiapan
+	target += Vector2(-42,20)*daya.fx.persiapan + Vector2(0,12)*daya.kombo.lompat
 	fokus = fokus.lerp(target,1.0-exp(-delta*12.0))
 	dorong *= exp(-delta*11.0)
-	var zoom := 2.36+dorong+.43*daya.fx.persiapan
+	var zoom := 2.36+dorong+.43*daya.fx.persiapan-1.02*daya.kombo.lompat
 	area_pertarungan.scale = Vector2.ONE*zoom
 	area_pertarungan.position = Vector2(576,324)-(Vector2(570,217)+fokus)*zoom+hentak
 	bg.pivot_offset = bg.size*0.5

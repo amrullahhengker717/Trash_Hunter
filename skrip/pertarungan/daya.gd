@@ -26,6 +26,7 @@ var ganti := Button.new()
 var suara: Array[AudioStreamPlayer] = []
 var kanal := 0
 var aktif := -1
+var kombo := preload("res://skrip/pertarungan/kombo.gd").new()
 
 func _ready() -> void:
 	arena = get_parent()
@@ -34,6 +35,7 @@ func _ready() -> void:
 	ui.add_child(fx)
 	fx.pasang(arena.pemain_tinju)
 	ui.move_child(fx,0)
+	kombo.pasang(self,ui)
 	for i in 8:
 		var audio := AudioStreamPlayer.new()
 		add_child(audio)
@@ -72,6 +74,7 @@ func _ready() -> void:
 	ganti.expand_icon = true
 	ganti.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ganti.pressed.connect(ganti_emblem)
+	jurus.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	jurus.pressed.connect(lepas)
 	arena.btn_block.text = "BLOK\nISI" if OS.get_name()=="Android" else "BLOK / ISI\n[SPASI / B]"
 	atur_emblem()
@@ -91,6 +94,8 @@ func suara_aksi(id: String,db := -6.0,nada := 1.0) -> void:
 	a.play()
 
 func reset() -> void:
+	kombo.reset()
+	cairkan()
 	energi = 0
 	lawan = 0
 	kuat = false
@@ -133,6 +138,8 @@ func tambah(n: float) -> void:
 		fx.pancar(fx.pusat,fx.warna,-1,1.6)
 
 func perbarui(delta: float, blok: bool) -> void:
+	if aktif >= 0:
+		kombo.perbarui(delta)
 	fx.pusat = fx.to_local(arena.pemain_tinju.to_global(Vector2(0,-510)))
 	fx.musuh = fx.to_local(arena.animasi_botol.to_global(Vector2(0,-415)))
 	if blok and energi < 100:
@@ -151,39 +158,31 @@ func lepas() -> void:
 		return
 	if arena.is_player_busy:
 		return
-	var dari_blok: bool = arena.player_state == arena.PlayerState.BLOCKING or (
-		arena.pemain_tinju.animation == &"block_release" and arena.pemain_tinju.frame == 0
-	)
 	arena.lepas_block()
 	aktif = GameManager.emblem
 	energi = 0
 	isi.stop()
-	arena.eksekusi_pukulan(Emblem.PUKUL[aktif],aktif,dari_blok)
+	kombo.mulai(aktif)
+	tampilkan()
 
-func khusus(id: int,tipe: String,duel: int) -> void:
-	var jumlah := 3 if id==1 else 1
-	for i in jumlah:
-		if i>0:
-			await get_tree().create_timer(.125).timeout
-		if duel != arena.nomor_duel or not arena.is_active or arena.combat_resolved:
-			return
-		var titik := fx.musuh+Vector2((i-1)*36 if jumlah>1 else 0,-26 if i==1 else 15)
-		suara_aksi(Emblem.NAMA[id].to_lower(),-4,1.0+i*.06)
-		fx.pancar(titik,Emblem.WARNA[id],id,1.37 if jumlah==1 else .8,fx.pusat)
-		arena.shake_screen(6 if jumlah==1 else 3,.19)
-		arena.terapkan_damage_ke_monster(Emblem.DAMAGE[id],tipe,id)
-		if id==4:
-			GameManager.heal_player(12)
-			arena.player_hp = GameManager.player_hp
-			arena.update_player_hp_ui()
+func cairkan() -> void:
+	fx.beku = false
+	var rig = arena.animasi_botol.get_node_or_null("Rangka")
+	if rig:
+		rig.set_process(true)
+	arena.visual_monster.modulate = Color.WHITE
 
 # Terapkan ketika animasi reaksi selesai, sebelum AI memilih serangan berikutnya.
 func efek_lanjutan(id: int) -> void:
-	if id==2:
+	if id==Emblem.PETIR:
 		arena.monster_state = arena.MonsterState.VULNERABLE
 		arena.monster_timer = 1.5
 		arena.efek_stun.mulai_stun()
 		arena.tampilkan_feedback("Serang balik!",Color.CYAN)
-	elif id==3:
-		arena.monster_timer = 2.7
+	elif id==Emblem.ES:
+		arena.monster_state = arena.MonsterState.BEKU
+		arena.monster_timer = 1.0
+		fx.beku = true
+		arena.animasi_botol.get_node("Rangka").set_process(false)
+		arena.visual_monster.modulate = Color("76dfff")
 		arena.tampilkan_feedback("Beku",Emblem.WARNA[id])

@@ -1,6 +1,10 @@
 extends Node2D
 
 const Emblem := preload("res://skrip/pertarungan/emblem.gd")
+const NAGA := preload("res://aset/gambar/emblem/naga_bara.svg")
+const SARUNG := preload("res://aset/gambar/monster/sarung_ring.svg")
+var meteor := -1.0
+var beku := false
 var usia := 0.0
 var pusat := Vector2.ZERO
 var musuh := Vector2.ZERO
@@ -92,28 +96,49 @@ func aura(p: Vector2,tenaga: float,c: Color) -> void:
 			serpih(q,v,21,2,Color(Color.WHITE,sin(PI*t)*.9))
 
 func naga(p: Vector2,a: Vector2,t: float,c: Color) -> void:
-	var ujung := a+Vector2(-45,85)
+	var ujung := a+Vector2(0,147)
 	for i in range(1,24):
 		var z := i/23.0
-		var q := (a+Vector2(-45,85)).lerp(p,z)+Vector2(62*sin(z*TAU+t*2),-83*sin(PI*z))
+		var q := (a+Vector2(0,147)).lerp(p,z)+Vector2(62*sin(z*TAU+t*2),-83*sin(PI*z))
 		draw_line(ujung,q,Color("e84024",c.a*.52),z*67,true)
 		draw_line(ujung,q,Color("ffe374",c.a),z*24,true)
 		if i%2==0:
 			serpih(q,Vector2(-.8,-.6),46*z,17*z,c)
 		ujung=q
-	draw_set_transform(p+Vector2(-38+65*t,-115*t),-.55+t*.25,Vector2.ONE*(1+t*.46))
-	var forma := PackedVector2Array([Vector2(-111,-60),Vector2(-39,-41),Vector2(-77,-83),Vector2(13,-37),Vector2(38,-41),Vector2(28,-19),Vector2(85,-8),Vector2(72,16),Vector2(18,7),Vector2(62,43),Vector2(8,37),Vector2(-41,12),Vector2(-102,20),Vector2(-64,-11)])
-	draw_colored_polygon(forma,Color("ad2013",c.a))
-	draw_colored_polygon(PackedVector2Array([Vector2(-65,-32),Vector2(0,-27),Vector2(26,-14),Vector2(73,-3),Vector2(67,9),Vector2(16,4),Vector2(-19,22)]),Color("ff8c25",c.a))
-	for i in 3:
-		serpih(Vector2(30+15*i,7+i*2),Vector2.DOWN,12,5,Color("fffbc1",c.a))
-		serpih(Vector2(-45-10*i,-18+12*i),Vector2(-1,-.3),70+18*i,7,Color("ffca49",c.a))
-	draw_polyline(forma,Color("ffdf69",c.a),6,true)
-	serpih(Vector2(5,-15),Vector2(-1,-.37),34,8,Color("fffbd0",c.a))
-	serpih(Vector2(55,10),Vector2.DOWN,15,6,Color(Color.WHITE,c.a))
+	var arah := Vector2(-6+85*t,-152*t)
+	draw_set_transform(p+arah,-.65+t*.28,Vector2.ONE*(.80+t*.48))
+	draw_texture_rect(NAGA,Rect2(-230,-102,320,205),false,Color(Color.WHITE,c.a))
 	draw_set_transform(Vector2.ZERO)
 
+func jatuh(t: float) -> void:
+	var awal := Vector2(musuh.x+117,-173)
+	var titik := awal.lerp(musuh-Vector2(0,87),t*t)
+	var arah := (awal-titik+Vector2(1,-4)).normalized()
+	for j in 27:
+		var u := j/26.0
+		var sisi := arah.orthogonal()*u*126-63*arah.orthogonal()
+		var panjang := 135+115*absf(sin(j*2.41+usia*18))
+		serpih(titik+sisi,arah,panjang,25,Color("fa3655",.64))
+		serpih(titik+sisi,arah,panjang*.75,14,Color("ffbb24"))
+		serpih(titik+sisi,arah,panjang*.53,8,Color("fff7b7"))
+	draw_set_transform(titik,PI+.27,Vector2.ONE*(.59+t*.44))
+	draw_texture_rect(SARUNG,Rect2(-120,-130,240,260),false)
+	draw_set_transform(Vector2.ZERO)
+
+func kristal() -> void:
+	for i in 9:
+		var p := musuh+Vector2((i-4)*33,159)
+		var v := Vector2.from_angle(-PI/2+(i-4)*.11)
+		var h := 152+77*sin(4*i)+15*cos(usia*6+i)
+		serpih(p,v,h,36,Color("6ae7ff",.66))
+		serpih(p+v*25,v,h*.78,14,Color("ecffff",.79))
+	for i in 17:
+		var p := musuh+Vector2(136*cos(i*2.4),-89+fposmod(usia*59+i*38,230))
+		serpih(p,Vector2.UP,14,4,Color.WHITE)
+
 func _draw() -> void:
+	if meteor >= 0: jatuh(meteor)
+	if beku: kristal()
 	if persiapan>0:
 		var layar := get_viewport_rect().size
 		draw_rect(Rect2(Vector2.ZERO,layar),Color("091333",persiapan*.19))
@@ -128,7 +153,14 @@ func _draw() -> void:
 		var p: Vector2 = e.p
 		var c := Color(e.c,1.0-t*t)
 		var r: float = e.skala*(1.0-pow(1.0-t,3))*128
-		if e.jenis == 0:
+		if e.jenis == Emblem.METEOR:
+			for j in 22:
+				var v := Vector2.from_angle(-PI*j/21)
+				serpih(p+v*r*.8,v,87*(1.-t),18,Color("ffb535",1.-t))
+			draw_set_transform(p+Vector2(0,-84-22*t),PI+.27,Vector2.ONE*(1.-t*.34))
+			draw_texture_rect(SARUNG,Rect2(-120,-130,240,260),false,Color(Color.WHITE,1.-t*t))
+			draw_set_transform(Vector2.ZERO)
+		elif e.jenis == 0:
 			naga(p,e.asal,t,c)
 		elif e.jenis == 1:
 			garis(e.asal,p,c,9*(1-t))

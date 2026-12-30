@@ -89,7 +89,7 @@ func pilih_profil(nama: String) -> void:
 			trash_inventory.assign(nilai)
 		else:
 			set(key, nilai)
-	emblem = clampi(emblem,0,4)
+	emblem = clampi(emblem,0,5)
 	reset_game()
 	simpan()
 
