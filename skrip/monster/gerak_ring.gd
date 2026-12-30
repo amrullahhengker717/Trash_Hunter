@@ -17,6 +17,12 @@ var warna: Color
 var celana: Color
 var waktu := 0.0
 var di_kota := false
+# Respons benturan di ruang lokal rangka. Pinggul mengikuti badan lebih sedikit
+# daripada kepala sehingga kaki tetap menapak saat terkena hook atau jab.
+var sentak := Vector2.ZERO
+var sudut_sentak := 0.0
+var usia_sentak := 0.0
+var lama_sentak := 0.0
 var posisi_lalu := Vector2.ZERO
 var fase := 0.0
 var langkah := 0.0
@@ -120,6 +126,23 @@ func ganti_aksi() -> void:
 				kontak = i
 				break
 
+func benturan(jenis_pukul: String, sisi: float, penutup: bool) -> void:
+	usia_sentak = 0.
+	lama_sentak = .44 if penutup else (.19 if jenis_pukul=="jab" else .31)
+	match jenis_pukul:
+		"hook":
+			sentak = Vector2(41.*sisi,5.)
+			sudut_sentak = .22*sisi
+		"uppercut":
+			sentak = Vector2(10.*sisi,-29.)
+			sudut_sentak = .11*sisi
+		"meteor":
+			sentak = Vector2(4.*sisi,42.)
+			sudut_sentak = -.12*sisi
+		_:
+			sentak = Vector2(15.*sisi,-9.)
+			sudut_sentak = .08*sisi
+
 func _process(delta: float) -> void:
 	if is_visible_in_tree():
 		perbarui_pose(delta)
@@ -171,6 +194,16 @@ func perbarui_pose(delta: float) -> void:
 	badan.x += arah*12.0
 	wajah.position = badan + Vector2(arah*11,-168).rotated(putar*0.63)
 	wajah.rotation = putar*0.45
+	var pantul := 0.0
+	if usia_sentak < lama_sentak:
+		usia_sentak += delta
+		var durasi := minf(usia_sentak/lama_sentak,1.)
+		pantul = smoothstep(0.,.24,durasi)*(1.-smoothstep(.25,1.,durasi))
+		var bahu := smoothstep(.08,.42,durasi)*(1.-smoothstep(.42,1.,durasi))
+		wajah.position += sentak*pantul
+		wajah.rotation += sudut_sentak*pantul
+		badan += sentak*bahu*.46
+		putar += sudut_sentak*bahu*.33
 	kaus.position = badan
 	kaus.rotation = putar*.73
 	kaus.scale = Vector2(1.05,clampf(1.0-(badan.y+350)*.002,.84,1.09))
@@ -178,6 +211,7 @@ func perbarui_pose(delta: float) -> void:
 		var s := -1.0 if i == 0 else 1.0
 		var aktif := s == tanda
 		var jaga := Vector2(s*(73+napas*4)+6*cos(waktu*3.4),-57+napas*7*s)
+		jaga += Vector2(s*15,22)*pantul
 		var siku_lokal := Vector2(s*(103+napas*4),35+napas*s*5)
 		var tangan := jaga
 		var besar := 1.09
@@ -202,7 +236,8 @@ func perbarui_pose(delta: float) -> void:
 				tangan += Vector2(-s*36,27)*busur
 			siku_lokal += Vector2(s*(59 if hook else 12),75 if bawah else -28)*angkat
 			siku_lokal += Vector2(s*(29 if hook else -53),-82 if hook else -49)*rentang
-			besar += rentang*.86
+			# Perspektif kepalan: percepatan paling terasa di ujung jangkauan.
+			besar /= 1.-.55*rentang
 		else:
 			tangan += Vector2(-s*7,-13)*(angkat+rentang)
 		pundak[i] = badan + Vector2(64*s,-56).rotated(putar)

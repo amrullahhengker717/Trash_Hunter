@@ -38,15 +38,22 @@ func _ready() -> void:
 		assert(k.sorot.visible and a.monster_hp==180)
 		var terbang := false
 		var meteor := false
+		var fokus := false
+		var terpisah := false
 		var batas := 5.
 		while a.daya.aktif>=0 and batas>0:
 			await get_tree().process_frame
 			batas -= get_process_delta_time()
-			terbang = terbang or k.lompat>.9
+			if k.lompat>.9:
+				assert(k.kena==4)
+				terbang = true
+				terpisah = terpisah or absf(a.monster_node.position.x-a.pemain_tinju.position.x)>120.
+			fokus = fokus or k.fokus_akhir>.9
 			meteor = meteor or a.daya.fx.meteor>.5
 		assert(batas>0 and not k.sorot.visible)
+		assert(fokus and is_zero_approx(k.fokus_akhir) and is_zero_approx(k.lompat))
 		assert(k.kena==[4,3,4,3,3,4][i])
-		assert(terbang==(i==0) and meteor==(i==5))
+		assert(terbang==(i==0) and terpisah==terbang and meteor==(i==5))
 		assert(a.monster_hp==180-[46,39,31,35,32,44][i])
 		if i==2: assert(a.monster_state==a.MonsterState.VULNERABLE)
 		if i==3:
@@ -67,7 +74,7 @@ func _ready() -> void:
 	a.monster_mengelak("kanan")
 	var awal := a.monster_hp
 	a.daya.lepas()
-	await get_tree().create_timer(1.73).timeout
+	await get_tree().create_timer(2.0).timeout
 	assert(a.monster_hp==awal and not a.daya.fx.beku and a.daya.kombo.kena==0)
 	a.tutup_arena()
 	# KO di tengah kombo membatalkan sisa benturan dan tidak terbawa ke duel baru.
@@ -75,7 +82,7 @@ func _ready() -> void:
 	a.mulai_pertarungan({"name":"Monster Apel","max_hp":4})
 	a.daya.tambah(100)
 	a.daya.lepas()
-	await get_tree().create_timer(1.42).timeout
+	await get_tree().create_timer(1.65).timeout
 	assert(a.combat_resolved and a.monster_hp==0 and a.daya.kombo.kena==1)
 	await get_tree().create_timer(1.35).timeout
 	assert(not a.is_in_combat and a.daya.aktif==-1 and a.daya.fx.meteor<0)

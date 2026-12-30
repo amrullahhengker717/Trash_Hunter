@@ -43,6 +43,13 @@ var isyarat := Label.new()
 var waktu_kontak := 0.0
 const WARNA_JURUS := {"jab": Color("63f4ff"), "hook": Color("ffd057"), "uppercut": Color("ff8666")}
 var fokus := Vector2.ZERO
+var lensa := ShaderMaterial.new()
+var skala_pemain := Vector2.ONE
+var skala_lawan := Vector2.ONE
+var mendekat := 0.0
+var surut := 0.0
+var kemiringan := 0.0
+var aksen := 0.0
 var hentak := Vector2.ZERO
 var dorong := 0.0
 var sisi_pukulan := 1.0
@@ -117,6 +124,10 @@ var is_player_busy: bool:
 			player_state = PlayerState.IDLE
 
 func _ready() -> void:
+	lensa.shader = preload("res://skrip/pertarungan/perspektif.gdshader")
+	bg.material = lensa
+	skala_pemain = pemain_tinju.scale
+	skala_lawan = animasi_botol.scale
 	animasi_botol.self_modulate.a = 0.0
 	animasi_botol.sprite_frames = preload("res://skrip/monster/gerak_ring.gd").irama(pemain_tinju.sprite_frames, ANCAMAN_MONSTER)
 	animasi_botol.play(&"idle")
@@ -277,6 +288,10 @@ func mulai_pertarungan(data: Dictionary) -> void:
 func reset_visual_monster() -> void:
 	shake_duration = 0.0
 	fokus = Vector2.ZERO
+	mendekat = 0.
+	surut = 0.
+	kemiringan = 0.
+	aksen = 0.
 	hentak = Vector2.ZERO
 	dorong = 0.0
 	jeda_visual = 0.0
@@ -432,6 +447,14 @@ func lepas_block() -> void:
 		pemain_tinju.play(&"block_release")
 
 # ==================== MEKANIK PUKULAN PEMAIN ====================
+# Koreksi jangkauan sarung pada atlas tampak belakang. x/y adalah langkah
+# di kanvas ring dan z adalah sudut bahu (radian) ketika tangan menyentuh lawan.
+func pose_kontak(tipe: String, sisi: float) -> Vector3:
+	match tipe:
+		"hook": return Vector3(84.-19.*sisi,-18.,.087)
+		"uppercut": return Vector3(89.-18.*sisi,4.,.068)
+		_: return Vector3(82.-23.*sisi,-39.,.082)
+
 func eksekusi_pukulan(tipe: String) -> void:
 	if player_state != PlayerState.IDLE or attack_cooldown > 0.0 or not is_active or combat_resolved:
 		return
@@ -476,16 +499,13 @@ func eksekusi_pukulan(tipe: String) -> void:
 	var asal := POSISI_PEMAIN
 	# Pindahkan berat ke kaki belakang, putar bahu, baru dorong ke sasaran.
 	var tarik := Vector2(6,-3)
-	var sasaran := Vector2(89-17*sisi,-35)
-	var putar := -sisi*0.065
+	var pose := pose_kontak(tipe,sisi)
+	var sasaran := Vector2(pose.x,pose.y)
+	var putar := pose.z
 	if tipe == "hook":
 		tarik = Vector2(-33*sisi,7)
-		sasaran = Vector2(95-29*sisi,-32)
-		putar = -sisi*0.145
 	elif tipe == "uppercut":
 		tarik = Vector2(-9*sisi,39)
-		sasaran = Vector2(92-18*sisi,-48)
-		putar = -sisi*0.09
 	var kunci := 0.016 if tipe == "jab" else (0.08 if tipe == "hook" else 0.14)
 	var siap: float = waktu_impact - minf(waktu_impact*0.50, 0.19)
 	kunci = minf(kunci,siap*.65)
@@ -497,9 +517,10 @@ func eksekusi_pukulan(tipe: String) -> void:
 	ayunan.tween_interval(kunci)
 	ayunan.tween_property(pemain_tinju,"position",asal+sasaran,lepas).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar,lepas)
-	ayunan.tween_interval(pemulihan*0.16)
-	ayunan.tween_property(pemain_tinju,"position",asal,pemulihan*0.84)
-	ayunan.parallel().tween_property(pemain_tinju,"rotation",0.0,pemulihan*0.84)
+	var diam: float = .17 if tipe=="jab" else .27
+	ayunan.tween_interval(pemulihan*diam)
+	ayunan.tween_property(pemain_tinju,"position",asal,pemulihan*(1.-diam))
+	ayunan.parallel().tween_property(pemain_tinju,"rotation",0.0,pemulihan*(1.-diam))
 	pukulan_pemain_kanan = not pukulan_pemain_kanan
 
 	var serangan_berulang = (tipe == pukulan_pemain_sebelumnya)
@@ -591,6 +612,14 @@ func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1, 
 	jeda_visual = 0.028 if tipe_pukul == "jab" else 0.046
 	pemain_tinju.speed_scale = 0.18
 	dorong = 0.027 if tipe_pukul == "jab" else 0.061
+	var penutup_kombo := spesial >= 0 and penutup
+	var kuat := tipe_pukul != "jab" or penutup_kombo
+	surut = .095 if penutup_kombo else (.065 if kuat else .032)
+	kemiringan = sisi_pukulan * (.034 if kuat else .016)
+	aksen = 1. if penutup_kombo else (.70 if kuat else .34)
+	var rangka := animasi_botol.get_node_or_null("Rangka")
+	if rangka:
+		rangka.benturan(tipe_pukul,sisi_pukulan,penutup_kombo)
 	monster_hp = maxi(0, monster_hp - amount)
 	update_monster_hp_ui()
 		
@@ -631,8 +660,12 @@ func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
 	var orig_pos = POSISI_MONSTER
 	var tween = create_tween()
 	gerak_serangan_monster = tween
+	# Sisakan waktu agar kepala bergerak lebih dulu, baru badan menyusul.
+	if spesial >= 0:
+		tween.set_speed_scale(.75 if spesial==daya.Emblem.NAGA else .87)
 	if tipe_pukul == "uppercut":
-		tween.tween_property(monster_node,"position:x",orig_pos.x,.14)
+		if spesial != daya.Emblem.NAGA:
+			tween.tween_property(monster_node,"position:x",orig_pos.x,.14)
 	else:
 		tween.tween_property(monster_node,"position:y",orig_pos.y,.12)
 	if tipe_pukul != "hook":
@@ -644,10 +677,16 @@ func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
 	if tipe_pukul == "meteor":
 		tween.tween_property(monster_node, "position:y",orig_pos.y+42,.10)
 		tween.tween_property(monster_node,"position",orig_pos,.26)
+	elif spesial == daya.Emblem.NAGA:
+		# Beri ruang di samping kepalan agar dua siluet terbaca di puncak.
+		var arah := sisi_pukulan
+		tween.tween_method(func(t: float):
+			var tinggi := 4.*t*(1.-t)
+			monster_node.position = orig_pos + Vector2(90.*arah,-80.)*tinggi
+		,0.,1.,.51)
 	elif tipe_pukul == "uppercut":
-		# Lift-off vertikal dramatis khas Punch Hero
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tween.tween_property(monster_node, "position:y", orig_pos.y - (74.0 if spesial==daya.Emblem.NAGA else 34.0), 0.12)
+		tween.tween_property(monster_node, "position:y", orig_pos.y - 34.0, 0.12)
 		tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tween.tween_property(monster_node, "position:y", orig_pos.y, 0.22)
 	elif tipe_pukul == "hook":
@@ -835,6 +874,8 @@ func pemain_terkena_serangan(amount: int) -> void:
 	player_hp = max(0, player_hp - amount)
 	GameManager.damage_player(amount)
 	dentum(jenis_pukulan_botol)
+	kemiringan = -.028 if incoming_attack_dir=="kiri" else .028
+	aksen = .67
 	update_player_hp_ui()
 	
 	player_state = PlayerState.HURT
@@ -981,17 +1022,50 @@ func update_shake(delta: float) -> void:
 	atur_kamera(delta)
 
 func atur_kamera(delta: float) -> void:
-	# Kedua petinju memakai skala yang sama. Kamera mengikuti pergeseran bahu.
-	var target := (pemain_tinju.position-POSISI_PEMAIN)*0.22 + (monster_node.position-POSISI_MONSTER)*0.32
-	target += Vector2(-42,20)*daya.fx.persiapan + Vector2(0,12)*daya.kombo.lompat
+	var lompat := daya.kombo.lompat
+	var penutup := daya.kombo.fokus_akhir
+	var gerak := pemain_tinju.position-POSISI_PEMAIN
+	var gerak_lawan := monster_node.position-POSISI_MONSTER
+	var target := gerak*.24+gerak_lawan*.32
+	target += Vector2(-42,20)*daya.fx.persiapan+Vector2(-4,12)*lompat
+	var hadap := sin(irama*.39)
+	target += Vector2(hadap*5.,sin(irama*.61)*2.5)
 	fokus = fokus.lerp(target,1.0-exp(-delta*12.0))
-	dorong *= exp(-delta*11.0)
-	var zoom := 2.36+dorong+.43*daya.fx.persiapan-1.02*daya.kombo.lompat
+	dorong *= exp(-delta*11.)
+	surut *= exp(-delta*7.)
+	kemiringan *= exp(-delta*9.)
+	aksen *= exp(-delta*6.)
+	# Saat pemain melangkah ke arah lawan, kamera tertinggal sedikit.
+	# Perubahan skala berporos di kaki, bukan di pusat sprite.
+	var langkah := 0.
+	if player_state == PlayerState.ATTACKING:
+		langkah = clampf(gerak.x/68.,-.43,1.)*(1.-lompat)
+	mendekat = lerpf(mendekat,langkah,1.-exp(-delta*22.))
+	var maju_lawan := clampf(gerak_lawan.y/26.,0.,1.) if monster_state==MonsterState.ATTACKING else 0.
+	var kedalaman := (1.+.037*hadap+.052*(1.-lompat))/(1.+.085*mendekat)
+	pemain_tinju.scale = skala_pemain*kedalaman
+	animasi_botol.scale = skala_lawan/(1.+surut-.082*maju_lawan)
+	bayang_pemain.scale = Vector2(1.-.42*lompat,1.-.28*lompat)
+	bayang_pemain.modulate.a = 1.-.65*lompat
+	bayang_lawan.scale = Vector2.ONE*(1.-surut)
+	bayang_lawan.modulate.a = 1.-clampf(-gerak_lawan.y*.009,0.,.65)
+	# Buka bidang pandang sebelum lepas landas agar kepalan tidak terpotong.
+	var naik := penutup if daya.aktif==daya.Emblem.NAGA else 0.
+	var lebar := maxf(lompat,naik*.68)
+	var desak := .12*mendekat+.17*penutup*(1.-lebar)+.08*maju_lawan
+	var zoom := 2.30+dorong+.43*daya.fx.persiapan-.98*lebar+desak
+	var miring := kemiringan+.009*hadap-.053*pemain_tinju.rotation
+	area_pertarungan.rotation = miring
 	area_pertarungan.scale = Vector2.ONE*zoom
-	area_pertarungan.position = Vector2(576,324)-(Vector2(570,217)+fokus)*zoom+hentak
-	bg.pivot_offset = bg.size*0.5
-	bg.scale = Vector2.ONE*(1.1+dorong*0.5)
-	bg.position = -fokus*0.35+hentak*0.25
+	area_pertarungan.position = Vector2(576,324)-((Vector2(570,217)+fokus)*zoom).rotated(miring)+hentak
+	bg.pivot_offset = bg.size*.5
+	bg.scale = Vector2.ONE*1.10
+	bg.rotation = miring*.59
+	bg.position = hentak*.26
+	var geser := (fokus+Vector2(5.*hadap,0.))/Vector2(900.,720.)
+	lensa.set_shader_parameter("geser",geser)
+	lensa.set_shader_parameter("maju",desak*.58+dorong*.48-.038*lompat)
+	lensa.set_shader_parameter("aksen",maxf(aksen,penutup*.82))
 
 func tampilkan_critical_hit(damage: int, tipe_pukul: String) -> void:
 	if not critical_splash:

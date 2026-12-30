@@ -1,7 +1,8 @@
 extends RefCounted
 
 const E := preload("res://skrip/pertarungan/emblem.gd")
-const LAMA := 1.08
+const LAMA := 1.27
+const TEMPO_PEMBUKA := 1.08 / LAMA
 var daya
 var arena
 var pemain: AnimatedSprite2D
@@ -11,6 +12,7 @@ var urutan := 0
 var kena := 0
 var waktu := 0.0
 var lompat := 0.0
+var fokus_akhir := 0.0
 var sisi := 1
 var kontak := 0
 var pukul := false
@@ -33,6 +35,7 @@ func reset() -> void:
 	sorot.hide()
 	pemain.z_index = 0
 	lompat = 0
+	fokus_akhir = 0.0
 	daya.fx.meteor = -1.0
 
 func mulai(pilihan: int) -> void:
@@ -68,12 +71,13 @@ func perbarui(dt: float) -> void:
 	waktu += dt
 	if lalu < 0:
 		for t in [.24,.50,.69]:
-			if lalu < t-LAMA and waktu >= t-LAMA:
+			var batas: float = t/TEMPO_PEMBUKA-LAMA
+			if lalu < batas and waktu >= batas:
 				if t<.6:
 					daya.suara_aksi("blok",-3,1.04 if t<.3 else .83)
 				else:
 					daya.suara_aksi("siap",-7,1.25)
-		sorot.pose(waktu+LAMA)
+		sorot.pose((waktu+LAMA)*TEMPO_PEMBUKA)
 		if waktu < 0: return
 		sorot.hide()
 		daya.fx.persiapan = 0
@@ -89,8 +93,12 @@ func perbarui(dt: float) -> void:
 	var pulih: float = aksi[4]
 	var akhir: bool = urutan == E.KOMBO[id].size()-1
 	var jenis: String = aksi[0]
+	if akhir:
+		var datang := smoothstep(.12,.91,waktu/titik)
+		var reda := smoothstep(.12,.97,(waktu-titik)/pulih)
+		fokus_akhir = datang*(1.-reda)
 	if jenis=="meteor":
-		daya.fx.meteor = clampf(waktu/titik,0,1) if waktu<titik else -1.0
+		daya.fx.meteor = tempo_akhir(waktu/titik) if waktu<titik else -1.0
 	else:
 		pose(jenis,titik,pulih,akhir)
 	if not ayun and waktu>=titik-(.40 if jenis=="meteor" else .105):
@@ -125,22 +133,33 @@ func siapkan() -> void:
 	pemain.play(anim)
 	pemain.pause()
 
+# Awal tetap cepat. Regangkan waktu hanya menjelang kontak, tanpa mengubah
+# jam input, AI, audio atau waktu status beku.
+func tempo_akhir(u: float) -> float:
+	return u + .56*u*(1.0-u)
+
 func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	var s: float = arena.sisi_pukulan
 	var u := clampf(waktu/titik,0,1)
 	var v := clampf((waktu-titik)/pulih,0,1)
 	var naga := id==E.NAGA and akhir
-	var tahan := .33 if naga else .05
+	var tahan := .30 if naga else (.23 if akhir else .13)
 	var balik := smoothstep(tahan,1.,v)
-	# Peregangan waktu hanya pada bagian menjelang kontak, tanpa mengubah jam dunia.
-	var f := u if not naga else (1.32*u if u<.5 else .66+.34*(u-.5)*2)
+	var f := tempo_akhir(u) if akhir else u
 	var n := pemain.sprite_frames.get_frame_count(pemain.animation)
 	var fase := lerpf(kontak*f,n-1.0,balik)
+	# Atlas uppercut menampilkan lengan lurus di puncak. Pada jurus Naga,
+	# sarung menyentuh dagu tiga pose lebih awal, lalu terus naik bersama tubuh.
+	if naga:
+		fase = (kontak-3)*f+3.*smoothstep(0.,.22,v)+(n-1.-kontak)*balik
 	pemain.set_frame_and_progress(floori(fase),fmod(fase,1.0))
-	var tarik := sin(PI*smoothstep(0.0,.94,u))
-	var maju := smoothstep(.48,1.,f)*(1.-balik)
+	var tarik := sin(PI*smoothstep(0.0,.94,f))
+	var maju := smoothstep(.32 if s<0 else .43,1.,f)*(1.-balik)
 	var geser := Vector2(-s*8,-3)
 	var rotasi := .045
+	var bidik: Vector3 = arena.pose_kontak(jenis,s)
+	var sasaran := Vector2(bidik.x,bidik.y)
+	var arah := bidik.z
 	if jenis=="hook":
 		geser = Vector2(-s*29,8)
 		rotasi = .19
@@ -149,22 +168,24 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 		rotasi = .10
 	if id==E.TOPAN: geser.x *= 1.45
 	if id==E.PETIR: geser.x -= s*14
-	var offset := geser*tarik+Vector2(53-11*s,-32)*maju
-	pemain.rotation = s*rotasi*(tarik-maju)
 	if naga:
-		var terbang := clampf((waktu-.43)/.91,0.,1.)
-		lompat = 4.*terbang*(1.-terbang)
-		offset += Vector2(-47+10*s,-81)*lompat
-		if not pukul:
-			arena.monster_node.position.x = arena.POSISI_MONSTER.x + lompat*22.
-		pemain.rotation += s*.08*lompat
+		# Pindah tumpuan ke sisi tangan yang memukul selama ancang-ancang.
+		sasaran = Vector2(110.-44.*s,9.)
+		arah = .05*s
+		maju = smoothstep(.19,.98,f)*(1.-smoothstep(.45,1.,v))
+		lompat = 4.*v*(1.-v)
+	var offset := geser*tarik+sasaran*maju
+	pemain.rotation = s*rotasi*tarik+arah*maju
+	if naga:
+		offset += Vector2(-s*22.,-106.)*lompat
+		pemain.rotation += s*.054*lompat
 	pemain.position = arena.POSISI_PEMAIN+offset
 
 func hantam(jenis: String,damage: int,akhir: bool) -> void:
 	kena += 1
-	var target: Vector2 = daya.fx.musuh+Vector2(arena.sisi_pukulan*22,-35 if jenis=="uppercut" else 0)
-	if id == E.NAGA and akhir:
-		target.y -= 45
+	var target: Vector2 = daya.fx.musuh
+	if jenis=="uppercut" or jenis=="hook":
+		target = daya.fx.to_local(arena.animasi_botol.to_global(Vector2(0,-493)))
 	var efek := id if akhir or id==E.PISTOL else -1
 	if efek>=0:
 		if id==E.METEOR:
@@ -186,6 +207,7 @@ func selesai() -> void:
 	pemain.z_index = 0
 	id = -1
 	lompat = 0
+	fokus_akhir = 0.0
 	daya.fx.meteor = -1.
 	arena.attack_cooldown = 0
 	arena.player_state = arena.PlayerState.IDLE
