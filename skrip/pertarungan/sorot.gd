@@ -6,6 +6,7 @@ const TINTA := Color("20192a")
 const KULIT := Color("ffbc87")
 const PUTIH := Color("fff9e9")
 const SARUNG := preload("res://aset/gambar/monster/sarung_ring.svg")
+var potret := false
 var tint := ShaderMaterial.new()
 var id := 0
 var t := 0.
@@ -90,6 +91,9 @@ func sarung(s: float,p: Vector2,rot: float,k: float) -> void:
 	draw_texture_rect(SARUNG,Rect2(-124,-134,248,268),false)
 
 func _draw() -> void:
+	if potret:
+		wajah(0.)
+		return
 	var ukuran := get_viewport_rect().size
 	var pusat := ukuran*.5
 	var ledak := maxf(1.-absf(t-.24)/.09,1.-absf(t-.50)/.085)

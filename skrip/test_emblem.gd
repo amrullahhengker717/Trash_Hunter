@@ -18,6 +18,8 @@ func _ready() -> void:
 		g.emblem = i
 		g.player_hp = 90
 		a.mulai_pertarungan({"name":"Monster Apel","max_hp":180})
+		assert(a.status_ring.kepala.frame==2)
+		assert(a.status_ring.rasio().y==1.)
 		a.monster_timer = 20
 		a.daya.lepas()
 		assert(a.player_state==a.PlayerState.IDLE)
@@ -40,16 +42,26 @@ func _ready() -> void:
 		var meteor := false
 		var fokus := false
 		var terpisah := false
+		var raung := false
+		var efek := false
 		var batas := 5.
 		while a.daya.aktif>=0 and batas>0:
 			await get_tree().process_frame
 			batas -= get_process_delta_time()
+			for e in a.daya.fx.ledakan:
+				efek = efek or e.jenis==i
+			if i==0:
+				for audio in a.daya.suara:
+					if audio.stream==a.daya.SUARA.raung:
+						assert(k.kena==4)
+						raung = true
 			if k.lompat>.9:
 				assert(k.kena==4)
 				terbang = true
 				terpisah = terpisah or absf(a.monster_node.position.x-a.pemain_tinju.position.x)>120.
 			fokus = fokus or k.fokus_akhir>.9
 			meteor = meteor or a.daya.fx.meteor>.5
+		assert(efek and raung==(i==0))
 		assert(batas>0 and not k.sorot.visible)
 		assert(fokus and is_zero_approx(k.fokus_akhir) and is_zero_approx(k.lompat))
 		assert(k.kena==[4,3,4,3,3,4][i])
@@ -69,6 +81,7 @@ func _ready() -> void:
 		for suara in a.daya.suara:
 			assert(not suara.playing)
 	a.mulai_pertarungan({"name":"Monster Botol"})
+	assert(a.status_ring.kepala.frame==0 and a.status_ring.kepala.hframes==1)
 	g.emblem = 3
 	a.daya.tambah(100)
 	a.monster_mengelak("kanan")

@@ -154,7 +154,9 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 		fase = (kontak-3)*f+3.*smoothstep(0.,.22,v)+(n-1.-kontak)*balik
 	pemain.set_frame_and_progress(floori(fase),fmod(fase,1.0))
 	var tarik := sin(PI*smoothstep(0.0,.94,f))
-	var maju := smoothstep(.32 if s<0 else .43,1.,f)*(1.-balik)
+	# Gerak kaki mendahului ayunan. Tangan tetap menahan pose di titik kontak.
+	var kembali := smoothstep(.07 if not akhir else .18,1.,v)
+	var maju := smoothstep(.19 if s<0 else .28,1.,f)*(1.-kembali)
 	var geser := Vector2(-s*8,-3)
 	var rotasi := .045
 	var bidik: Vector3 = arena.pose_kontak(jenis,s)
@@ -172,9 +174,15 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 		# Pindah tumpuan ke sisi tangan yang memukul selama ancang-ancang.
 		sasaran = Vector2(110.-44.*s,9.)
 		arah = .05*s
-		maju = smoothstep(.19,.98,f)*(1.-smoothstep(.45,1.,v))
+		maju = smoothstep(.19,.98,f)*(1.-smoothstep(.39,1.,v))
 		lompat = 4.*v*(1.-v)
-	var offset := geser*tarik+sasaran*maju
+	# Jangan mundur satu langkah penuh di sela setiap pukulan. Bawa
+	# tumpuan awal ke pukulan berikutnya, lalu kembali saat penutup.
+	var langkah := Vector2(39.,-9.)
+	var masuk := (1.-smoothstep(.12,.87,f)) if urutan>0 else 0.
+	var keluar := 0. if akhir or mengelak else kembali
+	if jenis=="uppercut" and id==E.METEOR: keluar = 0.
+	var offset := geser*tarik+sasaran*maju+langkah*(masuk+keluar)
 	pemain.rotation = s*rotasi*tarik+arah*maju
 	if naga:
 		offset += Vector2(-s*22.,-106.)*lompat
@@ -188,20 +196,22 @@ func hantam(jenis: String,damage: int,akhir: bool) -> void:
 		target = daya.fx.to_local(arena.animasi_botol.to_global(Vector2(0,-493)))
 	var efek := id if akhir or id==E.PISTOL else -1
 	if efek>=0:
-		if id==E.METEOR:
+		if id==E.NAGA:
+			daya.suara_aksi("hantam",-6,.81)
+			daya.suara_aksi("raung",-1.5)
+		elif id==E.METEOR:
 			daya.suara_aksi("hantam",-4,.66)
 			daya.suara_aksi("naga",-6,.76)
 		else:
 			daya.suara_aksi(E.NAMA[id].to_lower(),-4,1.+.07*urutan if id==E.PISTOL else 1.)
 	else:
 		arena.dentum(jenis)
-	daya.fx.pancar(target,E.WARNA[id],efek,1.55 if akhir else .68,daya.fx.pusat)
+	daya.fx.pancar(target,E.WARNA[id],efek,1.55 if akhir else .68,daya.fx.pusat,arena.sisi_pukulan,jenis)
 	arena.shake_screen(8. if akhir else 3.,.23 if akhir else .11)
 	arena.terapkan_damage_ke_monster(damage,jenis,id,akhir)
 	if akhir and id==E.TOPAN:
 		GameManager.heal_player(12)
 		arena.player_hp = GameManager.player_hp
-		arena.update_player_hp_ui()
 
 func selesai() -> void:
 	pemain.z_index = 0

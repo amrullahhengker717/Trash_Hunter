@@ -170,7 +170,7 @@ func perbarui_pose(delta: float) -> void:
 	angkat = lerpf(angkat,tarik,kembali)
 	rentang = lerpf(rentang,maju,kembali)
 	elak = lerpf(elak,slip,kembali)
-	var napas := sin(waktu*5.5)
+	var napas := sin(waktu*(5.5 if di_kota else 4.1))
 	var ayun := 0.0
 	if di_kota:
 		var dx := sprite.global_position.x - posisi_lalu.x
@@ -188,7 +188,7 @@ func perbarui_pose(delta: float) -> void:
 	var bawah := jenis == "uppercut"
 	var tekuk := (61.0 if bawah else (19.0 if hook else 6.0))*angkat
 	putar = tanda * ((0.25 if hook else 0.10)*angkat - 0.13*rentang) + elak*0.32
-	badan = Vector2(7*sin(waktu*3.4)+tanda*(24*angkat-19*rentang)+65*elak,
+	badan = Vector2((7. if di_kota else 4.)*sin(waktu*3.4)+tanda*(24*angkat-19*rentang)+65*elak,
 		-350+napas*5+tekuk+31*absf(elak)-(30 if bawah else 5)*rentang)
 	putar += ayun*.06
 	badan.x += arah*12.0
@@ -237,7 +237,7 @@ func perbarui_pose(delta: float) -> void:
 			siku_lokal += Vector2(s*(59 if hook else 12),75 if bawah else -28)*angkat
 			siku_lokal += Vector2(s*(29 if hook else -53),-82 if hook else -49)*rentang
 			# Perspektif kepalan: percepatan paling terasa di ujung jangkauan.
-			besar /= 1.-.55*rentang
+			besar /= 1.-.48*rentang
 		else:
 			tangan += Vector2(-s*7,-13)*(angkat+rentang)
 		pundak[i] = badan + Vector2(64*s,-56).rotated(putar)
@@ -246,7 +246,7 @@ func perbarui_pose(delta: float) -> void:
 		# Sumbu manset mengikuti rotasi lengan, termasuk ketika tangan diturunkan.
 		var lengan := sarung[i].position-siku[i]
 		var sudut := atan2(lengan.x,-lengan.y) + s*.33
-		sarung[i].rotation = lerp_angle(sarung[i].rotation,sudut,1.0-exp(-delta*46.0)) if delta>0 else sudut
+		sarung[i].rotation = lerp_angle(sarung[i].rotation,sudut,1.0-exp(-delta*27.0)) if delta>0 else sudut
 		sarung[i].scale = Vector2.ONE*besar
 		sarung[i].z_index = 2 if aktif else 1
 	queue_redraw()

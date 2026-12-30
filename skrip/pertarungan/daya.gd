@@ -7,6 +7,7 @@ const SUARA := {
 	"blok":preload("res://aset/suara/ring/blok.wav"),
 	"isi":preload("res://aset/suara/ring/isi.wav"),
 	"siap":preload("res://aset/suara/ring/siap.wav"),
+	"raung":preload("res://aset/suara/ring/raung.wav"),
 	"naga":preload("res://aset/suara/ring/naga.wav"),
 	"pistol":preload("res://aset/suara/ring/pistol.wav"),
 	"petir":preload("res://aset/suara/ring/petir.wav"),
@@ -19,8 +20,6 @@ var energi := 0.0
 var lawan := 0.0
 var kuat := false
 var isi := AudioStreamPlayer.new()
-var bar := ProgressBar.new()
-var bar_lawan := ProgressBar.new()
 var jurus := Button.new()
 var ganti := Button.new()
 var suara: Array[AudioStreamPlayer] = []
@@ -44,19 +43,6 @@ func _ready() -> void:
 	isi.stream = SUARA.isi
 	isi.volume_db = -8
 	isi.pitch_scale = 1.0
-	for b in [bar,bar_lawan]:
-		ui.add_child(b)
-		b.show_percentage = false
-		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if b == bar_lawan:
-			b.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-			b.fill_mode = ProgressBar.FILL_END_TO_BEGIN
-		b.position = Vector2(28 if b == bar else ui.size.x-391,80)
-		b.size = Vector2(363,13)
-		b.add_theme_stylebox_override("background",kotak(Color("142238")))
-		b.add_theme_stylebox_override("fill",kotak(Color("4df2ff") if b==bar else Color("ffad4b")))
-	arena.cooldown_bar.position.y = 96
-	arena.cooldown_bar.size.y = 4
 	arena.isyarat.position.y = 108
 	for b in [ganti,jurus]:
 		ui.add_child(b)
@@ -123,8 +109,6 @@ func atur_emblem() -> void:
 	tampilkan()
 
 func tampilkan() -> void:
-	bar.value = energi
-	bar_lawan.value = lawan
 	jurus.disabled = energi < 100 or aktif>=0 or arena.attack_cooldown>0
 	var tanda := "JURUS" if OS.get_name()=="Android" else "JURUS [F]"
 	jurus.text = Emblem.JURUS[GameManager.emblem].to_upper()+"\n"+(tanda if energi>=100 else "ENERGI  %d%%" % int(energi))

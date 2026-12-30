@@ -190,7 +190,6 @@ func _process(delta: float) -> void:
 				if arena_tinju:
 					arena_tinju.monster_max_hp = 1000
 					arena_tinju.monster_hp = 1000
-					arena_tinju.update_monster_hp_ui()
 					test_passed["punch_hero_idle"] = true
 					simpan_tangkapan_layar("/tmp/screen_box_idle.png")
 				phase = 5
