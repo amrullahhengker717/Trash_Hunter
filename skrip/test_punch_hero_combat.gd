@@ -132,6 +132,8 @@ func _process(delta: float) -> void:
 				arena.eksekusi_pukulan("hook")
 				
 		6: # Tunggu knockdown dan verifikasi pembersihan state
+			if arena.daya.fx.waktu_ko>=0. and arena.daya.fx.waktu_ko<.33 and absf(arena.monster_node.rotation)>.08:
+				results["hook_torque_reaction"] = true
 			if not arena.is_in_combat or timer >= 2.0:
 				timer = 0.0
 				step = 7
@@ -139,7 +141,6 @@ func _process(delta: float) -> void:
 				var stun_cleaned = (efek_stun == null or not efek_stun.visible)
 				var splash_cleaned = (arena.critical_splash == null or not arena.critical_splash.visible)
 				results["clean_combat_reset"] = (stun_cleaned and splash_cleaned and not arena.is_in_combat)
-				results["hook_torque_reaction"] = true
 				
 				print("   - Efek Stun & Splash Bersih: %s" % (stun_cleaned and splash_cleaned))
 				print("   - Arena Ditutup Normal: %s" % (not arena.is_in_combat))
@@ -150,9 +151,13 @@ func _process(delta: float) -> void:
 					print(" - %s: %s" % [k, "✅ LULUS" if results[k] else "❌ GAGAL"])
 				print("=======================================================\n")
 				
-				get_tree().quit()
+				arena.queue_free()
+				await get_tree().process_frame
+				await get_tree().process_frame
+				get_tree().quit(1 if false in results.values() else 0)
 
 func ambil_screenshot(filename: String) -> void:
+	if DisplayServer.get_name()=="headless": return
 	await RenderingServer.frame_post_draw
 	var vp = get_viewport()
 	if vp:

@@ -21,6 +21,8 @@ var urutan := 0
 var kena := 0
 var waktu := 0.0
 var lompat := 0.0
+var tekanan := 0.0
+var hentakan := 0.0
 var fokus_akhir := 0.0
 var sisi := 1
 var kontak := 0
@@ -45,6 +47,9 @@ func reset() -> void:
 	pemain.z_index = 0
 	lompat = 0
 	fokus_akhir = 0.0
+	tekanan = 0.
+	hentakan = 0.
+	daya.fx.sapuan = -1.
 	daya.fx.meteor = -1.0
 	daya.fx.ancang = -1
 
@@ -114,7 +119,16 @@ func perbarui(dt: float) -> void:
 		var datang := smoothstep(.12,.91,u)
 		var reda := smoothstep(.12,.97,(waktu-titik)/pulih)
 		fokus_akhir = datang*(1.-reda)
+		tekanan = smoothstep(.33,.73,u)*(1.-smoothstep(.76,1.,u))
+		hentakan = (1.-smoothstep(E.TAHAN[id],pulih*.84,waktu-titik)) if waktu>=titik and not mengelak else 0.
+	daya.fx.sapuan = inverse_lerp(titik-minf(titik*.53,.19 if akhir else .12),titik,waktu) if waktu<titik and jenis!="meteor" else -1.
+	daya.fx.gaya_sapuan = jenis
+	daya.fx.arah_sapuan = arena.sisi_pukulan
 	if jenis=="meteor":
+		# Merunduk dan melindungi kepala dari gelombang kejut.
+		var lindung := smoothstep(.65,.97,daya.fx.fase)*(1.-smoothstep(.12,.68,waktu-titik))
+		pemain.position = arena.POSISI_PEMAIN+Vector2(-26.,44.)*lindung
+		pemain.rotation = -.16*lindung
 		daya.fx.meteor = waktu/titik if waktu<titik else -1.0
 	else:
 		pose(jenis,titik,pulih,akhir)
@@ -165,6 +179,8 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	var s: float = arena.sisi_pukulan
 	var u := clampf(waktu/titik,0,1)
 	var v := clampf((waktu-titik)/pulih,0,1)
+	if akhir:
+		v = clampf((waktu-titik-E.TAHAN[id])/(pulih-E.TAHAN[id]),0.,1.)
 	var naga := id==E.NAGA and akhir
 	var tahan := .30 if naga else (.23 if akhir else .13)
 	var balik := smoothstep(tahan,1.,v)
@@ -206,7 +222,8 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 		sasaran = Vector2(110.-44.*s,9.)
 		arah = .05*s
 		maju = smoothstep(.50,1.,f)*(1.-smoothstep(.39,1.,v))
-		lompat = 4.*v*(1.-v)
+		var fase_udara := pow(v,.73)
+		lompat = 4.*fase_udara*(1.-fase_udara)
 	# Jangan mundur satu langkah penuh di sela setiap pukulan. Bawa
 	# tumpuan awal ke pukulan berikutnya, lalu kembali saat penutup.
 	var langkah := Vector2(39.,-9.)
@@ -224,15 +241,18 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 				pemain.rotation += s*.105*jongkok
 			E.PISTOL:
 				offset += Vector2(-s*24.,12.)*tarik_akhir
-				offset.x -= 16.*sin(PI*v)
+				offset += Vector2(-39.,-8.)*sin(PI*sqrt(v))
+				pemain.rotation -= s*.12*sin(PI*sqrt(v))
 			E.PETIR:
 				offset += Vector2(-s*47.,21.)*smoothstep(.03,.6,u)*(1.-smoothstep(.75,.98,u))
+				offset.x += 42.*s*sin(PI*smoothstep(.80,1.,u))
 			E.ES:
 				pemain.rotation -= s*.16*tarik_akhir
 				offset += Vector2(-19.,18.)*tarik_akhir
 			E.TOPAN:
 				offset += Vector2(-s*42.*sin(u*TAU),31.*tarik_akhir)
-				pemain.rotation += s*.24*sin(TAU*u)
+				pemain.rotation += s*.31*sin(TAU*u)
+				offset += Vector2(24.*s,-57.)*sin(PI*v)
 	if naga:
 		offset += Vector2(-s*22.,-106.)*lompat
 		pemain.rotation += s*.054*lompat
@@ -255,8 +275,10 @@ func hantam(jenis: String,damage: int,akhir: bool) -> void:
 			daya.suara_aksi(E.NAMA[id].to_lower(),-4,1.+.07*urutan if id==E.PISTOL else 1.)
 	else:
 		arena.dentum(jenis)
+	if akhir and id!=E.METEOR and id!=E.NAGA:
+		daya.suara_aksi("hantam",-7.,.74)
 	daya.fx.pancar(target,E.WARNA[id],efek,1.55 if akhir else .68,daya.fx.pusat,arena.sisi_pukulan,jenis)
-	arena.shake_screen(8. if akhir else 3.,.23 if akhir else .11)
+	arena.shake_screen(19. if akhir else 5.,.32 if akhir else .13)
 	arena.terapkan_damage_ke_monster(damage,jenis,id,akhir)
 	if akhir and id==E.TOPAN:
 		GameManager.heal_player(12)
@@ -267,6 +289,9 @@ func selesai() -> void:
 	id = -1
 	lompat = 0
 	fokus_akhir = 0.0
+	tekanan = 0.
+	hentakan = 0.
+	daya.fx.sapuan = -1.
 	daya.fx.meteor = -1.
 	daya.fx.ancang = -1
 	sorot.hide()

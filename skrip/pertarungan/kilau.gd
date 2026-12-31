@@ -3,8 +3,13 @@ extends Node2D
 const Emblem := preload("res://skrip/pertarungan/emblem.gd")
 const NAGA := preload("res://aset/gambar/emblem/naga_bara.svg")
 const SARUNG := preload("res://aset/gambar/emblem/tinju_langit.svg")
+const HURUF := preload("res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf")
+var waktu_ko := -1.
 var pijar := GradientTexture2D.new()
 var lawan_ring: AnimatedSprite2D
+var sapuan := -1.
+var gaya_sapuan := ""
+var arah_sapuan := 1.
 var fase := 0.
 var sisi_akhir := 1.
 var ancang := -1
@@ -47,6 +52,7 @@ func pasang(pemain: AnimatedSprite2D) -> void:
 	jubah.scale = pemain.scale
 
 func padam() -> void:
+	waktu_ko = -1.
 	persiapan = 0
 	retakan = -1.
 	beku_sejak = 0.
@@ -65,6 +71,7 @@ func _process(dt: float) -> void:
 	if not is_visible_in_tree():
 		return
 	usia += dt
+	if waktu_ko>=0.: waktu_ko += dt
 	if beku:
 		beku_sejak += dt
 	elif retakan>=0.:
@@ -103,6 +110,19 @@ func serpih(pos: Vector2, arah: Vector2, r: float, w: float, c: Color) -> void:
 	draw_colored_polygon(PackedVector2Array([pos-arah*r*.4,pos+sisi,pos+arah*r,pos-sisi]),c)
 
 func aura(p: Vector2,tenaga: float,c: Color) -> void:
+	# Api terbelah di bahu dan mengerucut di atas kepala.
+	for sisi: float in [-1.,1.]:
+		for j in 3:
+			var alur := PackedVector2Array()
+			var denyut := usia*8.+j*2.1+sisi
+			var tinggi := tenaga*(223.+46.*sin(denyut))
+			for i in 18:
+				var u := i/17.
+				var x := 99.+19.*j+34.*sin(PI*u)-66.*u*u+16.*sin(11.*u-denyut)
+				alur.append(p+Vector2(sisi*x,186.-(1.-u)*(147.+tinggi)))
+			var a := tenaga*(.64+.27*sin(denyut))
+			jejak(alur,18.*a,Color(c,a*.76))
+			jejak(alur,4.*a,Color(c.lightened(.81),a))
 	for i in 34:
 		var t := fposmod(usia*(.93+.31*sin(i*49))+i*.618,1.0)
 		var s := -1.0 if i%2==0 else 1.0
@@ -380,7 +400,69 @@ func benturan(p: Vector2,t: float,k: float,c: Color,s: float,gaya: String) -> vo
 	serpih(p,Vector2.RIGHT,90.*a,8.*a,Color("fff5c6",a))
 	serpih(p,Vector2.UP,60.*a,12.*a,Color(Color.WHITE,a))
 
+# Koordinat dalam bidang UI. Pangkal selalu mengikuti bahu, ujung mengarah
+# ke posisi pukulan pada frame ini, termasuk saat kamera bergerak.
+func ayunan() -> void:
+	var sasaran := to_local(lawan_ring.to_global(Vector2(0,-415 if gaya_sapuan=="jab" else -493)))
+	var awal := pusat+Vector2(88.*arah_sapuan,61.)
+	var belok := Vector2(13.*arah_sapuan,-12.)
+	if gaya_sapuan=="hook":
+		belok = Vector2(141.*arah_sapuan,-58.)
+	elif gaya_sapuan=="uppercut":
+		belok = Vector2(46.*arah_sapuan,153.)
+	var jalur := PackedVector2Array()
+	for i in 13:
+		var u := sapuan*i/12.
+		jalur.append(awal.lerp(sasaran,u)+belok*sin(PI*u))
+	var a := smoothstep(.03,.56,sapuan)
+	jejak(jalur,41.*a,Color(warna,a*.36))
+	jejak(jalur,16.*a,Color(warna.lightened(.21),a*.83))
+	jejak(jalur,5.*a,Color(Color.WHITE,a))
+	cahaya(jalur[-1],83.*a,Color(warna,a*.62))
+
+func gelombang(p: Vector2, waktu: float, id: int, c: Color, s: float) -> void:
+	if waktu>=.54: return
+	var t := waktu/.54
+	var buka := 1.-pow(1.-t,3.)
+	var a := 1.-smoothstep(.05,.86,t)
+	# Semburan dari tepi bingkai, sisakan ruang untuk wajah di tengah.
+	for i in 34:
+		var v := Vector2.from_angle(i*2.4+.035*s*t)
+		var jarak := 180.+buka*240.+93.*sin(i*7.3)
+		serpih(p+v*(jarak+152.),-v,149.+87.*cos(i),5.+i%4,Color(c,a*.64))
+		if i%3==0:
+			serpih(p+v*(jarak+169.),-v,142.,2.,Color(Color.WHITE,a))
+	match id:
+		Emblem.METEOR,Emblem.ES:
+			# Es bergerak ke atas, pecahan lantai meteor jatuh lagi.
+			for i in 16:
+				var v := Vector2.from_angle(-.18-2.77*i/15.)
+				var es := id==Emblem.ES
+				var q := p+Vector2(0,145)+v*(36.+buka*(188.+96.*cos(i*4.)))
+				q.y += (13. if es else 315.)*t*t
+				var r := (57. if es else 23.)*(1.+.44*sin(i))*a
+				var d := v if es else v.rotated(s*t*9.)
+				serpih(q,d,r,12.*a,Color("207eac" if es else "4f1937",a))
+				serpih(q+d.orthogonal()*4.,d,r*.91,6.*a,Color("ccffff" if es else "ffb249",a))
+		Emblem.PISTOL,Emblem.PETIR:
+			for i in 3:
+				var v := Vector2(s,-.17+(i-1)*.22).normalized()
+				if id==Emblem.PETIR: v = v.rotated(s*-.42)
+				var q := p+v*buka*(360.+97.*i)
+				serpih(q,v,173.,9.*a,Color(c,a))
+				serpih(q,v,165.,3.*a,Color(Color.WHITE,a))
+		Emblem.NAGA,Emblem.TOPAN:
+			for j in 2:
+				var arc := PackedVector2Array()
+				for i in 17:
+					var k := i/16.
+					var u := 3.8*k+7.*t+PI*j
+					arc.append(p+Vector2(s*cos(u)*(108.+118.*buka),66.*sin(u)+165.-(k+buka)*185.))
+				jejak(arc,19.*a,Color(c,a*.88))
+				jejak(arc,5.*a,Color("fffad5",a))
+
 func _draw() -> void:
+	if sapuan>0.: ayunan()
 	if meteor>=0: jatuh(meteor)
 	if beku or retakan>=0.: kristal()
 	if ancang>=0 and ancang!=Emblem.METEOR: awalan()
@@ -391,6 +473,8 @@ func _draw() -> void:
 		var p: Vector2 = e.p
 		var c: Color = e.c
 		var a := 1.-t*t
+		if e.jenis>=0 and e.skala>1.:
+			gelombang(p,t*e.lama,e.jenis,c,e.sisi)
 		match e.jenis:
 			Emblem.NAGA: naga(p,t,e.sisi)
 			Emblem.METEOR: meteor_pecah(p,t)
@@ -409,3 +493,18 @@ func _draw() -> void:
 				draw_arc(Vector2.ZERO,24.+62.*t,0,TAU,30,Color("ffdc62",a),7.*a+.5,true)
 				draw_set_transform(Vector2.ZERO)
 		benturan(p,minf(1.,t*e.lama/.33),e.skala,c,e.sisi,e.gaya)
+	if waktu_ko>.31: kemenangan()
+
+func kemenangan() -> void:
+	var t := waktu_ko-.31
+	var masuk := 1.-pow(1.-clampf(t/.16,0.,1.),3.)
+	var ukuran := minf(get_viewport_rect().size.x/1152.,get_viewport_rect().size.y/648.)
+	var kiri := get_viewport_rect().size*.5+Vector2(-392.-459.*(1.-masuk),-55.)*ukuran
+	var skala := ukuran*(1.+.07*sin(PI*clampf(t/.22,0.,1.)))
+	draw_set_transform(kiri,-.105,Vector2.ONE*skala)
+	draw_colored_polygon(PackedVector2Array([Vector2(-332,-86),Vector2(160,-86),Vector2(104,88),Vector2(-332,88)]),Color("101326"))
+	draw_colored_polygon(PackedVector2Array([Vector2(-335,49),Vector2(165,49),Vector2(114,94),Vector2(-335,94)]),Color("df2437"))
+	draw_string(HURUF,Vector2(-102,35),"K.O.",HORIZONTAL_ALIGNMENT_LEFT,-1,153,Color("fb5131"))
+	draw_string(HURUF,Vector2(-99,29),"K.O.",HORIZONTAL_ALIGNMENT_LEFT,-1,153,Color("fff9ea"))
+	draw_string(HURUF,Vector2(-90,84),"KAMU MENANG",HORIZONTAL_ALIGNMENT_LEFT,-1,39,Color.WHITE)
+	draw_set_transform(Vector2.ZERO)

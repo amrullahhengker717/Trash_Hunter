@@ -28,10 +28,14 @@ var aktif := -1:
 	set(nilai):
 		aktif = nilai
 		if arena:
-			arena.get_node("UI/KontrolSentuh").visible = nilai<0
-			jurus.visible = nilai<0
-			ganti.visible = nilai<0
+			atur_kontrol()
 var kombo := preload("res://skrip/pertarungan/kombo.gd").new()
+
+func atur_kontrol() -> void:
+	var tampil := aktif<0 and fx.waktu_ko<0.
+	arena.get_node("UI/KontrolSentuh").visible = tampil
+	jurus.visible = tampil
+	ganti.visible = tampil
 
 func _ready() -> void:
 	arena = get_parent()

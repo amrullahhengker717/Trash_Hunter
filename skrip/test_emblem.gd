@@ -49,10 +49,18 @@ func _ready() -> void:
 		var merunduk := false
 		var sorot_akhir := false
 		var jurus_akhir := false
+		var sapuan := false
+		var tekanan := false
+		var hentakan := false
 		var batas := 7.
 		while a.daya.aktif>=0 and batas>0:
 			await get_tree().process_frame
 			batas -= get_process_delta_time()
+			sapuan = sapuan or a.daya.fx.sapuan>0.
+			tekanan = tekanan or k.tekanan>.8
+			if k.hentakan>.85:
+				assert(k.kena==k.E.KOMBO[i].size())
+				hentakan = true
 			for e in a.daya.fx.ledakan:
 				efek = efek or e.jenis==i
 			if i==0:
@@ -71,6 +79,8 @@ func _ready() -> void:
 				terpisah = terpisah or absf(a.monster_node.position.x-a.pemain_tinju.position.x)>120.
 			fokus = fokus or k.fokus_akhir>.9
 			meteor = meteor or a.daya.fx.meteor>.5
+		assert(sapuan and tekanan and hentakan)
+		assert(k.tekanan==0 and k.hentakan==0 and a.daya.fx.sapuan<0.)
 		assert(jurus_akhir and a.daya.fx.ancang==-1)
 		assert(a.daya.jurus.visible and a.btn_jab.is_visible_in_tree())
 		assert(merunduk==(i==0) and sorot_akhir==(i==0))
@@ -97,6 +107,13 @@ func _ready() -> void:
 			assert(not suara.playing)
 	a.mulai_pertarungan({"name":"Monster Botol"})
 	assert(a.status_ring.kepala.frame==0 and a.status_ring.kepala.hframes==1)
+	# Keluar di tengah jatuh tidak boleh memutar atau menutup duel baru.
+	a.terapkan_damage_ke_monster(a.monster_hp,"hook")
+	a.tutup_arena()
+	a.mulai_pertarungan({"name":"Monster Botol"})
+	a.monster_timer = 20
+	await get_tree().create_timer(1.4).timeout
+	assert(a.is_active and is_zero_approx(a.monster_node.rotation) and a.daya.fx.waktu_ko<0.)
 	g.emblem = 3
 	a.daya.tambah(100)
 	a.monster_mengelak("kanan")
@@ -112,7 +129,10 @@ func _ready() -> void:
 	a.daya.lepas()
 	await get_tree().create_timer(1.65).timeout
 	assert(a.combat_resolved and a.monster_hp==0 and a.daya.kombo.kena==1)
-	await get_tree().create_timer(1.35).timeout
+	await get_tree().create_timer(.75).timeout
+	assert(a.daya.fx.waktu_ko>.55 and a.monster_node.scale==Vector2.ONE)
+	await get_tree().create_timer(.60).timeout
+	assert(a.daya.fx.waktu_ko<0.)
 	assert(not a.is_in_combat and a.daya.aktif==-1 and a.daya.fx.meteor<0)
 	a.mulai_pertarungan({"name":"Monster Kaleng"})
 	a.daya.tambah(100)

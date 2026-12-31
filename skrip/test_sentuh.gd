@@ -91,5 +91,10 @@ func _ready() -> void:
 	sentuh(7, jurus, true)
 	sentuh(7, jurus, false)
 	assert(a.daya.aktif >= 0 and not a.tahan_sentuh)
-	print("SENTUH_OK ", a.kendali.size)
+	var ukuran := a.kendali.size
+	a.tutup_arena()
+	dunia.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	print("SENTUH_OK ", ukuran)
 	get_tree().quit()

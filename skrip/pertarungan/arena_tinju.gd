@@ -67,6 +67,7 @@ var jenis_pukulan_botol: StringName = &"jab"
 var pukulan_pemain_sebelumnya: String = ""
 var jeda_elak_monster: float = 0.0
 var aba_aba_elak: bool = false
+var tumbang_lawan: Tween
 var nomor_duel: int = 0
 var reaksi_pemain: Tween
 var gerak_serangan_monster: Tween
@@ -303,6 +304,7 @@ func reset_visual_monster() -> void:
 	mundur = 0.
 	jarak_es = 0.
 	lensa_zoom = 2.30
+	lensa.set_shader_parameter("tumbuk",0.)
 	kemiringan = 0.
 	aksen = 0.
 	hentak = Vector2.ZERO
@@ -366,7 +368,7 @@ func _process(delta: float) -> void:
 	if combat_resolved:
 		if daya.aktif>=0:
 			daya.kombo.perbarui(delta)
-			update_shake(delta)
+		update_shake(delta)
 		return
 	daya.perbarui(delta,player_state==PlayerState.BLOCKING)
 	if combat_resolved: return
@@ -661,7 +663,7 @@ func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
 	gerak_serangan_monster = tween
 	# Sisakan waktu agar kepala bergerak lebih dulu, baru badan menyusul.
 	if spesial >= 0:
-		tween.set_speed_scale(.75 if spesial==daya.Emblem.NAGA else .87)
+		tween.tween_interval(daya.Emblem.TAHAN[spesial])
 	if tipe_pukul == "uppercut":
 		if spesial != daya.Emblem.NAGA:
 			tween.tween_property(monster_node,"position:x",orig_pos.x,.14)
@@ -674,15 +676,33 @@ func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
 	visual_monster.modulate = Color(1.5, 0.84, 0.78, 1.0)
 	
 	if tipe_pukul == "meteor":
-		tween.tween_property(monster_node, "position:y",orig_pos.y+42,.10)
-		tween.tween_property(monster_node,"position",orig_pos,.26)
+		tween.tween_property(monster_node,"position",orig_pos+Vector2(-28,62),.10).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(monster_node,"rotation",-.29,.10)
+		tween.tween_property(monster_node,"position",orig_pos+Vector2(-10,-13),.20)
+		tween.parallel().tween_property(monster_node,"rotation",.06,.20)
+		tween.tween_property(monster_node,"position",orig_pos,.18)
+		tween.parallel().tween_property(monster_node,"rotation",0.,.18)
 	elif spesial == daya.Emblem.NAGA:
 		# Beri ruang di samping kepalan agar dua siluet terbaca di puncak.
 		var arah := sisi_pukulan
 		tween.tween_method(func(t: float):
 			var tinggi := 4.*t*(1.-t)
-			monster_node.position = orig_pos + Vector2(90.*arah,-80.)*tinggi
-		,0.,1.,.51)
+			monster_node.position = orig_pos + Vector2(117.*arah,-107.)*tinggi
+			monster_node.rotation = arah*.32*sin(PI*t)
+		,0.,1.,.62).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	elif spesial==daya.Emblem.TOPAN:
+		tween.tween_method(func(t: float):
+			monster_node.position = orig_pos+Vector2(54.*sisi_pukulan*sin(TAU*t),-88.*sin(PI*t))
+			monster_node.rotation = .37*sisi_pukulan*sin(TAU*t)
+		,0.,1.,.41).set_trans(Tween.TRANS_LINEAR)
+	elif spesial==daya.Emblem.PISTOL:
+		tween.tween_property(monster_node,"position",orig_pos+Vector2(21.*sisi_pukulan,-21.),.07)
+		tween.tween_property(monster_node,"position",orig_pos,.24).set_trans(Tween.TRANS_BACK)
+	elif spesial==daya.Emblem.PETIR:
+		for i in 3:
+			var x := (43. if i==0 else (-16. if i==1 else 0.))*sisi_pukulan
+			tween.tween_property(monster_node,"position:x",orig_pos.x+x,.086)
+			tween.parallel().tween_property(monster_node,"rotation",x*.006,.086)
 	elif tipe_pukul == "uppercut":
 		tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.tween_property(monster_node, "position:y", orig_pos.y - 34.0, 0.12)
@@ -899,20 +919,27 @@ func menangkan_pertarungan() -> void:
 	if efek_stun:
 		efek_stun.hentikan_stun()
 		
-	tampilkan_feedback("K.O.   /   KAMU MENANG", Color.GOLD)
-	shake_screen(10.0, 0.35)
-	
-		
-	# Animasi tumbang monster
-	var tween = create_tween()
-	# Tunggu reaksi pukulan sebelum rotasi KO mengambil alih.
-	if gerak_serangan_monster and gerak_serangan_monster.is_running():
-		tween.tween_interval(.22)
-	tween.tween_property(monster_node, "rotation", 1.6, 0.36)
-	tween.tween_property(monster_node, "scale", Vector2.ZERO, 0.31)
-	await tween.finished
-	
-	await get_tree().create_timer(0.35).timeout
+	feedback_floating.hide()
+	daya.fx.waktu_ko = 0.
+	daya.atur_kontrol()
+	shake_screen(17.,.34)
+	# Biarkan lontaran terbaca, lalu ambil alih pose sekali saat mulai jatuh.
+	var duel := nomor_duel
+	tumbang_lawan = create_tween()
+	tumbang_lawan.tween_interval(.38)
+	tumbang_lawan.tween_callback(func():
+		if gerak_serangan_monster and gerak_serangan_monster.is_valid():
+			gerak_serangan_monster.kill()
+		visual_monster.modulate = Color.WHITE
+	)
+	tumbang_lawan.tween_property(monster_node,"rotation",PI*.5,.33).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tumbang_lawan.parallel().tween_property(monster_node,"position",POSISI_MONSTER+Vector2(44.,69.),.33).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tumbang_lawan.tween_callback(func(): daya.suara_aksi("blok",-7.,.65))
+	tumbang_lawan.tween_property(monster_node,"position:y",POSISI_MONSTER.y+60.,.065)
+	tumbang_lawan.tween_property(monster_node,"position:y",POSISI_MONSTER.y+69.,.08)
+	tumbang_lawan.tween_interval(.36)
+	await tumbang_lawan.finished
+	if not is_active or nomor_duel!=duel: return
 	tutup_arena()
 	pertarungan_selesai.emit(true, monster_info)
 
@@ -937,6 +964,8 @@ func kalah_pertarungan() -> void:
 	pertarungan_selesai.emit(false, monster_info)
 
 func tutup_arena() -> void:
+	if tumbang_lawan and tumbang_lawan.is_valid():
+		tumbang_lawan.kill()
 	tahan_sentuh = false
 	daya.reset()
 	is_active = false
@@ -1007,11 +1036,14 @@ func update_shake(delta: float) -> void:
 	atur_kamera(delta)
 
 func atur_kamera(delta: float) -> void:
+	var tekanan := daya.kombo.tekanan
+	var hantaman := daya.kombo.hentakan
 	var lompat := daya.kombo.lompat
 	var penutup := daya.kombo.fokus_akhir
 	var gerak := pemain_tinju.position-POSISI_PEMAIN
 	var gerak_lawan := monster_node.position-POSISI_MONSTER
-	var target := gerak*.16+gerak_lawan*.23
+	var jatuh := smoothstep(.26,.78,daya.fx.waktu_ko)
+	var target := gerak*.16+gerak_lawan*.23+Vector2(0.,38.)*jatuh
 	target += Vector2(-42,20)*daya.fx.persiapan+Vector2(-4,12)*lompat
 	# Sisakan ruang untuk kedua ujung berlian, termasuk ketika kombo usai.
 	var es := daya.fx.beku or daya.fx.retakan>=0. or (daya.aktif==daya.Emblem.ES and penutup>.65)
@@ -1047,11 +1079,15 @@ func atur_kamera(delta: float) -> void:
 	var lebar := maxf(lompat,naik*.68)
 	var desak := .075*mendekat+.17*penutup*(1.-lebar)+.08*maju_lawan
 	var tujuan := 2.30+.16*daya.fx.persiapan-.98*lebar+desak
+	tujuan += .40*tekanan-.34*hantaman*(1.-lebar)
 	tujuan = lerpf(tujuan,1.065,jarak_es)
 	tujuan = lerpf(tujuan,1.33,langit)
+	tujuan = lerpf(tujuan,1.48,jatuh)
 	lensa_zoom = lerpf(lensa_zoom,tujuan,1.-exp(-delta*16.))
 	var zoom := lensa_zoom+dorong*.52
-	var miring := kemiringan*.42-.026*pemain_tinju.rotation
+	var miring := kemiringan*.42-.026*pemain_tinju.rotation+sisi_pukulan*(.049*hantaman-.038*tekanan)
+	lensa.set_shader_parameter("tumbuk",hantaman)
+	lensa.set_shader_parameter("warna",daya.fx.warna)
 	area_pertarungan.rotation = miring
 	area_pertarungan.scale = Vector2.ONE*zoom
 	area_pertarungan.position = Vector2(576,324)-((Vector2(570,217)+fokus)*zoom).rotated(miring)+hentak

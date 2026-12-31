@@ -20,6 +20,8 @@ const KOMBO := [
 	[["hook",-1,7,.32,.18],["hook",1,8,.29,.21],["uppercut",-1,17,.92,.51]],
 	[["jab",1,5,.21,.17],["hook",-1,7,.32,.20],["uppercut",1,8,.37,.28],["meteor",1,24,2.05,.78]]
 ]
+# Jeda kontak merupakan bagian dari waktu pemulihan, bukan tambahan cooldown.
+const TAHAN := [.093, .052, .071, .066, .059, .104]
 const WARNA := [Color("ff7146"),Color("ffcb55"),Color("ac9aff"),Color("66e1ff"),Color("5ce7ab"),Color("ff5575")]
 const IKON := [
 	preload("res://aset/gambar/emblem/naga.svg"),
