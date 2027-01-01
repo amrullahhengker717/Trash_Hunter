@@ -38,8 +38,10 @@ func _ready() -> void:
 		assert(not a.daya.jurus.visible and not a.btn_jab.is_visible_in_tree())
 		assert(a.player_state==a.PlayerState.ATTACKING)
 		a.daya.lepas()
+		var awal_orbit: float = k.sorot.orbit.sudut
 		await get_tree().create_timer(.68).timeout
 		assert(k.sorot.visible and a.monster_hp==180)
+		var orbit_penuh := false
 		var terbang := false
 		var meteor := false
 		var fokus := false
@@ -56,6 +58,7 @@ func _ready() -> void:
 		while a.daya.aktif>=0 and batas>0:
 			await get_tree().process_frame
 			batas -= get_process_delta_time()
+			orbit_penuh = orbit_penuh or absf(k.sorot.orbit.sudut-awal_orbit)>TAU-.02
 			sapuan = sapuan or a.daya.fx.sapuan>0.
 			tekanan = tekanan or k.tekanan>.8
 			if k.hentakan>.85:
@@ -79,7 +82,7 @@ func _ready() -> void:
 				terpisah = terpisah or absf(a.monster_node.position.x-a.pemain_tinju.position.x)>120.
 			fokus = fokus or k.fokus_akhir>.9
 			meteor = meteor or a.daya.fx.meteor>.5
-		assert(sapuan and tekanan and hentakan)
+		assert(orbit_penuh and sapuan and tekanan and hentakan)
 		assert(k.tekanan==0 and k.hentakan==0 and a.daya.fx.sapuan<0.)
 		assert(jurus_akhir and a.daya.fx.ancang==-1)
 		assert(a.daya.jurus.visible and a.btn_jab.is_visible_in_tree())
@@ -119,7 +122,7 @@ func _ready() -> void:
 	a.monster_mengelak("kanan")
 	var awal := a.monster_hp
 	a.daya.lepas()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(a.daya.kombo.durasi_awal+.60).timeout
 	assert(a.monster_hp==awal and not a.daya.fx.beku and a.daya.kombo.kena==0)
 	a.tutup_arena()
 	# KO di tengah kombo membatalkan sisa benturan dan tidak terbawa ke duel baru.
@@ -127,7 +130,7 @@ func _ready() -> void:
 	a.mulai_pertarungan({"name":"Monster Apel","max_hp":4})
 	a.daya.tambah(100)
 	a.daya.lepas()
-	await get_tree().create_timer(1.65).timeout
+	await get_tree().create_timer(a.daya.kombo.durasi_awal+.31).timeout
 	assert(a.combat_resolved and a.monster_hp==0 and a.daya.kombo.kena==1)
 	await get_tree().create_timer(.75).timeout
 	assert(a.daya.fx.waktu_ko>.55 and a.monster_node.scale==Vector2.ONE)

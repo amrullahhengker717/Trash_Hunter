@@ -3,15 +3,15 @@ extends Control
 const PREFERENSI := "user://menu.cfg"
 const TEKS := {
 	"id": {
-		"mulai": "Mulai Game", "opsi": "Opsi", "bantuan": "Cara Bermain", "kredit": "Kredit",
+		"mulai": "MULAI", "opsi": "Opsi", "bantuan": "Panduan", "kredit": "Kredit",
 		"bahasa": "Bahasa menu", "kembali": "Kembali", "keluar": "Keluar", "konfirmasi": "Keluar dari game?",
-		"panduan": "Gerakkan karakter dengan tombol arah. Dekati monster dan tekan Tantang.\n\nDi ring, pilih jab, hook, atau uppercut. Hindari pukulan saat lawan bersiap.\n\nKumpulkan sampah dan tekan Pilah untuk menyortirnya. Buka Menu Kota untuk menyetor, membeli skin, dan berlatih.",
+		"panduan": "Gunakan analog kiri untuk bergerak. Dekati monster, lalu tekan Tantang.\n\nDi ring, ketuk untuk jab. Geser ke samping untuk hook atau ke atas untuk uppercut. Tahan analog ke bawah untuk mengisi energi.\n\nKumpulkan sampah dan tekan Pilah untuk menyortirnya. Buka Menu Kota untuk menyetor, membeli skin, dan berlatih.",
 		"pembuat": "Ilustrasi menu dibuat dengan bantuan AI.\nHuruf judul oleh Jeremy Tribby (Barlow Condensed).\nDibuat dengan Godot Engine."
 	},
 	"en": {
-		"mulai": "Play Game", "opsi": "Options", "bantuan": "How to Play", "kredit": "Credits",
+		"mulai": "PLAY", "opsi": "Options", "bantuan": "How to Play", "kredit": "Credits",
 		"bahasa": "Menu language", "kembali": "Back", "keluar": "Quit", "konfirmasi": "Quit the game?",
-		"panduan": "Move with the directional buttons. Approach a monster and tap Tantang to challenge it.\n\nIn the ring, choose a jab, hook, or uppercut. Dodge when your opponent winds up.\n\nCollect the litter and tap Pilah to sort it. Open Menu Kota to deposit waste, buy skins and train.",
+		"panduan": "Move with the left stick. Approach a monster and tap Tantang.\n\nTap to jab. Swipe sideways to hook or up for an uppercut. Hold the left stick down to charge.\n\nCollect the litter and tap Pilah to sort it. Open Menu Kota to deposit waste, buy skins and train.",
 		"pembuat": "Menu illustration created with AI assistance.\nTitle lettering uses Barlow Condensed by Jeremy Tribby.\nMade with Godot Engine."
 	}
 }
@@ -22,6 +22,19 @@ var pemicu: Button
 var keluar_otomatis: bool
 
 func _ready() -> void:
+	$Sampul.menu = %Menu
+	%Mulai.draw.connect(func():
+		var c: Vector2 = %Mulai.size*.5+Vector2(102,-2)
+		%Mulai.draw_colored_polygon(PackedVector2Array([c+Vector2(-8,-12),c+Vector2(11,0),c+Vector2(-8,12)]),Color("141931"))
+	)
+	for b: Button in [%Mulai,%Opsi,%Bantuan,%Kredit]:
+		b.pivot_offset = b.size*.5
+		b.button_down.connect(func(): b.scale = Vector2.ONE*.95)
+		b.button_up.connect(func(): b.scale = Vector2.ONE)
+		b.modulate.a = 0.
+		create_tween().tween_property(b,"modulate:a",1.,.26).set_delay(.29+.07*b.get_index())
+	$Ilustrasi.pivot_offset = $Ilustrasi.size*Vector2(.72,.57)
+	create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).tween_property($Ilustrasi,"scale",Vector2.ONE,1.1).from(Vector2.ONE*1.125)
 	var config := ConfigFile.new()
 	if config.load(PREFERENSI) == OK:
 		var pilihan = config.get_value("menu", "bahasa", "id")
@@ -47,8 +60,8 @@ func _exit_tree() -> void:
 func _atur_tampilan() -> void:
 	var ilustrasi: TextureRect = $Ilustrasi
 	var rasio := ilustrasi.texture.get_size().aspect()
-	var tinggi := minf(size.y, size.x / rasio)
-	ilustrasi.offset_left = maxf(0.0, size.x - tinggi * rasio)
+	var tinggi := maxf(minf(size.y,size.x/rasio),size.y*.96)
+	ilustrasi.offset_left = size.x - tinggi * rasio
 	ilustrasi.offset_top = (size.y - tinggi) * 0.5
 	ilustrasi.offset_bottom = -ilustrasi.offset_top
 	if OS.get_name() != "Android":
@@ -81,9 +94,9 @@ func _pilih_bahasa(pilihan: String) -> void:
 func _perbarui_teks() -> void:
 	var teks: Dictionary = TEKS[bahasa]
 	%Mulai.text = teks.mulai
-	%Opsi.text = teks.opsi
-	%Bantuan.text = teks.bantuan
-	%Kredit.text = teks.kredit
+	%Opsi.text = teks.opsi.to_upper()
+	%Bantuan.text = teks.bantuan.to_upper()
+	%Kredit.text = teks.kredit.to_upper()
 	%Tutup.text = teks.kembali
 	%Keluar.text = teks.keluar
 	%Indonesia.set_pressed_no_signal(bahasa == "id")

@@ -22,16 +22,22 @@ const TAKARIR := [
 @onready var ucapan: Label = $Takarir/Ucapan
 var takarir_berikut := 0
 var selesai := false
+var babak := preload("res://skrip/antarmuka/babak.gd").new()
 
 func _ready() -> void:
 	$Takarir.hide()
 	$TopBar/BtnLewati.pressed.connect(selesaikan_intro)
 	film.finished.connect(selesaikan_intro)
 	suasana()
+	babak.film = film
+	add_child(babak)
+	move_child(babak,$Takarir.get_index())
 	film.play()
 
 func _process(_delta: float) -> void:
 	var t := film.stream_position
+	babak.waktu = t
+	babak.queue_redraw()
 	if t > 25.3 and film.bus == "Kelas":
 		film.bus = "Master"
 	if t < 26:
@@ -46,7 +52,14 @@ func _process(_delta: float) -> void:
 	while takarir_berikut < TAKARIR.size() and film.stream_position >= TAKARIR[takarir_berikut][0]:
 		pembicara.text = TAKARIR[takarir_berikut][1]
 		ucapan.text = TAKARIR[takarir_berikut][2]
+		var warna := Color("ffcd58")
+		if pembicara.text=="Master Bottle": warna = Color("ff6956")
+		if pembicara.text==GameManager.TOKOH: warna = Color("4be7dc")
+		pembicara.add_theme_color_override("font_color",warna)
 		$Takarir.visible = not ucapan.text.is_empty()
+		if $Takarir.visible:
+			$Takarir.modulate.a = .15
+			create_tween().tween_property($Takarir,"modulate:a",1.,.12)
 		takarir_berikut += 1
 
 func _unhandled_key_input(event: InputEvent) -> void:

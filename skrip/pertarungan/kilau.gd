@@ -65,7 +65,7 @@ func padam() -> void:
 func pancar(pos: Vector2, c: Color, tipe := -1, besar := 1.0, asal := Vector2.ZERO, sisi := 1., gaya := "") -> void:
 	ledakan.append({"p":pos,"asal":asal,"c":c,"jenis":tipe,"skala":besar,"t":0.0,
 		"sisi":sisi, "gaya":gaya,
-		"lama":.33 if tipe<0 else (.94 if tipe==Emblem.NAGA else (.38 if tipe==Emblem.PISTOL else .72))})
+		"lama":.33 if tipe<0 else (1.13 if tipe==Emblem.NAGA else (.38 if tipe==Emblem.PISTOL else .72))})
 
 func _process(dt: float) -> void:
 	if not is_visible_in_tree():
@@ -153,9 +153,11 @@ func jejak(jalur: PackedVector2Array, lebar: float, c: Color) -> void:
 		draw_line(jalur[i-1],jalur[i],Color(c,c.a*sqrt(u)),maxf(.7,lebar*u),true)
 
 func naga(p: Vector2,t: float,s: float) -> void:
-	var a := 1.-smoothstep(.58,1.,t)
+	var a := 1.-smoothstep(.79,1.,t)
 	var buka := smoothstep(0.,.36,t)
-	var kepala := p+Vector2(s*(19.+134.*buka+51.*t),-15.-65.*buka-100.*t*t)
+	# Setelah kepala melewati batas layar, ekornya terus mengejar.
+	var langit := smoothstep(.23,.91,t)
+	var kepala := p+Vector2(s*(19.+175.*buka+50.*sin(7.*t)),-12.-85.*buka-(p.y+305.)*langit)
 	var api := Color("ff3d14",a)
 	cahaya(kepala,222.,Color(api,a*.68))
 	var jalur := PackedVector2Array()
@@ -164,7 +166,7 @@ func naga(p: Vector2,t: float,s: float) -> void:
 	for i in 27:
 		var u := i/26.
 		var x := -184.*(1.-u)+61.*sin(TAU*u-3.*t)*(1.-u)
-		var q := kepala+Vector2(s*x, (1.-u)*(310.+71.*sin(6.*u+4.*t)))
+		var q := kepala+Vector2(s*x, (1.-u)*(338.+342.*langit+71.*sin(6.*u+4.*t)))
 		jalur.append(q)
 		perut.append(q+Vector2(s*17.*u,14.*u))
 		surai.append(q-Vector2(s*25.*u,9.*u))
@@ -177,8 +179,8 @@ func naga(p: Vector2,t: float,s: float) -> void:
 	jejak(surai,11.,Color("ffe745",a))
 	jejak(perut,26.,Color("fff4a3",a))
 	jejak(perut,7.,Color("fffdea",a))
-	var k := .42+.58*buka+.12*t
-	draw_set_transform(kepala,s*(-.95+.48*buka-.21*t),Vector2(k*s,k))
+	var k := .46+.81*buka+.23*t
+	draw_set_transform(kepala,s*(-.95+.48*buka-.81*langit),Vector2(k*s,k))
 	draw_texture_rect(NAGA,Rect2(-214,-109,323,224),false,Color(Color.WHITE,a))
 	draw_set_transform(Vector2.ZERO)
 	for i in 19:

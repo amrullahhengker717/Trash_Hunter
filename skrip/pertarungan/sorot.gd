@@ -6,7 +6,11 @@ const TINTA := Color("20192a")
 const KULIT := Color("ffbc87")
 const PUTIH := Color("fff9e9")
 const SARUNG := preload("res://aset/gambar/monster/sarung_ring.svg")
-var penutup := false
+var orbit: Node2D
+var penutup := false:
+	set(nilai):
+		penutup = nilai
+		if orbit: orbit.visible = not nilai
 var tangan := 1.
 var potret := false
 var tint := ShaderMaterial.new()
@@ -15,6 +19,9 @@ var t := 0.
 var c := Color.WHITE
 
 func mulai(pilihan: int) -> void:
+	if not orbit:
+		orbit = preload("res://skrip/pertarungan/orbit.gd").new()
+		add_child(orbit)
 	id = pilihan
 	penutup = false
 	tint.shader = preload("res://skrip/karakter/seragam.gdshader")
@@ -29,6 +36,7 @@ func mulai(pilihan: int) -> void:
 
 func pose(dt: float) -> void:
 	t = dt
+	if not penutup and orbit: orbit.pose(id,t)
 	modulate.a = 1.-smoothstep(.82 if penutup else .91,1.,t)
 	queue_redraw()
 
@@ -123,54 +131,17 @@ func bintang(p: Vector2, r: float, cat: Color) -> void:
 		var n := v.orthogonal()*r*.12
 		draw_colored_polygon(PackedVector2Array([p-n,p+v*r,p+n]),cat)
 
-func kilat(a: Vector2,b: Vector2,benih: int) -> void:
-	var titik := PackedVector2Array([a])
-	for j in range(1,10):
-		titik.append(a.lerp(b,j*.1)+Vector2(30.*sin(j*17+benih+floor(t*18.)),16.*cos(j*22+benih)))
-	titik.append(b)
-	draw_polyline(titik,Color("8b44ff",.64),18.,true)
-	draw_polyline(titik,Color("f0feff"),5.,true)
-
 func latar() -> void:
 	var gelap := Color("0a0d21")
 	draw_rect(Rect2(-1350,-600,2700,1200),gelap)
-	match id:
-		E.NAGA:
-			for i in 55:
-				var x := fposmod(i*53.,1660.)-830.
-				var y := 440.-fposmod(i*119.+t*(530.+i*7.),900.)
-				var v := Vector2(x*.16,-78.-32.*cos(i))
-				var p := Vector2(x,y)
-				var a := 16.+14.*cos(i)
-				draw_colored_polygon(PackedVector2Array([p,p+v*2.6,p+Vector2(a,15)]),Color(c,.25+.2*sin(i)))
-				draw_line(p,p+v*.3,Color("ffdb63"),3.,true)
-		E.PISTOL:
-			for i in 68:
-				var p := Vector2(fposmod(i*137.-t*2000.,2100.)-1300.,i*15.-498.)
-				draw_line(p,p+Vector2(432,-50),Color(c,.38+.24*cos(i)),5.+4*sin(i),true)
-		E.PETIR:
-			for i in 7:
-				var a := Vector2.from_angle(TAU*i/7.+.1)
-				kilat(a*170.,a*980.,i*41)
-		E.ES:
-			for i in 26:
-				var x := i*65.-819.
-				var p := Vector2(x,500.)
-				var v := Vector2(-x*.28,-430.-295.*cos(i*17.+t))
-				draw_colored_polygon(PackedVector2Array([p-Vector2(125,0),p+v,p+Vector2(88,0)]),Color(c,.16))
-				draw_line(p,p+v,Color(c,.56),3.,true)
-				bintang(Vector2(x,390.-fposmod(i*237.+174.*t,800.)),6.+5.*cos(i+t*5.),Color.WHITE)
-		E.TOPAN:
-			draw_set_transform(get_viewport_rect().size*.5,-.33,Vector2(1.,.48)*skala_layar())
-			for i in 23:
-				var a := t*7.+i*1.71
-				draw_arc(Vector2.ZERO,150.+i*36.,a,a+2.7,48,Color(c,.24+.23*cos(i)),4.+i*.6,true)
-		E.METEOR:
-			for i in 60:
-				var p := Vector2(fposmod(i*133.,1700.)-850.,fposmod(91.*i+t*900.,1200.)-720.)
-				draw_line(p,p+Vector2(-99,263),Color("ff5539",.31),8.,true)
-				draw_line(p,p+Vector2(-40,104),Color("ffe096"),2.,true)
-				bintang(p,8.,Color.WHITE)
+	for i in 55:
+		var x := fposmod(i*53.,1660.)-830.
+		var y := 440.-fposmod(i*119.+t*(530.+i*7.),900.)
+		var v := Vector2(x*.16,-78.-32.*cos(i))
+		var p := Vector2(x,y)
+		var a := 16.+14.*cos(i)
+		draw_colored_polygon(PackedVector2Array([p,p+v*2.6,p+Vector2(a,15)]),Color(c,.25+.2*sin(i)))
+		draw_line(p,p+v*.3,Color("ffdb63"),3.,true)
 	draw_set_transform(Vector2.ZERO)
 
 func skala_layar() -> float:
@@ -178,6 +149,7 @@ func skala_layar() -> float:
 	return minf(layar.x/1152.,layar.y/648.)
 
 func _draw() -> void:
+	if orbit and not penutup: return
 	if potret:
 		seragam()
 		wajah(0.)
@@ -188,86 +160,18 @@ func _draw() -> void:
 	var k := skala_layar()
 	draw_set_transform(pusat,0,Vector2.ONE*k)
 	latar()
-	var u := smoothstep(.05,.73,t)
-	var teriak := smoothstep(.53,.74,t)
-	var posisi := Vector2(0,-18)
-	var zoom := .92
-	var sudut := 0.
-	var tunduk := 0.
-	var kiri := Vector2(-215,145)
-	var kanan := Vector2(215,145)
+	# Mendekat saat Justin menurunkan dagu untuk uppercut.
+	var teriak := smoothstep(.54,.91,t)
+	var tunduk := 1.-teriak
+	var zoom := 1.14+.29*t
+	var posisi := Vector2(tangan*(-85.+104.*teriak),39.-99.*teriak)
+	var sudut := tangan*(-.24+.31*teriak)
+	var kiri := Vector2(-172,80)
+	var kanan := Vector2(225,238.-120.*teriak)
 	var rot := Vector2(.44,-.44)
-	var besar := Vector2.ONE
-	var kilau := 0.
-	match id:
-		E.NAGA:
-			if penutup:
-				# Justin menurunkan dagu, menyimpan tinju di pinggang, lalu menatap sasaran.
-				var naik := smoothstep(.54,.91,t)
-				tunduk = 1.-naik
-				zoom = 1.14+.29*t
-				posisi = Vector2(tangan*(-85.+104.*naik),39.-99.*naik)
-				sudut = tangan*(-.24+.31*naik)
-				kiri = Vector2(-172,80)
-				kanan = Vector2(225,238.-120.*naik)
-				if tangan<0:
-					kiri = Vector2(-225,238.-120.*naik)
-					kanan = Vector2(172,80)
-				teriak = naik
-			else:
-				var rapat := maxf(smoothstep(.03,.22,t)*(1.-smoothstep(.24,.36,t)),smoothstep(.36,.48,t)*(1.-smoothstep(.52,.70,t)))
-				kilau = maxf(0.,1.-minf(absf(t-.22),absf(t-.48))*15.)
-				kiri = Vector2(-238.+123.*rapat,121.+29.*rapat+89.*teriak)
-				kanan = Vector2(-kiri.x,kiri.y)
-				rot = Vector2(1,-1)*(.21+.75*rapat)
-				zoom = .78+.31*u
-				posisi.y -= 22.*teriak
-		E.PISTOL:
-			var a := maxf(0.,1.-absf(t-.26)/.21)
-			var b := smoothstep(.35,.59,t)*(1.-smoothstep(.71,.96,t))
-			posisi = Vector2(-207.+69.*a-78.*b,-28.)
-			sudut = -.14+.25*a-.05*b
-			kiri = Vector2(-184+116*a,87-104*a)
-			kanan = Vector2(202+130*b,122-135*b)
-			besar = Vector2(.91+.79*a,.89+1.21*b)
-			rot = Vector2(.14,-.38)
-			teriak = b
-		E.PETIR:
-			var buka := smoothstep(.39,.61,t)
-			zoom = 1.66-.80*buka
-			posisi = Vector2(172.-232.*buka,-77.+65.*buka)
-			sudut = -.17+.28*buka
-			kiri = Vector2(30.-336.*buka,107.-240.*buka)
-			kanan = Vector2(-30.+312.*buka,162.+85.*buka)
-			rot = Vector2(.99,-1.)*(1.-.73*buka)
-			teriak = buka
-		E.ES:
-			var pisah := smoothstep(.41,.86,t)
-			tunduk = .78*(1.-pisah)
-			teriak = 0.
-			zoom = .98-.29*pisah
-			posisi.y = -47.
-			kiri = Vector2(-121.-256.*pisah,178.-73.*pisah)
-			kanan = Vector2(-kiri.x,kiri.y)
-			rot = Vector2(.88,-.88)
-		E.TOPAN:
-			sudut = -.44+.85*u
-			posisi = Vector2(257.-459.*u,55.-103.*u)
-			zoom = .73+.33*u
-			kiri = Vector2(-245.+135.*sin(PI*u),238.-343.*u)
-			kanan = Vector2(248.-164.*sin(PI*u),-127.+355.*u)
-			rot = Vector2(.78,-.81)
-			besar = Vector2(.72+.68*u,1.48-.77*u)
-		E.METEOR:
-			var angkat := smoothstep(.21,.66,t)
-			zoom = 1.13-.37*angkat
-			posisi = Vector2(-66.-115.*angkat,55.+68.*angkat)
-			sudut = -.19*angkat
-			kanan = Vector2(242.+129.*angkat,127.-380.*angkat)
-			kiri = Vector2(-173.,131.)
-			rot = Vector2(.22,.14)
-			besar.y = 1.+.62*angkat
-			teriak = angkat
+	if tangan<0:
+		kiri = Vector2(-225,238.-120.*teriak)
+		kanan = Vector2(172,80)
 	var fokus := pusat+posisi*k
 	var ukuran := Vector2.ONE*k*zoom
 	draw_set_transform(fokus,sudut,ukuran)
@@ -280,42 +184,10 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	var a := fokus+kiri*ukuran
 	var b := fokus+kanan*ukuran
-	lengan(fokus+Vector2(-181,206).rotated(sudut)*ukuran.x,a,-1.,rot.x,ukuran.x*besar.x,ukuran.x)
-	lengan(fokus+Vector2(181,206).rotated(sudut)*ukuran.x,b,1.,rot.y,ukuran.x*besar.y,ukuran.x)
-	match id:
-		E.NAGA:
-			if penutup:
-				var api := b if tangan>0 else a
-				for i in 13:
-					var q := api+Vector2(103.*cos(i*8.),112.-fposmod(t*427.+i*55.,261.))*k
-					draw_line(q,q+Vector2(-23,55)*k,Color("ff9a19",.74),6.,true)
-				bintang(fokus+Vector2(58*tangan,39)*ukuran,54.*sin(PI*teriak),Color("fff3ae"))
-			else: bintang((a+b)*.5,kilau*139.,Color("ffec9c"))
-		E.PETIR: kilat(a,b,6)
-		E.ES:
-			var kristal := (a+b)*.5
-			var r := 97.*k*smoothstep(.29,.7,t)
-			if r>1.:
-				var p := PackedVector2Array([kristal-Vector2(0,r),kristal+Vector2(.71*r,0),kristal+Vector2(0,r),kristal-Vector2(.71*r,0)])
-				draw_colored_polygon(p,Color("5af4ff",.78))
-				p.append(p[0])
-				draw_polyline(p,Color.WHITE,4.,true)
-				bintang(kristal,r*.83,Color.WHITE)
-		E.TOPAN:
-			for i in 3:
-				draw_set_transform(pusat+Vector2.DOWN*(i*108.+66.)*k,sudut-.28,Vector2(1,.27)*k)
-				draw_arc(Vector2.ZERO,428.+i*34.,t*9.+i,t*9.+i+2.2,45,Color("b1fff2"),13.,true)
-		E.METEOR:
-			for i in 15:
-				var v := Vector2.from_angle(TAU*i/15.+t*3.)
-				bintang(b+v*145.*k,19.*u,Color("ffde77"))
-	draw_set_transform(Vector2.ZERO)
-	if penutup: return
-	var label: String = E.JURUS[id].to_upper()
-	# Saat memberi aba-aba meteor Justin turun ke kiri, sisakan ruang untuk wajah.
-	var tinggi := 127.*k if id==E.METEOR else layar.y-63.*k
-	draw_set_transform(Vector2(36-230*(1.-smoothstep(0,.18,t)),tinggi),-.066,Vector2.ONE*k)
-	var panjang := FONT.get_string_size(label,HORIZONTAL_ALIGNMENT_LEFT,-1,64).x
-	bentuk([-75,-73,panjang+71,-73,panjang+38,25,-75,25],TINTA)
-	bentuk([-75,19,panjang+45,19,panjang+20,31,-75,31],c)
-	draw_string(FONT,Vector2.ZERO,label,HORIZONTAL_ALIGNMENT_LEFT,-1,64,PUTIH)
+	lengan(fokus+Vector2(-181,206).rotated(sudut)*ukuran.x,a,-1.,rot.x,ukuran.x,ukuran.x)
+	lengan(fokus+Vector2(181,206).rotated(sudut)*ukuran.x,b,1.,rot.y,ukuran.x,ukuran.x)
+	var api := b if tangan>0 else a
+	for i in 13:
+		var q := api+Vector2(103.*cos(i*8.),112.-fposmod(t*427.+i*55.,261.))*k
+		draw_line(q,q+Vector2(-23,55)*k,Color("ff9a19",.74),6.,true)
+	bintang(fokus+Vector2(58*tangan,39)*ukuran,54.*sin(PI*teriak),Color("fff3ae"))

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Trash Hunter"
-run/main_scene="res://adegan/antarmuka/menu_utama.tscn"
+run/main_scene="res://adegan/antarmuka/pembuka.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

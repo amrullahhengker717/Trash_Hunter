@@ -11,6 +11,13 @@ corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
 
+[sub_resource type="StyleBoxFlat" id="Dialog"]
+bg_color = Color(0.034,0.043,0.108,0.93)
+border_width_left = 5
+border_color = Color(0.981,0.264,0.191,1)
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+
 [node name="IntroVideo" type="Control"]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -36,24 +43,25 @@ anchor_left = 0.10
 anchor_top = 1.0
 anchor_right = 0.90
 anchor_bottom = 1.0
-offset_top = -100.0
+offset_top = -121.0
 offset_bottom = -20.0
-theme_override_styles/panel = SubResource("Skip")
+theme_override_styles/panel = SubResource("Dialog")
 mouse_filter = 2
 
 [node name="Pembicara" type="Label" parent="Takarir"]
 offset_left = 22
-offset_top = 5
+offset_top = 7
 theme_override_fonts/font = ExtResource("3")
 theme_override_colors/font_color = Color(1, 0.79, 0.32, 1)
-theme_override_font_sizes/font_size = 21
+theme_override_font_sizes/font_size = 24
+uppercase = true
 text = "Bu Guru"
 
 [node name="Ucapan" type="Label" parent="Takarir"]
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 22
-offset_top = 26
+offset_top = 35
 offset_right = -22
 offset_bottom = -4
 theme_override_font_sizes/font_size = 22

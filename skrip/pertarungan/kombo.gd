@@ -1,7 +1,7 @@
 extends RefCounted
 
 const E := preload("res://skrip/pertarungan/emblem.gd")
-const DURASI := [1.27,1.08,1.16,1.35,1.21,1.34]
+const DURASI := [2.28,1.83,1.88,2.14,2.05,2.14]
 # Waktu relatif ke animasi masing-masing jurus, nama suara, volume dan nada.
 const ISYARAT := [
 	[[.22,"blok",-3.,1.04],[.48,"blok",-3.,.83],[.63,"siap",-7.,1.25]],
@@ -182,13 +182,14 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	if akhir:
 		v = clampf((waktu-titik-E.TAHAN[id])/(pulih-E.TAHAN[id]),0.,1.)
 	var naga := id==E.NAGA and akhir
-	var tahan := .30 if naga else (.23 if akhir else .13)
+	var tahan := .27 if naga else (.18 if akhir else .045)
 	var balik := smoothstep(tahan,1.,v)
-	var f := tempo_akhir(u) if akhir else u
+	# Perlambat pergantian tumpuan, lalu percepat kepalan tepat sebelum kontak.
+	var f := tempo_akhir(u) if akhir else lerpf(u,smoothstep(0.,1.,u),.48)
 	# Tiap penutup punya tumpuan, waktu menahan, dan percepatan sendiri.
 	if akhir:
 		match id:
-			E.NAGA: f = .67*smoothstep(.06,.51,u)+.33*smoothstep(.70,1.,u)
+			E.NAGA: f = .54*smoothstep(.06,.55,u)+.15*smoothstep(.55,.81,u)+.31*smoothstep(.81,1.,u)
 			E.PISTOL: f = .31*smoothstep(0.,.44,u)+.69*smoothstep(.70,1.,u)
 			E.PETIR: f = .46*smoothstep(.04,.54,u)+.54*smoothstep(.78,1.,u)
 			E.ES: f = .51*smoothstep(0.,.38,u)+.49*smoothstep(.59,1.,u)
@@ -202,7 +203,7 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	pemain.set_frame_and_progress(floori(fase),fmod(fase,1.0))
 	var tarik := sin(PI*smoothstep(0.0,.94,f))
 	# Gerak kaki mendahului ayunan. Tangan tetap menahan pose di titik kontak.
-	var kembali := smoothstep(.07 if not akhir else .18,1.,v)
+	var kembali := smoothstep(.02 if not akhir else .16,1.,v)
 	var maju := smoothstep(.19 if s<0 else .28,1.,f)*(1.-kembali)
 	var geser := Vector2(-s*8,-3)
 	var rotasi := .045
@@ -226,11 +227,17 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 		lompat = 4.*fase_udara*(1.-fase_udara)
 	# Jangan mundur satu langkah penuh di sela setiap pukulan. Bawa
 	# tumpuan awal ke pukulan berikutnya, lalu kembali saat penutup.
-	var langkah := Vector2(39.,-9.)
-	var masuk := (1.-smoothstep(.12,.87,f)) if urutan>0 else 0.
+	var langkah := Vector2(54.,-14.)
+	var masuk := (1.-smoothstep(.18,.88,f)) if urutan>0 else 0.
 	var keluar := 0. if akhir or mengelak else kembali
 	if jenis=="uppercut" and id==E.METEOR: keluar = 0.
 	var offset := geser*tarik+sasaran*maju+langkah*(masuk+keluar)
+	if urutan>0 and not akhir:
+		offset += Vector2(-s*9.,7.)*sin(PI*f)
+	if jenis=="hook":
+		offset += Vector2(s*14.,-6.)*sin(v*PI)
+	elif jenis=="jab":
+		offset.x += 8.*sin(v*PI)
 	pemain.rotation = s*rotasi*tarik+arah*maju
 	if akhir:
 		var tarik_akhir := sin(PI*u)
@@ -254,7 +261,7 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 				pemain.rotation += s*.31*sin(TAU*u)
 				offset += Vector2(24.*s,-57.)*sin(PI*v)
 	if naga:
-		offset += Vector2(-s*22.,-106.)*lompat
+		offset += Vector2(-s*28.,-141.)*lompat
 		pemain.rotation += s*.054*lompat
 	pemain.position = arena.POSISI_PEMAIN+offset
 

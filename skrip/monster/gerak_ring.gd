@@ -35,6 +35,9 @@ var tanda := 1.0
 var jenis := ""
 var kontak := 0
 var putar := 0.0
+var alih := 0.
+var ayun_bahu := 0.
+var tenaga := 0.
 
 # Gunakan penanda kontak dan tempo pemulihan yang sudah dimuat untuk pemain.
 # Rangka menggambar lawan sendiri sehingga tiga atlas tubuh lama tak perlu dimuat.
@@ -167,6 +170,12 @@ func perbarui_pose(delta: float) -> void:
 		kembali = 1.0
 	elif aksi.begins_with("dodge_"):
 		slip = (-1.0 if aksi.ends_with("kiri") else 1.0)*sin(PI*f/n)
+	# Tumpuan mendahului kepalan, bahu menyusul, pinggul meredam hentakan.
+	var dorong := smoothstep(.04,.78,maju)
+	var pindah := tanda*(tarik-.91*dorong)
+	alih = lerpf(alih,pindah,1.-exp(-delta*19.))
+	ayun_bahu = lerpf(ayun_bahu,pindah,1.-exp(-delta*31.))
+	tenaga = lerpf(tenaga,maju,1.-exp(-delta*24.))
 	angkat = lerpf(angkat,tarik,kembali)
 	rentang = lerpf(rentang,maju,kembali)
 	elak = lerpf(elak,slip,kembali)
@@ -190,6 +199,10 @@ func perbarui_pose(delta: float) -> void:
 	putar = tanda * ((0.25 if hook else 0.10)*angkat - 0.13*rentang) + elak*0.32
 	badan = Vector2((7. if di_kota else 4.)*sin(waktu*3.4)+tanda*(24*angkat-19*rentang)+65*elak,
 		-350+napas*5+tekuk+31*absf(elak)-(30 if bawah else 5)*rentang)
+	if not di_kota:
+		var goyang := sin(waktu*2.83)
+		badan += Vector2(11.*goyang+18.*alih,6.*sin(waktu*5.66)-11.*tenaga)
+		putar += .041*goyang+ayun_bahu*(.125 if hook else .063)
 	putar += ayun*.06
 	badan.x += arah*12.0
 	wajah.position = badan + Vector2(arah*11,-168).rotated(putar*0.63)
@@ -213,6 +226,10 @@ func perbarui_pose(delta: float) -> void:
 		var jaga := Vector2(s*(73+napas*4)+6*cos(waktu*3.4),-57+napas*7*s)
 		jaga += Vector2(s*15,22)*pantul
 		var siku_lokal := Vector2(s*(103+napas*4),35+napas*s*5)
+		if not di_kota:
+			var jaga_sisi := sin(waktu*3.9+s*1.64)
+			jaga += Vector2(7.*jaga_sisi,10.*jaga_sisi-9.-19.*tenaga)
+			siku_lokal += Vector2(-11.*s*tenaga,6.*jaga_sisi)
 		var tangan := jaga
 		var besar := 1.09
 		if di_kota:
@@ -230,17 +247,20 @@ func perbarui_pose(delta: float) -> void:
 				akhir = Vector2(10*s,-195)
 			tangan += (awal-jaga)*angkat + (akhir-jaga)*rentang
 			var busur := 4.0*angkat*rentang
+			var susul := rentang-tenaga
+			siku_lokal += Vector2(29.*s,19.)*susul
+			tangan += Vector2(s*31.,29.)*(tenaga-rentang)
 			if hook:
-				tangan += Vector2(s*32,-50)*busur
+				tangan += Vector2(s*65,-57)*busur
 			elif bawah:
-				tangan += Vector2(-s*36,27)*busur
+				tangan += Vector2(-s*46,41)*busur
 			siku_lokal += Vector2(s*(59 if hook else 12),75 if bawah else -28)*angkat
 			siku_lokal += Vector2(s*(29 if hook else -53),-82 if hook else -49)*rentang
 			# Perspektif kepalan: percepatan paling terasa di ujung jangkauan.
-			besar /= 1.-.48*rentang
+			besar /= 1.-.53*rentang
 		else:
 			tangan += Vector2(-s*7,-13)*(angkat+rentang)
-		pundak[i] = badan + Vector2(64*s,-56).rotated(putar)
+		pundak[i] = badan + Vector2(64*s,-56-16.*tenaga if aktif else -56.+7.*tenaga).rotated(putar)
 		siku[i] = badan+siku_lokal.rotated(putar)
 		sarung[i].position = badan+tangan.rotated(putar*0.72)
 		# Sumbu manset mengikuti rotasi lengan, termasuk ketika tangan diturunkan.
@@ -283,6 +303,10 @@ func _draw() -> void:
 		var angkat_kaki := sin(PI*ayun)*langkah
 		var lutut := Vector2(s*76+pinggul.x*.6+arah*angkat_kaki*46,-140+(pinggul.y+232)*.35-angkat_kaki*30)
 		var kaki := Vector2(s*(92-41*langkah)+pijak*188*langkah,-38-angkat_kaki*58)
+		if not di_kota:
+			var tumit := maxf(0.,alih*s)
+			lutut += Vector2(29.*alih+s*18.*angkat,13.*angkat-19.*tumit)
+			kaki += Vector2(-s*12.*tumit,-13.*tumit)
 		anggota(pinggul+Vector2(s*36,0),lutut,kaki,65,celana)
 		draw_set_transform(lutut,s*.18)
 		draw_rect(Rect2(-23,-28,42,48),TINTA)

@@ -6,20 +6,22 @@
 
 [ext_resource type="FontFile" path="res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf" id="display"]
 
+[ext_resource type="Script" path="res://skrip/antarmuka/sampul.gd" id="cover"]
+
 [sub_resource type="SystemFont" id="UI"]
 font_names = PackedStringArray("Roboto", "Helvetica Neue", "Arial")
 font_weight = 650
 
 [sub_resource type="StyleBoxFlat" id="Action"]
-bg_color = Color(1.0000, 0.7961, 0.3176, 1.0000)
+bg_color = Color(1.0, 0.787, 0.228, 1)
 border_color = Color(0.6510, 0.3961, 0.1608, 1.0000)
 border_width_bottom = 5
 corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="ActionHover"]
 bg_color = Color(1.0000, 0.8549, 0.4824, 1.0000)
@@ -29,8 +31,8 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="ActionDown"]
 bg_color = Color(0.9373, 0.6784, 0.2353, 1.0000)
@@ -40,19 +42,19 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="Secondary"]
-bg_color = Color(0.1255, 0.2314, 0.2588, 1.0000)
-border_color = Color(0.2510, 0.3804, 0.4157, 1.0000)
+bg_color = Color(0.111, 0.137, 0.232, 1)
+border_color = Color(0.248, 0.302, 0.433, 1)
 border_width_bottom = 2
 corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="Hover"]
 bg_color = Color(0.1882, 0.3176, 0.3529, 1.0000)
@@ -62,8 +64,8 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="Pressed"]
 bg_color = Color(0.0784, 0.1804, 0.2078, 1.0000)
@@ -73,8 +75,8 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 bg_color = Color(0.0000, 0.0000, 0.0000, 1.0000)
@@ -88,11 +90,11 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_left = 7
 corner_radius_bottom_right = 7
-content_margin_left = 15.0
-content_margin_right = 15.0
+content_margin_left = 6.0
+content_margin_right = 6.0
 
 [sub_resource type="StyleBoxFlat" id="Card"]
-bg_color = Color(0.0627, 0.1529, 0.1804, 1.0000)
+bg_color = Color(0.066, 0.08, 0.164, 1)
 border_color = Color(1.0000, 0.7686, 0.3216, 1.0000)
 border_width_top = 5
 corner_radius_bottom_left = 12
@@ -101,26 +103,6 @@ content_margin_left = 34.0
 content_margin_right = 34.0
 content_margin_top = 22.0
 content_margin_bottom = 25.0
-
-[sub_resource type="LabelSettings" id="Trash"]
-font = ExtResource("display")
-font_size = 106
-font_color = Color(1.0000, 0.9412, 0.8000, 1.0000)
-outline_size = 9
-outline_color = Color(0.0745, 0.1569, 0.1725, 1.0000)
-shadow_size = 5
-shadow_color = Color(0.0627, 0.1176, 0.1333, 1.0000)
-shadow_offset = Vector2(4, 7)
-
-[sub_resource type="LabelSettings" id="Hunter"]
-font = ExtResource("display")
-font_size = 106
-font_color = Color(1.0000, 0.7490, 0.2667, 1.0000)
-outline_size = 9
-outline_color = Color(0.0745, 0.1569, 0.1725, 1.0000)
-shadow_size = 5
-shadow_color = Color(0.0627, 0.1176, 0.1333, 1.0000)
-shadow_offset = Vector2(4, 7)
 
 [sub_resource type="Theme" id="MenuTheme"]
 default_font = SubResource("UI")
@@ -159,6 +141,12 @@ texture = ExtResource("art")
 expand_mode = 1
 flip_h = true
 
+[node name="Sampul" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("cover")
+
 [node name="SafeArea" type="Control" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -177,72 +165,57 @@ offset_bottom = 235
 unique_name_in_owner = true
 mouse_filter = 2
 
-[node name="Trash" type="Label" parent="SafeArea/Menu"]
-text = "TRASH"
-offset_left = 0
-offset_top = 0
-offset_right = 355
-offset_bottom = 120
-label_settings = SubResource("Trash")
-rotation = -0.045
-
-[node name="Hunter" type="Label" parent="SafeArea/Menu"]
-text = "HUNTER"
-offset_left = 0
-offset_top = 82
-offset_right = 355
-offset_bottom = 202
-label_settings = SubResource("Hunter")
-rotation = -0.045
-
 [node name="Mulai" type="Button" parent="SafeArea/Menu"]
 text = "Mulai Game"
 unique_name_in_owner = true
 offset_left = 0
-offset_top = 242
+offset_top = 282
 offset_right = 354
-offset_bottom = 318
+offset_bottom = 362
 theme_override_styles/normal = SubResource("Action")
 theme_override_styles/hover = SubResource("ActionHover")
 theme_override_styles/pressed = SubResource("ActionDown")
-theme_override_colors/font_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_focus_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_hover_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_hover_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_font_sizes/font_size = 30
-
-[node name="Opsi" type="Button" parent="SafeArea/Menu"]
-text = "Opsi"
-unique_name_in_owner = true
-offset_left = 0
-offset_top = 336
-offset_right = 130
-offset_bottom = 400
+theme_override_colors/font_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_focus_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_pressed_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_hover_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_fonts/font = ExtResource("display")
 
 [node name="Bantuan" type="Button" parent="SafeArea/Menu"]
-text = "Cara Bermain"
-unique_name_in_owner = true
-offset_left = 142
-offset_top = 336
-offset_right = 354
-offset_bottom = 400
-
-[node name="Kredit" type="Button" parent="SafeArea/Menu"]
-text = "Kredit"
 unique_name_in_owner = true
 offset_left = 0
-offset_top = 411
-offset_right = 130
-offset_bottom = 470
-flat = true
+offset_top = 380
+offset_right = 148
+offset_bottom = 444
+theme_override_fonts/font = ExtResource("display")
+theme_override_font_sizes/font_size = 24
+
+[node name="Opsi" type="Button" parent="SafeArea/Menu"]
+unique_name_in_owner = true
+offset_left = 158
+offset_top = 380
+offset_right = 246
+offset_bottom = 444
+theme_override_fonts/font = ExtResource("display")
+theme_override_font_sizes/font_size = 24
+
+[node name="Kredit" type="Button" parent="SafeArea/Menu"]
+unique_name_in_owner = true
+offset_left = 256
+offset_top = 380
+offset_right = 354
+offset_bottom = 444
+theme_override_fonts/font = ExtResource("display")
+theme_override_font_sizes/font_size = 24
 
 [node name="Modal" type="ColorRect" parent="."]
 anchor_right = 1.0
 anchor_bottom = 1.0
 unique_name_in_owner = true
 visible = false
-color = Color(0.0314, 0.0941, 0.1098, 0.9020)
+color = Color(0.021, 0.032, 0.075, 0.83)
 
 [node name="Pusat" type="CenterContainer" parent="Modal"]
 anchor_right = 1.0
@@ -261,12 +234,12 @@ text = ""
 unique_name_in_owner = true
 theme_override_fonts/font = ExtResource("display")
 theme_override_font_sizes/font_size = 48
-theme_override_colors/font_color = Color(1.0000, 0.7961, 0.3176, 1.0000)
+theme_override_colors/font_color = Color(1.0, 0.787, 0.228, 1)
 
 [node name="IsiPanel" type="Label" parent="Modal/Pusat/Kartu/Isi"]
 text = ""
 unique_name_in_owner = true
-custom_minimum_size = Vector2(430, 0)
+custom_minimum_size = Vector2(540, 0)
 autowrap_mode = 3
 theme_override_constants/line_spacing = 4
 theme_override_colors/font_color = Color(0.9686, 0.9176, 0.8157, 1.0000)
@@ -304,11 +277,11 @@ custom_minimum_size = Vector2(0, 58)
 theme_override_styles/normal = SubResource("Action")
 theme_override_styles/hover = SubResource("ActionHover")
 theme_override_styles/pressed = SubResource("ActionDown")
-theme_override_colors/font_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_focus_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_hover_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
-theme_override_colors/font_hover_pressed_color = Color(0.0941, 0.1765, 0.2000, 1.0000)
+theme_override_colors/font_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_focus_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_pressed_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_hover_color = Color(0.066, 0.08, 0.164, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.066, 0.08, 0.164, 1)
 
 [node name="Tutup" type="Button" parent="Modal/Pusat/Kartu/Isi"]
 text = "Kembali"

@@ -358,8 +358,14 @@ func tampilkan_reaksi_pemain(tumbang: bool) -> void:
 	if tumbang:
 		reaksi_pemain.tween_property(pemain_tinju, "rotation", -1.2, 0.42)
 	else:
-		reaksi_pemain.tween_property(pemain_tinju, "rotation", -0.15, 0.06)
+		var sisi := 1. if incoming_attack_dir=="kiri" else -1.
+		var reaksi := Vector2(11.*sisi,7.)
+		if jenis_pukulan_botol==&"hook": reaksi = Vector2(28.*sisi,12.)
+		if jenis_pukulan_botol==&"uppercut": reaksi = Vector2(8.*sisi,-27.)
+		reaksi_pemain.tween_property(pemain_tinju,"rotation",-.15*sisi,.06)
+		reaksi_pemain.parallel().tween_property(pemain_tinju,"position",POSISI_PEMAIN+reaksi,.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		reaksi_pemain.tween_property(pemain_tinju, "rotation", 0.0, 0.16)
+		reaksi_pemain.parallel().tween_property(pemain_tinju,"position",POSISI_PEMAIN,.16).set_trans(Tween.TRANS_SINE)
 		reaksi_pemain.parallel().tween_property(pemain_tinju, "modulate", Color.WHITE, 0.16)
 
 func _process(delta: float) -> void:
@@ -378,7 +384,9 @@ func _process(delta: float) -> void:
 		if waktu_kontak <= 0.0:
 			isyarat.hide()
 	if player_state == PlayerState.IDLE:
-		pemain_tinju.position = pemain_tinju.position.lerp(POSISI_PEMAIN + Vector2(sin(irama*0.5)*2.8,cos(irama)*1.8),1.0-exp(-delta*17))
+		var tumpu := sin(irama*.57)
+		pemain_tinju.position = pemain_tinju.position.lerp(POSISI_PEMAIN + Vector2(tumpu*7.4,cos(irama)*3.8),1.0-exp(-delta*17))
+		pemain_tinju.rotation = lerp_angle(pemain_tinju.rotation,tumpu*.026,1.-exp(-delta*12.))
 	elif player_state == PlayerState.BLOCKING:
 		pemain_tinju.position = pemain_tinju.position.lerp(POSISI_PEMAIN + Vector2(0,6+sin(irama)*2),1.0-exp(-delta*18))
 	if monster_state == MonsterState.IDLE:
@@ -507,16 +515,16 @@ func eksekusi_pukulan(tipe: String) -> void:
 	pemain_tinju.play(animasi_pukul, kecepatan)
 	var asal := POSISI_PEMAIN
 	# Pindahkan berat ke kaki belakang, putar bahu, baru dorong ke sasaran.
-	var tarik := Vector2(6,-3)
+	var tarik := Vector2(-9*sisi,4)
 	var pose := pose_kontak(tipe,sisi)
 	var sasaran := Vector2(pose.x,pose.y)
 	var putar := pose.z
 	if tipe == "hook":
 		tarik = Vector2(-33*sisi,7)
 	elif tipe == "uppercut":
-		tarik = Vector2(-9*sisi,39)
+		tarik = Vector2(-17*sisi,43)
 	var kunci := 0.016 if tipe == "jab" else (0.08 if tipe == "hook" else 0.14)
-	var siap: float = waktu_impact - minf(waktu_impact*0.50, 0.19)
+	var siap: float = waktu_impact - minf(waktu_impact*.53, .24)
 	kunci = minf(kunci,siap*.65)
 	var bahu := sisi * (0.016 if tipe == "jab" else (0.195 if tipe == "hook" else 0.065))
 	var lepas: float = waktu_impact-siap
@@ -526,8 +534,13 @@ func eksekusi_pukulan(tipe: String) -> void:
 	ayunan.tween_interval(kunci)
 	ayunan.tween_property(pemain_tinju,"position",asal+sasaran,lepas).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar,lepas)
+	# Lanjutkan putaran bahu saat tinju lewat, lalu kembalikan tumpuan.
+	var lanjut := Vector2(8.,-2.)
+	if tipe=="hook": lanjut = Vector2(sisi*16.,6.)
+	if tipe=="uppercut": lanjut = Vector2(sisi*4.,-18.)
 	var diam: float = .17 if tipe=="jab" else .27
-	ayunan.tween_interval(pemulihan*diam)
+	ayunan.tween_property(pemain_tinju,"position",asal+sasaran+lanjut,pemulihan*diam).set_ease(Tween.EASE_OUT)
+	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar-sisi*.045,pemulihan*diam)
 	ayunan.tween_property(pemain_tinju,"position",asal,pemulihan*(1.-diam))
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",0.0,pemulihan*(1.-diam))
 	pukulan_pemain_kanan = not pukulan_pemain_kanan
@@ -687,7 +700,7 @@ func reaksi_monster_kena_pukul(tipe_pukul: String, spesial: int) -> void:
 		var arah := sisi_pukulan
 		tween.tween_method(func(t: float):
 			var tinggi := 4.*t*(1.-t)
-			monster_node.position = orig_pos + Vector2(117.*arah,-107.)*tinggi
+			monster_node.position = orig_pos + Vector2(124.*arah,-144.)*tinggi
 			monster_node.rotation = arah*.32*sin(PI*t)
 		,0.,1.,.62).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	elif spesial==daya.Emblem.TOPAN:
@@ -842,9 +855,17 @@ func lepaskan_serangan_monster() -> void:
 	var pemulihan = durasi_frame(frames, animasi, kontak, frames.get_frame_count(animasi))
 	animasi_botol.play(animasi)
 
-	var target_x = POSISI_PEMAIN.x + (49.0 if incoming_attack_dir == "kiri" else 18.0)
+	var sisi := -1. if incoming_attack_dir=="kiri" else 1.
+	var target_x := POSISI_PEMAIN.x + (49. if sisi<0 else 18.)
+	var tujuan := Vector2(target_x,POSISI_MONSTER.y+26.)
+	var busur := Vector2(sisi*11.,-2.)
+	match jenis_pukulan_botol:
+		&"hook": busur = Vector2(24.*sisi,-13.)
+		&"uppercut": busur = Vector2(9.*sisi,34.)
 	gerak_serangan_monster = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	gerak_serangan_monster.tween_property(monster_node, "position", Vector2(target_x, POSISI_MONSTER.y + 26.0), ayun)
+	gerak_serangan_monster.tween_method(func(t: float):
+		monster_node.position = POSISI_MONSTER.lerp(tujuan,t)+busur*sin(PI*t)
+	,0.,1.,ayun)
 	gerak_serangan_monster.parallel().tween_property(animasi_botol, "position", Vector2(0,119), ayun)
 	gerak_serangan_monster.tween_property(monster_node, "position", POSISI_MONSTER, pemulihan)
 
@@ -1044,7 +1065,7 @@ func atur_kamera(delta: float) -> void:
 	var gerak_lawan := monster_node.position-POSISI_MONSTER
 	var jatuh := smoothstep(.26,.78,daya.fx.waktu_ko)
 	var target := gerak*.16+gerak_lawan*.23+Vector2(0.,38.)*jatuh
-	target += Vector2(-42,20)*daya.fx.persiapan+Vector2(-4,12)*lompat
+	target += Vector2(-42,20)*daya.fx.persiapan+Vector2(-4,-44)*lompat
 	# Sisakan ruang untuk kedua ujung berlian, termasuk ketika kombo usai.
 	var es := daya.fx.beku or daya.fx.retakan>=0. or (daya.aktif==daya.Emblem.ES and penutup>.65)
 	jarak_es = lerpf(jarak_es,1. if es else 0.,1.-exp(-delta*12.))
@@ -1076,7 +1097,7 @@ func atur_kamera(delta: float) -> void:
 	bayang_lawan.modulate.a = 1.-clampf(-gerak_lawan.y*.009,0.,.65)
 	# Buka bidang pandang sebelum lepas landas agar kepalan tidak terpotong.
 	var naik := smoothstep(.38,1.,penutup) if daya.aktif==daya.Emblem.NAGA else 0.
-	var lebar := maxf(lompat,naik*.68)
+	var lebar := maxf(lompat*1.08,naik*.68)
 	var desak := .075*mendekat+.17*penutup*(1.-lebar)+.08*maju_lawan
 	var tujuan := 2.30+.16*daya.fx.persiapan-.98*lebar+desak
 	tujuan += .40*tekanan-.34*hantaman*(1.-lebar)
