@@ -117,6 +117,11 @@ func uji_rangka(sprite: AnimatedSprite2D) -> void:
 			sprite.set_frame_and_progress(rig.kontak, 0)
 			rig.perbarui_pose(0.0)
 			assert(rig.sarung[i].scale.x > 0.7)
+			assert(rig.lengan[i].z_index==1 and rig.lengan[1-i].z_index==0)
+			rig.pemain.play(&"dodge_kiri")
+			rig.perbarui_pose(0.)
+			assert(rig.lengan[i].z_index==0)
+			rig.pemain.play(&"idle")
 	for aksi in sprite.sprite_frames.get_animation_names():
 		sprite.play(aksi)
 		for f in sprite.sprite_frames.get_frame_count(aksi):
@@ -124,6 +129,8 @@ func uji_rangka(sprite: AnimatedSprite2D) -> void:
 			rig.perbarui_pose(1./30.)
 			for i in 2:
 				assert(rig.sarung[i].get_parent()==rig.lengan[i])
-				assert(rig.lengan[i].z_index==0 and rig.sarung[i].z_index==0)
+				assert(rig.sarung[i].z_index==0)
+				if rig.lengan[i].z_index>0:
+					assert(String(aksi).begins_with("punch_") and rig.rentang>.24)
 				assert(rig.siku[i].distance_to(rig.pundak[i])<=rig.LENGAN_ATAS+.01)
 				assert(rig.siku[i].distance_to(rig.sarung[i].position)<=rig.LENGAN_BAWAH+.01)

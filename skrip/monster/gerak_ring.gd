@@ -17,6 +17,8 @@ var warna: Color
 var celana: Color
 var waktu := 0.0
 var di_kota := false
+var pemain: AnimatedSprite2D
+var luput := false
 # Respons benturan di ruang lokal rangka. Pinggul mengikuti badan lebih sedikit
 # daripada kepala sehingga kaki tetap menapak saat terkena hook atau jab.
 var sentak := Vector2.ZERO
@@ -123,6 +125,7 @@ func pasang(induk: AnimatedSprite2D, kepala: Sprite2D, kain: Color, bawah: Color
 
 func ganti_aksi() -> void:
 	var aksi := String(sprite.animation)
+	luput = false
 	if aksi.begins_with("telegraph_"):
 		jenis = aksi.get_slice("_",1)
 		tanda = -1.0 if aksi.ends_with("kiri") else 1.0
@@ -231,7 +234,7 @@ func perbarui_pose(delta: float) -> void:
 	for i in 2:
 		var s := -1.0 if i == 0 else 1.0
 		var aktif := s == tanda
-		var jaga := Vector2(s*(73+napas*4)+6*cos(waktu*3.4),-57+napas*7*s)
+		var jaga := Vector2(s*(89+napas*4)+6*cos(waktu*3.4),-51+napas*7*s)
 		jaga += Vector2(s*15,22)*pantul
 		var siku_lokal := Vector2(s*(103+napas*4),35+napas*s*5)
 		if not di_kota:
@@ -246,13 +249,13 @@ func perbarui_pose(delta: float) -> void:
 			siku_lokal = Vector2(s*110,14+ayun*s*19)
 		if aktif:
 			var awal := Vector2(95*s,-112)
-			var akhir := Vector2(12*s,-145)
+			var akhir := Vector2(-101,-118)
 			if hook:
 				awal = Vector2(174*s,-62)
-				akhir = Vector2(-53*s,-115)
+				akhir = Vector2(-113,-120)
 			elif bawah:
 				awal = Vector2(99*s,54)
-				akhir = Vector2(10*s,-195)
+				akhir = Vector2(-101,-154)
 			tangan += (awal-jaga)*angkat + (akhir-jaga)*rentang
 			var busur := 4.0*angkat*rentang
 			var susul := rentang-tenaga
@@ -270,6 +273,15 @@ func perbarui_pose(delta: float) -> void:
 			tangan += Vector2(-s*7,-13)*(angkat+rentang)
 		pundak[i] = kaus.transform * Vector2(48*s,-44-12.*tenaga if aktif else -44.+7.*tenaga)
 		var target := badan+tangan.rotated(kaus.rotation)
+		# Seluruh rantai maju bersama. Saat elak, jaga lengan di sisi
+		# lawan sampai ia menarik pukulannya kembali.
+		if pemain and String(pemain.animation).begins_with("dodge_") and aksi.begins_with("punch_"):
+			luput = true
+		var menyerang := aktif and aksi.begins_with("punch_") and not luput
+		lengan[i].z_index = 1 if menyerang and rentang>.24 else 0
+		if pemain and menyerang:
+			var pipi := to_local(pemain.to_global(Vector2(55.,-549. if bawah else -581.)))
+			target = target.lerp(pipi,smoothstep(.26,.96,rentang))
 		var arah_siku := badan+siku_lokal.rotated(kaus.rotation)
 		tekuk_lengan(i,target,arah_siku)
 		var v := sarung[i].position-siku[i]

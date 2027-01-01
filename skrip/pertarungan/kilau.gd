@@ -404,8 +404,13 @@ func benturan(p: Vector2,t: float,k: float,c: Color,s: float,gaya: String) -> vo
 
 # Koordinat dalam bidang UI. Pangkal selalu mengikuti bahu, ujung mengarah
 # ke posisi pukulan pada frame ini, termasuk saat kamera bergerak.
+func titik_wajah(tipe: String, sisi: float) -> Vector2:
+	var rig = lawan_ring.get_node("Rangka")
+	var dagu := 84. if tipe=="uppercut" else 57.
+	return to_local(rig.to_global(rig.wajah.position + Vector2(-38.*sisi,dagu).rotated(rig.wajah.rotation)))
+
 func ayunan() -> void:
-	var sasaran := to_local(lawan_ring.to_global(Vector2(0,-415 if gaya_sapuan=="jab" else -493)))
+	var sasaran := titik_wajah(gaya_sapuan,arah_sapuan)
 	var awal := pusat+Vector2(88.*arah_sapuan,61.)
 	var belok := Vector2(13.*arah_sapuan,-12.)
 	if gaya_sapuan=="hook":

@@ -48,43 +48,35 @@ func _ready() -> void:
 			dunia.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	)
 
-func pose(jurus: int, fase: float) -> void:
+var penutup := false
+var kanan_akhir := true
+
+func pose(jurus: int, fase: float, akhir: float) -> void:
 	t = clampf(fase,0.,1.)
 	id = jurus
-	if not visible or is_zero_approx(t):
-		show()
-	var balik := -1. if id==E.ES or id==E.PISTOL else 1.
-	var putar := smoothstep(.025,.888,t)
-	# Sudut awal dan akhir sama untuk setiap putaran penuh.
-	var mula: float = [-.25,.48,-.64,.21,-.43,.72][id]
-	sudut = mula+balik*TAU*putar
-	var tinggi := .19+.26*sin(t*TAU+.36)
-	if id==E.METEOR: tinggi -= .36*smoothstep(.41,.81,t)
-	if id==E.TOPAN: tinggi += .34*sin(t*PI)
-	if id==E.PETIR: tinggi = .5*cos(t*PI)
-	var jangkau := 3.56+2.38*sin(PI*putar)+.25*smoothstep(.8,1.,t)
-	var sasaran := Vector3(0,2.52-.74*sin(PI*putar),0)
-	match id:
-		E.NAGA:
-			sasaran.y += .12*putar
-		E.PISTOL:
-			tinggi = -.14+.29*sin(TAU*t)
-			jangkau -= .63*pow(sin(t*PI*2.),2.)
-		E.PETIR:
-			jangkau += .73*sin(PI*t)
-		E.ES:
-			tinggi = .87-.98*putar
-			sasaran.y -= .25*(1.-putar)
-		E.TOPAN:
-			tinggi = .19+.92*sin(PI*t)
-			jangkau += .63*putar
-		E.METEOR:
-			tinggi -= .3*(1.-putar)
-			sasaran.y += .31*smoothstep(.5,.77,t)
-	kamera.position = sasaran+Vector3(sin(sudut)*cos(tinggi),sin(tinggi),cos(sudut)*cos(tinggi))*jangkau
+	penutup = akhir!=0.
+	kanan_akhir = akhir>0.
+	# Sapu pendek dari tiga perempat ke depan, kunci sumbu saat mata terbuka.
+	var azimut: float = [-.45,.29,-.36,.33,-.58,.42][id]
+	var masuk := smoothstep(.0,.48,t)
+	var tarik := smoothstep(.54,.87,t)
+	sudut = azimut*(1.-masuk)
+	var jarak := 3.15+.63*masuk-.71*tarik
+	var sasaran := Vector3(0,2.78+.24*(1.-masuk),0.)
+	var elevasi := .075-.16*masuk
+	if id==E.METEOR:
+		sasaran.y += .33*tarik
+		jarak += .59*tarik
+	if id==E.TOPAN: jarak += .45*masuk
+	if id==E.ES: elevasi += .14*(1.-masuk)
+	if penutup:
+		sudut = akhir*.25*(1.-tarik)
+		elevasi = .21-.27*tarik
+		sasaran.y = 2.91-.36*masuk+.26*tarik
+		jarak = 2.67-.51*tarik
+	kamera.position = sasaran+Vector3(sin(sudut)*cos(elevasi),sin(elevasi),cos(sudut)*cos(elevasi))*jarak
 	kamera.look_at(sasaran)
-	kamera.rotate_object_local(Vector3.BACK,.107*sin(TAU*t))
-	justin.pose(id,t,kamera)
+	justin.pose(id,t,kamera,akhir)
 	dunia.render_target_update_mode = SubViewport.UPDATE_ONCE
 	queue_redraw()
 
@@ -148,15 +140,9 @@ func _draw() -> void:
 			draw_line(kiri,kanan,Color(c,.81),5.,true)
 	var a: Vector2 = justin.tangan[0]
 	var b: Vector2 = justin.tangan[1]
-	# Pijakan bergeser bersama sprite saat Justin memindahkan tumpuan.
-	var tapak := justin.position-Vector2(576,324)
-	var radius := justin.scale.x*186.
-	draw_set_transform(pusat+tapak*k,0.,Vector2(1.,.19)*k)
-	draw_circle(Vector2.ZERO,radius,Color("060819ba"))
-	draw_set_transform(pusat,0.,Vector2.ONE*k)
 	for pos: Vector2 in [a,b]:
 		pijar(pos,186.,Color(c,.87))
-	if id==E.NAGA:
+	if id==E.NAGA and not penutup:
 		ular(p,c,false)
 	elif id==E.METEOR:
 		var jatuh := smoothstep(.32,.8,t)
@@ -171,6 +157,13 @@ func _draw() -> void:
 				pijar(q,42.,Color("ff4b16"))
 				draw_circle(q,6.,Color("fff1ae"))
 	draw_texture_rect(dunia.get_texture(),Rect2(-576,-324,1152,648),false)
+	if penutup:
+		var tangan_kuat := b if kanan_akhir else a
+		pijar(tangan_kuat,225.,Color(c,.46))
+		for j in 20:
+			var q := tangan_kuat+Vector2(137.*sin(17.*j),123.-fposmod(t*574.+j*71.,341.))
+			draw_line(q,q+Vector2(-12.,48.),Color("ffc467",.78),4.,true)
+		return
 	match id:
 		E.NAGA:
 			ular(p,c,true)
@@ -230,7 +223,7 @@ func ular(p: Vector2,c: Color,depan: bool) -> void:
 		var v := u*i/48.
 		var rot := v*9.56-1.83
 		var turun := 103.*smoothstep(.55,.78,v)*(1.-smoothstep(.83,1.,v))
-		var q := p+Vector2((90.+339.*v)*sin(rot),74.-338.*v+52.*cos(rot)+turun)
+		var q := p+Vector2((90.+339.*v)*sin(rot),158.-275.*v+52.*cos(rot)+turun)
 		if i>0 and (cos(rot)>0.)==depan:
 			var lebar := 4.+79.*v
 			var duri := Vector2(-1.,-.58+.42*sin(i*1.8+t*21.)).normalized()
@@ -243,6 +236,6 @@ func ular(p: Vector2,c: Color,depan: bool) -> void:
 			draw_line(kepala,q,Color("fff5b4"),lebar*.21,true)
 		kepala = q
 	if not depan: return
-	var r := 189.*sqrt(u)
+	var r := 149.*sqrt(u)
 	pijar(kepala,r*1.43,Color(c,.75))
 	draw_texture_rect(NAGA,Rect2(kepala-Vector2(1.32,.81)*r,Vector2(2.,1.38)*r),false)

@@ -199,8 +199,6 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	if naga:
 		fase = (kontak-3)*f+3.*smoothstep(0.,.22,v)+(n-1.-kontak)*balik
 	pemain.set_frame_and_progress(floori(fase),fmod(fase,1.0))
-	if naga and sorot.visible:
-		sorot.ikuti(pemain)
 	var tarik := sin(PI*smoothstep(0.0,.94,f))
 	# Gerak kaki mendahului ayunan. Tangan tetap menahan pose di titik kontak.
 	var kembali := smoothstep(.02 if not akhir else .16,1.,v)
@@ -220,7 +218,7 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	if id==E.PETIR: geser.x -= s*14
 	if naga:
 		# Pindah tumpuan ke sisi tangan yang memukul selama ancang-ancang.
-		sasaran = Vector2(110.-44.*s,9.)
+		sasaran = Vector2(106.-55.*s,45.)
 		arah = .05*s
 		maju = smoothstep(.50,1.,f)*(1.-smoothstep(.39,1.,v))
 		var fase_udara := pow(v,.73)
@@ -252,7 +250,7 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 				pemain.rotation -= s*.12*sin(PI*sqrt(v))
 			E.PETIR:
 				offset += Vector2(-s*47.,21.)*smoothstep(.03,.6,u)*(1.-smoothstep(.75,.98,u))
-				offset.x += 42.*s*sin(PI*smoothstep(.80,1.,u))
+				offset.x += 21.*s*sin(PI*smoothstep(.80,1.,u))
 			E.ES:
 				pemain.rotation -= s*.16*tarik_akhir
 				offset += Vector2(-19.,18.)*tarik_akhir
@@ -267,9 +265,7 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 
 func hantam(jenis: String,damage: int,akhir: bool) -> void:
 	kena += 1
-	var target: Vector2 = daya.fx.musuh
-	if jenis=="uppercut" or jenis=="hook":
-		target = daya.fx.to_local(arena.animasi_botol.to_global(Vector2(0,-493)))
+	var target: Vector2 = daya.fx.musuh if jenis=="meteor" else daya.fx.titik_wajah(jenis,arena.sisi_pukulan)
 	var efek := id if akhir or id==E.PISTOL else -1
 	if efek>=0:
 		if id==E.NAGA:

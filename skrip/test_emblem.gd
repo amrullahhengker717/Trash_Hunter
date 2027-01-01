@@ -35,16 +35,14 @@ func _ready() -> void:
 		var k = a.daya.kombo
 		assert(k.sorot.visible and k.kena==0 and a.daya.energi==0)
 		assert(k.sorot.id==i and not k.sorot.penutup)
-		assert(k.sorot.orbit.justin.sprite_frames==a.pemain_tinju.sprite_frames)
-		assert(k.sorot.orbit.justin.material==a.pemain_tinju.material)
-		assert(k.sorot.dekat.sprite_frames==a.pemain_tinju.sprite_frames)
+		assert(k.sorot.orbit.justin.ekspresi==0)
+		assert(k.sorot.orbit.kamera.position.z>0.)
 		assert(not a.daya.jurus.visible and not a.btn_jab.is_visible_in_tree())
 		assert(a.player_state==a.PlayerState.ATTACKING)
 		a.daya.lepas()
-		var awal_orbit: float = k.sorot.orbit.sudut
 		await get_tree().create_timer(.68).timeout
 		assert(k.sorot.visible and a.monster_hp==180)
-		var orbit_penuh := false
+		var tampak_depan := false
 		var terbang := false
 		var meteor := false
 		var fokus := false
@@ -61,7 +59,10 @@ func _ready() -> void:
 		while a.daya.aktif>=0 and batas>0:
 			await get_tree().process_frame
 			batas -= get_process_delta_time()
-			orbit_penuh = orbit_penuh or absf(k.sorot.orbit.sudut-awal_orbit)>TAU-.02
+			if k.sorot.visible:
+				assert(k.sorot.orbit.kamera.position.z>0.)
+				assert(absf(k.sorot.orbit.sudut)<=.59)
+				tampak_depan = tampak_depan or (is_zero_approx(k.sorot.orbit.sudut) and k.sorot.orbit.justin.ekspresi>=1)
 			sapuan = sapuan or a.daya.fx.sapuan>0.
 			tekanan = tekanan or k.tekanan>.8
 			if k.hentakan>.85:
@@ -78,8 +79,7 @@ func _ready() -> void:
 				jurus_akhir = true
 				if i==0:
 					if k.sorot.penutup and k.sorot.visible:
-						assert(k.sorot.dekat.animation==a.pemain_tinju.animation)
-						assert(k.sorot.dekat.frame==a.pemain_tinju.frame)
+						assert(k.sorot.orbit.penutup and k.sorot.orbit.justin.ekspresi>=2)
 					sorot_akhir = sorot_akhir or (k.sorot.penutup and k.sorot.visible and k.kena==3)
 					merunduk = merunduk or (not k.sorot.visible and a.pemain_tinju.position.y>a.POSISI_PEMAIN.y+40.)
 			if k.lompat>.9:
@@ -88,7 +88,7 @@ func _ready() -> void:
 				terpisah = terpisah or absf(a.monster_node.position.x-a.pemain_tinju.position.x)>120.
 			fokus = fokus or k.fokus_akhir>.9
 			meteor = meteor or a.daya.fx.meteor>.5
-		assert(orbit_penuh and sapuan and tekanan and hentakan)
+		assert(tampak_depan and sapuan and tekanan and hentakan)
 		assert(k.tekanan==0 and k.hentakan==0 and a.daya.fx.sapuan<0.)
 		assert(jurus_akhir and a.daya.fx.ancang==-1)
 		assert(a.daya.jurus.visible and a.btn_jab.is_visible_in_tree())

@@ -35,9 +35,9 @@ func _draw() -> void:
 		draw_line(Vector2(-120,21),Vector2(w,21),Color("ffcf54"),5.)
 		draw_string(FONT,Vector2(74.,0.),teks,HORIZONTAL_ALIGNMENT_LEFT,-1,45,Color("fff9e9"))
 		draw_texture_rect(TONG[jenis],Rect2(-36,-75,92,115),false)
-	elif t>=41.75 and t<51.25:
-		# Tekankan bunyi tarikan sarung, langkah pertama, dan benturan di jalan.
-		for ketuk: float in [41.93,43.63,45.42,48.25]:
+	elif t>=47.25 and t<54.0:
+		# Tekankan bunyi tarikan sarung dan langkah pertama ke gerbang.
+		for ketuk: float in [47.43,49.13,50.92]:
 			var u := (t-ketuk)/.33
 			if u<0. or u>=1.: continue
 			var pusat := Vector2(530,320)
@@ -54,3 +54,14 @@ func _draw() -> void:
 			var q := pusat+v*((199.+110.*sin(i))*sqrt(usia)*3.5)
 			q.y += 192.*usia*usia
 			draw_line(q,q+v*35.*(1.-usia),Color("ffdd94",1.-usia),5.,true)
+
+	if t>=56.25 and t<60.75:
+		# Huruf komik muncul dari arah Justin sewaktu menantang lawan.
+		var u := t-56.25 if t<58.62 else t-58.62
+		var selesai := (58.62 if t<58.62 else 60.75)-t
+		var alpha := smoothstep(0.,.10,u)*smoothstep(0.,.14,selesai)
+		var kata := "MASTER BOTTLE!" if t<58.62 else "LAWAN AKU!"
+		var k := skala*(1.-.37*exp(-14.*u)*cos(22.*u))
+		draw_set_transform(film.position+Vector2(809,354)*skala,-.12,Vector2.ONE*k)
+		draw_string_outline(FONT,Vector2(0,4),kata,HORIZONTAL_ALIGNMENT_LEFT,-1,49,13,Color("130f22",alpha))
+		draw_string(FONT,Vector2.ZERO,kata,HORIZONTAL_ALIGNMENT_LEFT,-1,49,Color("fff1ba",alpha))

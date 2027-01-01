@@ -271,7 +271,9 @@ func mulai_pertarungan(data: Dictionary) -> void:
 	balas_cepat = false
 	reset_visual_monster()
 	preload("res://skrip/monster/petinju.gd").ring(animasi_botol,gaya)
-	status_ring.pasang(self,animasi_botol.get_node("Rangka").wajah)
+	var rig = animasi_botol.get_node("Rangka")
+	rig.pemain = pemain_tinju
+	status_ring.pasang(self,rig.wajah)
 	player_state = PlayerState.IDLE
 	monster_state = MonsterState.IDLE
 	monster_timer = 1.5
@@ -467,10 +469,12 @@ func lepas_block() -> void:
 # Koreksi jangkauan sarung pada atlas tampak belakang. x/y adalah langkah
 # di kanvas ring dan z adalah sudut bahu (radian) ketika tangan menyentuh lawan.
 func pose_kontak(tipe: String, sisi: float) -> Vector3:
+	# Atlas kiri dan kanan mengapit pipi yang berlawanan. Beri ruang
+	# di tengah supaya mata dan reaksi lawan tetap terlihat saat kontak.
 	match tipe:
-		"hook": return Vector3(84.-19.*sisi,-18.,.087)
-		"uppercut": return Vector3(89.-18.*sisi,4.,.068)
-		_: return Vector3(82.-23.*sisi,-39.,.082)
+		"hook": return Vector3(104.-51.*sisi,-30.,.065)
+		"uppercut": return Vector3(104.-36.*sisi,67.,.046)
+		_: return Vector3(96.-36.*sisi,12.,.083)
 
 func eksekusi_pukulan(tipe: String) -> void:
 	if player_state != PlayerState.IDLE or attack_cooldown > 0.0 or not is_active or combat_resolved:
@@ -535,9 +539,9 @@ func eksekusi_pukulan(tipe: String) -> void:
 	ayunan.tween_property(pemain_tinju,"position",asal+sasaran,lepas).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar,lepas)
 	# Lanjutkan putaran bahu saat tinju lewat, lalu kembalikan tumpuan.
-	var lanjut := Vector2(8.,-2.)
+	var lanjut := Vector2(5.,-3.)
 	if tipe=="hook": lanjut = Vector2(sisi*16.,6.)
-	if tipe=="uppercut": lanjut = Vector2(sisi*4.,-18.)
+	if tipe=="uppercut": lanjut = Vector2(sisi*4.,-50.)
 	var diam: float = .17 if tipe=="jab" else .27
 	ayunan.tween_property(pemain_tinju,"position",asal+sasaran+lanjut,pemulihan*diam).set_ease(Tween.EASE_OUT)
 	ayunan.parallel().tween_property(pemain_tinju,"rotation",putar-sisi*.045,pemulihan*diam)
@@ -627,8 +631,7 @@ func terapkan_damage_ke_monster(amount: int, tipe_pukul: String, spesial := -1, 
 		
 	if spesial < 0:
 		daya.tambah(8)
-		var titik := Vector2(0,-415 if tipe_pukul=="jab" else -493)
-		var kena := daya.fx.to_local(animasi_botol.to_global(titik))
+		var kena: Vector2 = daya.fx.titik_wajah(tipe_pukul,sisi_pukulan)
 		daya.fx.pancar(kena,WARNA_JURUS[tipe_pukul],-1,.76 if tipe_pukul=="jab" else 1.18,daya.fx.pusat,sisi_pukulan,tipe_pukul)
 	daya.lawan = minf(100.0,daya.lawan+9)
 	if spesial < 0:
@@ -856,7 +859,7 @@ func lepaskan_serangan_monster() -> void:
 	animasi_botol.play(animasi)
 
 	var sisi := -1. if incoming_attack_dir=="kiri" else 1.
-	var target_x := POSISI_PEMAIN.x + (49. if sisi<0 else 18.)
+	var target_x := POSISI_PEMAIN.x + (76. if sisi<0 else 69.)
 	var tujuan := Vector2(target_x,POSISI_MONSTER.y+26.)
 	var busur := Vector2(sisi*11.,-2.)
 	match jenis_pukulan_botol:
@@ -883,8 +886,11 @@ func lepaskan_serangan_monster() -> void:
 			efek_stun.mulai_stun()
 		return
 
+	var rig = animasi_botol.get_node("Rangka")
+	var sarung: Polygon2D = rig.sarung[0 if sisi<0 else 1]
+	var titik_kena: Vector2 = daya.fx.to_local(sarung.global_position)
 	if player_state == PlayerState.BLOCKING or daya.fx.persiapan > 0:
-		daya.fx.pancar(daya.fx.pusat,Color("64eaff"),-1,1.15)
+		daya.fx.pancar(titik_kena,Color("64eaff"),-1,1.15)
 		if daya.aktif < 0:
 			daya.tambah(8)
 		dentum("block")
@@ -896,7 +902,7 @@ func lepaskan_serangan_monster() -> void:
 			return
 	else:
 		var damage = maxi(1, roundi(monster_attack_power * PENGALI_DAMAGE_MONSTER[jenis_pukulan_botol]))
-		daya.fx.pancar(daya.fx.pusat,Color("ff7744"),-1,1.65 if super_lawan else .95)
+		daya.fx.pancar(titik_kena,Color("ff7744"),-1,1.65 if super_lawan else .95)
 		pemain_terkena_serangan(damage+8 if super_lawan else damage)
 
 	await get_tree().create_timer(pemulihan).timeout

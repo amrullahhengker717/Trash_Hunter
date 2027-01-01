@@ -19,6 +19,16 @@ const TAKARIR := [
 	[35.87, "Master Bottle", "Kok pada lari?"],
 	[37.51, "Master Bottle", "Yang buang aku di sini kan kalian."],
 	[41.72, "", ""],
+	[41.98, "Bu Guru", "Awas! Mundur dulu!"],
+	[44.61, "Bu Guru", "Gerbangnya ketutup sampah!"],
+	[47.25, GameManager.TOKOH, "Teman-temanku masih di dalam!"],
+	[49.94, "", ""],
+	[56.25, GameManager.TOKOH, "Master Bottle! Buka jalan buat mereka!"],
+	[58.62, GameManager.TOKOH, "Kalau mau tanding, lawan aku!"],
+	[60.75, "", ""],
+	[61.00, "Master Bottle", "Hah? Sendirian?"],
+	[63.65, "Master Bottle", "Coba lihat dulu siapa aja yang kubawa."],
+	[68.25, "", ""],
 ]
 
 @onready var film: VideoStreamPlayer = $Bingkai/Film
@@ -26,10 +36,13 @@ const TAKARIR := [
 @onready var ucapan: Label = $Takarir/Ucapan
 var takarir_berikut := 0
 var selesai := false
+var panel: StyleBoxFlat
 var babak := preload("res://skrip/antarmuka/babak.gd").new()
 
 func _ready() -> void:
 	$Takarir.hide()
+	panel = $Takarir.get_theme_stylebox("panel").duplicate()
+	$Takarir.add_theme_stylebox_override("panel",panel)
 	$TopBar/BtnLewati.pressed.connect(selesaikan_intro)
 	film.finished.connect(selesaikan_intro)
 	suasana()
@@ -56,11 +69,18 @@ func _process(_delta: float) -> void:
 		ucapan.text = TAKARIR[takarir_berikut][2]
 		var warna := Color("ffcd58")
 		if pembicara.text=="Master Bottle": warna = Color("ff6956")
+		if pembicara.text==GameManager.TOKOH: warna = Color("44f4d3")
+		panel.border_color = warna
 		pembicara.add_theme_color_override("font_color",warna)
 		$Takarir.visible = not ucapan.text.is_empty()
 		if $Takarir.visible:
 			$Takarir.modulate.a = .15
-			create_tween().tween_property($Takarir,"modulate:a",1.,.12)
+			var muncul := create_tween().set_parallel()
+			muncul.tween_property($Takarir,"modulate:a",1.,.12)
+			var seru := pembicara.text==GameManager.TOKOH
+			$Takarir.pivot_offset = $Takarir.size*.5
+			$Takarir.scale = Vector2.ONE*(.91 if seru else 1.)
+			muncul.tween_property($Takarir,"scale",Vector2.ONE,.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		takarir_berikut += 1
 
 func _unhandled_key_input(event: InputEvent) -> void:
