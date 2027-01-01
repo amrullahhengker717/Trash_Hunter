@@ -15,7 +15,7 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	waktu += dt
 	# Hindari layar kosong jika dekoder perangkat tidak dapat berjalan.
-	if waktu>10. or (waktu>.25 and not $Layar/Film.is_playing()): lanjut()
+	if waktu>4. or (waktu>.25 and not $Layar/Film.is_playing()): lanjut()
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("ui_accept") or e.is_action_pressed("ui_cancel") or (e is InputEventScreenTouch and e.pressed) or (e is InputEventMouseButton and e.pressed):

@@ -55,7 +55,7 @@ func uji_petinju(arena: ArenaTinju) -> void:
 	var sprite := arena.animasi_botol
 	for jenis in ["Kardus","Kaleng","Apel","Botol"]:
 		arena.mulai_pertarungan({"name":"Monster "+jenis})
-		var wajah := sprite.get_node_or_null("Wajah") as Sprite2D
+		var wajah := sprite.get_node_or_null("Rangka/Wajah") as Sprite2D
 		if jenis == "Botol":
 			assert(wajah == null and sprite.material == null)
 		else:
@@ -66,6 +66,8 @@ func uji_petinju(arena: ArenaTinju) -> void:
 					sprite.frame = i
 					var pusat := wajah.position / 3.0
 					assert(absf(pusat.x) < 100 and pusat.y > -255 and pusat.y < -80)
+		assert(arena.pemain_tinju.get_index()>arena.monster_node.get_index())
+		assert(arena.pemain_tinju.z_index>=arena.monster_node.z_index)
 		uji_rangka(sprite)
 		arena.tutup_arena()
 	print("Lulus: identitas dan posisi wajah empat petinju.")
@@ -115,3 +117,13 @@ func uji_rangka(sprite: AnimatedSprite2D) -> void:
 			sprite.set_frame_and_progress(rig.kontak, 0)
 			rig.perbarui_pose(0.0)
 			assert(rig.sarung[i].scale.x > 0.7)
+	for aksi in sprite.sprite_frames.get_animation_names():
+		sprite.play(aksi)
+		for f in sprite.sprite_frames.get_frame_count(aksi):
+			sprite.set_frame_and_progress(f,.5)
+			rig.perbarui_pose(1./30.)
+			for i in 2:
+				assert(rig.sarung[i].get_parent()==rig.lengan[i])
+				assert(rig.lengan[i].z_index==0 and rig.sarung[i].z_index==0)
+				assert(rig.siku[i].distance_to(rig.pundak[i])<=rig.LENGAN_ATAS+.01)
+				assert(rig.siku[i].distance_to(rig.sarung[i].position)<=rig.LENGAN_BAWAH+.01)

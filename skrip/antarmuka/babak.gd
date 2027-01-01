@@ -21,10 +21,10 @@ func _draw() -> void:
 				draw_line(p,p+Vector2(-6.,15.),Color("ffd074",sin(PI*u)*.84),3.,true)
 			elif x<508.:
 				draw_circle(p,2.+cos(i),Color("ffefbb",sin(PI*u)*.51))
-	if t>=6.44 and t<16.71:
-		var jenis := 0 if t<11.55 else 1
-		var masuk := smoothstep(0.,.34,t-(6.44 if jenis==0 else 11.55))
-		var keluar := smoothstep(0.,.27,(11.55 if jenis==0 else 16.71)-t)
+	if t>=5.94 and t<20.13:
+		var jenis := 0 if t<11.30 else 1
+		var masuk := smoothstep(0.,.34,t-(5.94 if jenis==0 else 11.30))
+		var keluar := smoothstep(0.,.27,(11.30 if jenis==0 else 20.13)-t)
 		var pusat := Vector2(72.-428.*(1.-masuk*keluar),116.)
 		draw_set_transform(film.position+pusat*skala,-.05,Vector2.ONE*skala)
 		var c := Color("0d694c") if jenis==0 else Color("0c5197")
@@ -35,6 +35,17 @@ func _draw() -> void:
 		draw_line(Vector2(-120,21),Vector2(w,21),Color("ffcf54"),5.)
 		draw_string(FONT,Vector2(74.,0.),teks,HORIZONTAL_ALIGNMENT_LEFT,-1,45,Color("fff9e9"))
 		draw_texture_rect(TONG[jenis],Rect2(-36,-75,92,115),false)
+	elif t>=41.75 and t<51.25:
+		# Tekankan bunyi tarikan sarung, langkah pertama, dan benturan di jalan.
+		for ketuk: float in [41.93,43.63,45.42,48.25]:
+			var u := (t-ketuk)/.33
+			if u<0. or u>=1.: continue
+			var pusat := Vector2(530,320)
+			for i in 27:
+				var v := Vector2.from_angle(i*2.4)*Vector2(1.69,1.)
+				var ujung := pusat+v*(124.+235.*sqrt(u)+54.*sin(i*6.1))
+				var n := v.orthogonal()*5.*(1.-u)
+				draw_colored_polygon(PackedVector2Array([ujung,ujung+v*295.+n,ujung+v*295.-n]),Color("ffe596",.78*(1.-u)))
 	elif t>=32.94 and t<33.84:
 		var usia := (t-32.94)/.90
 		var pusat := Vector2(589,364)

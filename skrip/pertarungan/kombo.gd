@@ -44,7 +44,6 @@ func reset() -> void:
 	kena = 0
 	sebelumnya = -1
 	sorot.hide()
-	pemain.z_index = 0
 	lompat = 0
 	fokus_akhir = 0.0
 	tekanan = 0.
@@ -70,7 +69,6 @@ func mulai(pilihan: int) -> void:
 	arena.monster_timer = 1.0
 	daya.kuat = false
 	daya.cairkan()
-	pemain.z_index = 3
 	arena.player_state = arena.PlayerState.ATTACKING
 	arena.durasi_cooldown = durasi_awal
 	for aksi in E.KOMBO[id]:
@@ -78,7 +76,7 @@ func mulai(pilihan: int) -> void:
 	arena.attack_cooldown = arena.durasi_cooldown
 	pemain.play(&"block")
 	daya.fx.persiapan = 1
-	sorot.mulai(id)
+	sorot.mulai(id,pemain)
 	daya.suara_aksi("ayun",-6,.8)
 
 func perbarui(dt: float) -> void:
@@ -201,6 +199,8 @@ func pose(jenis: String,titik: float,pulih: float,akhir: bool) -> void:
 	if naga:
 		fase = (kontak-3)*f+3.*smoothstep(0.,.22,v)+(n-1.-kontak)*balik
 	pemain.set_frame_and_progress(floori(fase),fmod(fase,1.0))
+	if naga and sorot.visible:
+		sorot.ikuti(pemain)
 	var tarik := sin(PI*smoothstep(0.0,.94,f))
 	# Gerak kaki mendahului ayunan. Tangan tetap menahan pose di titik kontak.
 	var kembali := smoothstep(.02 if not akhir else .16,1.,v)
@@ -292,7 +292,6 @@ func hantam(jenis: String,damage: int,akhir: bool) -> void:
 		arena.player_hp = GameManager.player_hp
 
 func selesai() -> void:
-	pemain.z_index = 0
 	id = -1
 	lompat = 0
 	fokus_akhir = 0.0

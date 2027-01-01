@@ -114,7 +114,7 @@ func _process(delta: float) -> void:
 				
 				var is_vis = mon_visual != null and mon_visual.visible and mon_visual.scale.x > 0.1
 				var visual_type = arena_tinju.gaya
-				assert(visual_type == "kardus" and mon_visual.get_node("Wajah").frame == 0)
+				assert(visual_type == "kardus" and mon_visual.get_node("Rangka/Wajah").frame == 0)
 				results["monster2_arena_visible"] = is_vis
 				results["monster2_arena_scale"] = mon_visual.scale if mon_visual else Vector2.ZERO
 				results["monster2_type"] = str(visual_type)
@@ -156,7 +156,7 @@ func _process(delta: float) -> void:
 				
 				var is_vis = mon_visual != null and mon_visual.visible and mon_visual.scale.x > 0.1
 				var visual_type = arena_tinju.gaya
-				assert(visual_type == "kaleng" and mon_visual.get_node("Wajah").frame == 1)
+				assert(visual_type == "kaleng" and mon_visual.get_node("Rangka/Wajah").frame == 1)
 				results["monster3_arena_visible"] = is_vis
 				results["monster3_arena_scale"] = mon_visual.scale if mon_visual else Vector2.ZERO
 				results["monster3_type"] = str(visual_type)

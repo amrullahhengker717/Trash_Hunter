@@ -1,35 +1,35 @@
 extends Node2D
 
 const E := preload("res://skrip/pertarungan/emblem.gd")
-const FONT := preload("res://aset/font/barlow_condensed/BarlowCondensed-BlackItalic.ttf")
 const TINTA := Color("20192a")
 const KULIT := Color("ffbc87")
 const PUTIH := Color("fff9e9")
-const SARUNG := preload("res://aset/gambar/monster/sarung_ring.svg")
 var orbit: Node2D
+var dekat: AnimatedSprite2D
 var penutup := false:
 	set(nilai):
 		penutup = nilai
 		if orbit: orbit.visible = not nilai
+		dekat.visible = nilai
 var tangan := 1.
 var potret := false
-var tint := ShaderMaterial.new()
 var id := 0
 var t := 0.
 var c := Color.WHITE
 
-func mulai(pilihan: int) -> void:
+func mulai(pilihan: int, pemain: AnimatedSprite2D) -> void:
 	if not orbit:
 		orbit = preload("res://skrip/pertarungan/orbit.gd").new()
 		add_child(orbit)
+		dekat = AnimatedSprite2D.new()
+		add_child(dekat)
+	orbit.justin.pasang(pemain)
+	dekat.sprite_frames = pemain.sprite_frames
+	dekat.material = pemain.material
+	dekat.texture_filter = pemain.texture_filter
+	dekat.offset = pemain.offset
 	id = pilihan
 	penutup = false
-	tint.shader = preload("res://skrip/karakter/seragam.gdshader")
-	tint.set_shader_parameter("hanya_tekstur",true)
-	tint.set_shader_parameter("baju",Color.WHITE)
-	tint.set_shader_parameter("warna",GameManager.sarung!="Merah")
-	tint.set_shader_parameter("sarung",Color(GameManager.TOKO[GameManager.sarung][3]))
-	material = tint
 	c = E.WARNA[id]
 	show()
 	pose(0)
@@ -99,38 +99,6 @@ func topi() -> void:
 	bentuk([-161,-75,-83,-96,3,-102,95,-95,163,-76,125,-50,34,-60,-56,-57,-128,-48],Color("a41d36"),8)
 	bentuk([-129,-81,-49,-94,28,-95,120,-83,23,-85],Color("ff8976"))
 
-# Posisi gambar dalam kanvas 1152 x 648. Siku dihitung dari bahu dan
-# pangkal sarung supaya lengan tetap tersambung ketika kamera mendekat.
-func lengan(bahu: Vector2, p: Vector2, s: float, putar: float, besar: float, k: float) -> void:
-	var manset := p+Vector2(0,84*besar).rotated(putar)
-	var siku := bahu.lerp(manset,.5)+Vector2(s*41,112)*k
-	var garis := PackedVector2Array([siku,manset])
-	var kain := Color(GameManager.TOKO[GameManager.baju][3])
-	var ruas := siku-bahu
-	var panjang := ruas.length()/k
-	draw_set_transform(bahu,ruas.angle()-PI*.5,Vector2.ONE*k)
-	draw_line(Vector2.ZERO,Vector2.DOWN*panjang,TINTA,99.,true)
-	draw_line(Vector2.ZERO,Vector2.DOWN*panjang,KULIT,84.,true)
-	var ujung := minf(96.,panjang*.68)
-	bentuk([-58,-6,-41,-38,26,-41,57,-17,62,ujung,-60,ujung],kain,7.)
-	bentuk([-54,ujung-5,-50,13,0,ujung-19,56,ujung-14,58,ujung-4],kain.darkened(.23))
-	draw_set_transform(Vector2.ZERO)
-	draw_polyline(garis,TINTA,99*k,true)
-	draw_circle(siku,49*k,TINTA)
-	draw_polyline(garis,KULIT,84*k,true)
-	draw_circle(siku,42*k,KULIT)
-	draw_line(siku+Vector2(0,28*k),manset,Color("ce6a4b"),13*k,true)
-	draw_set_transform(p,putar,Vector2(-s*besar,besar))
-	draw_texture_rect(SARUNG,Rect2(-124,-134,248,268),false)
-	draw_set_transform(Vector2.ZERO)
-
-func bintang(p: Vector2, r: float, cat: Color) -> void:
-	if r<1.: return
-	for i in 4:
-		var v := Vector2.from_angle(PI*.5*i)
-		var n := v.orthogonal()*r*.12
-		draw_colored_polygon(PackedVector2Array([p-n,p+v*r,p+n]),cat)
-
 func latar() -> void:
 	var gelap := Color("0a0d21")
 	draw_rect(Rect2(-1350,-600,2700,1200),gelap)
@@ -160,34 +128,15 @@ func _draw() -> void:
 	var k := skala_layar()
 	draw_set_transform(pusat,0,Vector2.ONE*k)
 	latar()
-	# Mendekat saat Justin menurunkan dagu untuk uppercut.
-	var teriak := smoothstep(.54,.91,t)
-	var tunduk := 1.-teriak
-	var zoom := 1.14+.29*t
-	var posisi := Vector2(tangan*(-85.+104.*teriak),39.-99.*teriak)
-	var sudut := tangan*(-.24+.31*teriak)
-	var kiri := Vector2(-172,80)
-	var kanan := Vector2(225,238.-120.*teriak)
-	var rot := Vector2(.44,-.44)
-	if tangan<0:
-		kiri = Vector2(-225,238.-120.*teriak)
-		kanan = Vector2(172,80)
-	var fokus := pusat+posisi*k
-	var ukuran := Vector2.ONE*k*zoom
-	draw_set_transform(fokus,sudut,ukuran)
-	seragam()
-	wajah(teriak)
-	if tunduk>.01:
-		oval(Vector2(0,13),Vector2(129,73),Color(TINTA,.65*tunduk))
-	draw_set_transform(fokus+Vector2.DOWN*83.*tunduk*ukuran.y,sudut,ukuran)
-	topi()
-	draw_set_transform(Vector2.ZERO)
-	var a := fokus+kiri*ukuran
-	var b := fokus+kanan*ukuran
-	lengan(fokus+Vector2(-181,206).rotated(sudut)*ukuran.x,a,-1.,rot.x,ukuran.x,ukuran.x)
-	lengan(fokus+Vector2(181,206).rotated(sudut)*ukuran.x,b,1.,rot.y,ukuran.x,ukuran.x)
-	var api := b if tangan>0 else a
-	for i in 13:
-		var q := api+Vector2(103.*cos(i*8.),112.-fposmod(t*427.+i*55.,261.))*k
-		draw_line(q,q+Vector2(-23,55)*k,Color("ff9a19",.74),6.,true)
-	bintang(fokus+Vector2(58*tangan,39)*ukuran,54.*sin(PI*teriak),Color("fff3ae"))
+
+# Rangkaian uppercut berjalan sekali di arena. Kamera dekat menyalin
+# frame yang sama sesudah kombo mengatur waktu lambatnya.
+func ikuti(pemain: AnimatedSprite2D) -> void:
+	dekat.animation = pemain.animation
+	dekat.set_frame_and_progress(pemain.frame,pemain.frame_progress)
+	var k := skala_layar()
+	var tarik := smoothstep(.0,.83,t)
+	var zoom := (1.23+.29*tarik)*k
+	dekat.scale = Vector2.ONE*zoom
+	dekat.rotation = tangan*(-.055+.104*tarik)
+	dekat.position = get_viewport_rect().size*.5 + Vector2(-tangan*40.*k,515.*zoom).rotated(dekat.rotation)

@@ -64,13 +64,13 @@ offset_left = 22
 offset_top = 35
 offset_right = -22
 offset_bottom = -4
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 28
 autowrap_mode = 3
 
 [node name="TopBar" type="MarginContainer" parent="."]
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -192.0
+offset_left = -218.0
 offset_top = 22.0
 offset_right = -36.0
 offset_bottom = 76.0
@@ -78,4 +78,4 @@ offset_bottom = 76.0
 [node name="BtnLewati" type="Button" parent="TopBar"]
 theme_override_styles/normal = SubResource("Skip")
 theme_override_font_sizes/font_size = 21
-text = "Lewati intro"
+text = "Lewati cerita"

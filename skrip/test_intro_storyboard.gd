@@ -24,14 +24,15 @@ func uji() -> void:
 	var urutan_pembicara: Array[String] = []
 	while is_instance_valid(intro) and intro.is_inside_tree():
 		if label.is_visible_in_tree() and not teks_terlihat.has(label.text):
+			assert(label.get_line_count() == 1)
 			teks_terlihat.append(label.text)
 			urutan_pembicara.append(pembicara.text)
 		await tree.process_frame
 	if not tree.current_scene:
 		await tree.scene_changed
-	var urutan_diharapkan: Array[String] = ["Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Warga", "Master Bottle", "Justin"]
+	var urutan_diharapkan: Array[String] = ["Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Warga", "Master Bottle", "Master Bottle"]
 	if urutan_pembicara != urutan_diharapkan or tree.current_scene.scene_file_path != DISTRIK:
-		push_error("Periksa urutan delapan takarir dan transisi otomatis.")
+		push_error("Periksa urutan sepuluh takarir dan transisi otomatis.")
 		tree.quit(1)
 		return
 	tree.change_scene_to_file(INTRO)
@@ -47,5 +48,5 @@ func uji() -> void:
 		push_error("Tombol Lewati gagal menuju distrik.")
 		tree.quit(1)
 		return
-	print("Lulus: delapan takarir dan urutan pembicara, intro selesai otomatis, dan Lewati menuju distrik.")
+	print("Lulus: sepuluh takarir dan urutan pembicara, intro selesai otomatis, dan Lewati menuju distrik.")
 	tree.quit()

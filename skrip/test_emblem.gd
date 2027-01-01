@@ -35,6 +35,9 @@ func _ready() -> void:
 		var k = a.daya.kombo
 		assert(k.sorot.visible and k.kena==0 and a.daya.energi==0)
 		assert(k.sorot.id==i and not k.sorot.penutup)
+		assert(k.sorot.orbit.justin.sprite_frames==a.pemain_tinju.sprite_frames)
+		assert(k.sorot.orbit.justin.material==a.pemain_tinju.material)
+		assert(k.sorot.dekat.sprite_frames==a.pemain_tinju.sprite_frames)
 		assert(not a.daya.jurus.visible and not a.btn_jab.is_visible_in_tree())
 		assert(a.player_state==a.PlayerState.ATTACKING)
 		a.daya.lepas()
@@ -74,6 +77,9 @@ func _ready() -> void:
 			if a.daya.fx.ancang==i:
 				jurus_akhir = true
 				if i==0:
+					if k.sorot.penutup and k.sorot.visible:
+						assert(k.sorot.dekat.animation==a.pemain_tinju.animation)
+						assert(k.sorot.dekat.frame==a.pemain_tinju.frame)
 					sorot_akhir = sorot_akhir or (k.sorot.penutup and k.sorot.visible and k.kena==3)
 					merunduk = merunduk or (not k.sorot.visible and a.pemain_tinju.position.y>a.POSISI_PEMAIN.y+40.)
 			if k.lompat>.9:

@@ -18,6 +18,21 @@ func _ready() -> void:
 	dunia.size = Vector2i(1152,648)
 	dunia.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(dunia)
+	# Tiang sudut tetap di ruang dunia. Petinju disusun di lapisan 2D
+	# viewport agar dapat memakai shader baju dan tekstur HD yang sama.
+	var tiang := CylinderMesh.new()
+	tiang.top_radius = .12
+	tiang.bottom_radius = .14
+	tiang.height = 2.95
+	for i in 4:
+		var sudut_ring := MeshInstance3D.new()
+		sudut_ring.mesh = tiang
+		var bahan := ShaderMaterial.new()
+		bahan.shader = preload("res://skrip/pertarungan/tinta.gdshader")
+		bahan.set_shader_parameter("cat",Color("452da9") if i%2 else Color("cb293e"))
+		sudut_ring.material_override = bahan
+		sudut_ring.position = Vector3(4.8 if i<2 else -4.8,1.47,4.8 if i%3 else -4.8)
+		dunia.add_child(sudut_ring)
 	dunia.add_child(justin)
 	dunia.add_child(kamera)
 	kamera.fov = 41.
@@ -37,7 +52,6 @@ func pose(jurus: int, fase: float) -> void:
 	t = clampf(fase,0.,1.)
 	id = jurus
 	if not visible or is_zero_approx(t):
-		justin.kostum()
 		show()
 	var balik := -1. if id==E.ES or id==E.PISTOL else 1.
 	var putar := smoothstep(.025,.888,t)
@@ -70,7 +84,7 @@ func pose(jurus: int, fase: float) -> void:
 	kamera.position = sasaran+Vector3(sin(sudut)*cos(tinggi),sin(tinggi),cos(sudut)*cos(tinggi))*jangkau
 	kamera.look_at(sasaran)
 	kamera.rotate_object_local(Vector3.BACK,.107*sin(TAU*t))
-	justin.pose(id,t)
+	justin.pose(id,t,kamera)
 	dunia.render_target_update_mode = SubViewport.UPDATE_ONCE
 	queue_redraw()
 
@@ -88,7 +102,7 @@ func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO,ukuran),Color("08091e"))
 	draw_set_transform(pusat,0,Vector2.ONE*k)
 	pijar(Vector2(0,82),758.,Color(c,.49))
-	var p := layar(justin.badan.position)
+	var p := justin.pusat-Vector2(576,324)
 	# Tiga tingkat tribun bergerak berlawanan dengan kamera.
 	var horizon := clampf(layar(Vector3(-sin(sudut)*13.,0.,-cos(sudut)*13.)).y,-130.,220.)
 	for j in 3:
@@ -120,15 +134,26 @@ func _draw() -> void:
 			var a := q+Vector2((j%4-1.5)*20.,floorf(j/4.)*21.)
 			draw_rect(Rect2(a,Vector2(15,15)),Color("fff9ec"))
 		draw_line(q+Vector2(0,34),q+Vector2(0,680),Color("18152d"),11.)
-	var a := layar(justin.tangan[0].position)
-	var b := layar(justin.tangan[1].position)
-	# Bayangan mengikuti pijakan dalam ruang tiga dimensi.
-	if kamera.position.y>.05:
-		var bayang := PackedVector2Array()
-		for i in 36:
-			var v := Vector3(.97*sin(TAU*i/36.),.01,.67*cos(TAU*i/36.))
-			bayang.append(layar(v))
-		draw_colored_polygon(bayang,Color("060819ba"))
+	# Tali di sisi jauh bergerak dengan perspektif kamera.
+	for i in 4:
+		var ujung := Vector3(4.8 if i<2 else -4.8,0.,4.8 if i%3 else -4.8)
+		var sisi := Vector3(-ujung.z,0.,ujung.x)
+		if (ujung+sisi).dot(kamera.position)>0.: continue
+		for j in 3:
+			var h := Vector3.UP*(.87+.81*j)
+			if kamera.is_position_behind(ujung+h) or kamera.is_position_behind(sisi+h): continue
+			var kiri := layar(ujung+h)
+			var kanan := layar(sisi+h)
+			draw_line(kiri,kanan,Color("130e26"),10.,true)
+			draw_line(kiri,kanan,Color(c,.81),5.,true)
+	var a: Vector2 = justin.tangan[0]
+	var b: Vector2 = justin.tangan[1]
+	# Pijakan bergeser bersama sprite saat Justin memindahkan tumpuan.
+	var tapak := justin.position-Vector2(576,324)
+	var radius := justin.scale.x*186.
+	draw_set_transform(pusat+tapak*k,0.,Vector2(1.,.19)*k)
+	draw_circle(Vector2.ZERO,radius,Color("060819ba"))
+	draw_set_transform(pusat,0.,Vector2.ONE*k)
 	for pos: Vector2 in [a,b]:
 		pijar(pos,186.,Color(c,.87))
 	if id==E.NAGA:

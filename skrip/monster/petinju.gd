@@ -18,10 +18,9 @@ static func kepala(induk: Node2D, jenis: String, ukuran: float, samping := false
 	return gambar
 
 static func ring(sprite: AnimatedSprite2D, jenis: String, kota := false) -> void:
-	for nama in ["Rangka","Wajah","KepalaBotol"]:
-		var lama := sprite.get_node_or_null(nama)
-		if lama:
-			lama.free()
+	var lama := sprite.get_node_or_null("Rangka")
+	if lama:
+		lama.free()
 	# SpriteFrames tetap menjadi jam kontak. Bagian tubuh digambar pada setiap refresh.
 	sprite.self_modulate.a = 0.0
 	var rangka := preload("res://skrip/monster/gerak_ring.gd").new()
