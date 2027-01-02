@@ -31,9 +31,14 @@ func uji() -> void:
 	if not tree.current_scene:
 		await tree.scene_changed
 	var urutan_diharapkan: Array[String] = ["Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Bu Guru", "Warga", "Master Bottle", "Master Bottle",
-		"Bu Guru", "Bu Guru", "Justin", "Justin", "Justin", "Master Bottle", "Master Bottle"]
+		"Bu Guru", "Bu Guru", "Justin", "Justin", "Justin", "Justin", "Justin", "Justin", "Master Bottle", "Master Bottle"]
+	var jawaban := teks_terlihat.find("Hah? Sendirian?")
+	if jawaban < 1 or teks_terlihat[jawaban - 1] != "Aku sendirian.":
+		push_error("Justin perlu menyebut bahwa dia sendirian sebelum Master Bottle menjawab.")
+		tree.quit(1)
+		return
 	if urutan_pembicara != urutan_diharapkan or tree.current_scene.scene_file_path != DISTRIK:
-		push_error("Periksa urutan 17 takarir dan transisi otomatis.")
+		push_error("Periksa urutan 20 takarir dan transisi otomatis.")
 		tree.quit(1)
 		return
 	tree.change_scene_to_file(INTRO)
@@ -49,5 +54,5 @@ func uji() -> void:
 		push_error("Tombol Lewati gagal menuju distrik.")
 		tree.quit(1)
 		return
-	print("Lulus: 17 takarir dan urutan pembicara, intro selesai otomatis, dan Lewati menuju distrik.")
+	print("Lulus: 20 takarir dan urutan pembicara, intro selesai otomatis, dan Lewati menuju distrik.")
 	tree.quit()
